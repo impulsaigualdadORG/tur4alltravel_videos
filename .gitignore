@@ -4,3 +4,4 @@ output/
 
 # Fuentes recibidas: no redistribuir hasta comprobar licencias.
 public/brand/fonts-local/
+public/brand/*/fonts-local/

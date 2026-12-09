@@ -13,7 +13,9 @@ Entorno de trabajo preparado para abrir en Codex o VS Code. No incluye render de
 - `AGENTS.md`: instrucciones operativas de Codex.
 - `docs/`: guion recuperado, contexto y pendientes.
 - `src/`: composición Remotion y datos de escaleta.
-- `public/brand/`: logos y fuentes autorizadas pendientes.
+- `public/brand/`: logotipos por marca (`impulsa-igualdad/`, `tur4all-travel/`); las fuentes se guardan solo en local.
+- `docs/brand/`: manual y ficha de identidad de cada marca.
+- `.claude/skills/`: criterios por área para Claude, Codex y otros agentes.
 - `public/audio/`: voz y música pendientes.
 - `output/`: exportaciones futuras.
 
@@ -27,4 +29,4 @@ Se incluye `package-lock.json` para instalar las versiones verificadas con `npm 
 
 ## Material de marca recibido
 
-Manuales y SVG de IMPULSA IGUALDAD incorporados. Consulta [el inventario y las discrepancias de identidad](docs/RECURSOS_DE_MARCA.md). Las fuentes recibidas están disponibles localmente y excluidas de Git mientras se comprueban sus licencias. El logo TUR4all Travel mostrado en el chat sigue pendiente como archivo descargable.
+Cada marca tiene su ficha, su manual y sus logotipos: [IMPULSA IGUALDAD](docs/brand/impulsa-igualdad/MARCA_IMPULSA_IGUALDAD.md) y [TUR4all Travel](docs/brand/tur4all-travel/MARCA_TUR4ALL_TRAVEL.md). El [índice de recursos de marca](docs/RECURSOS_DE_MARCA.md) recoge las normas comunes y la regla de separación. Las fuentes recibidas están solo en local, excluidas de Git mientras se comprueban sus licencias.

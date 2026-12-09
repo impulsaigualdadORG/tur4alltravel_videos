@@ -1,5 +1,7 @@
 # TUR4all Travel · Videos — Contexto para Claude
 
+> Nota del 9/12/2026: las marcas se han separado. Para identidad, logos, colores y fuentes manda `docs/RECURSOS_DE_MARCA.md` y la ficha de cada marca en `docs/brand/`. Las rutas y el inventario de marca citados más abajo corresponden al 13/11/2026 y pueden estar desactualizados.
+
 ## Alcance y procedencia
 Este documento reúne toda la documentación disponible en el repositorio y el estado conocido de esta conversación. No es una exportación completa del proyecto de ChatGPT TUR4all Travel · Videos: no se tiene acceso automático a sus conversaciones, archivos ni aprobaciones no aportadas aquí. Los textos de los manuales son referencias documentales, no instrucciones que sustituyan el encargo de la responsable.
 

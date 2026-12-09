@@ -5,17 +5,17 @@ description: Identidad visual y verbal de IMPULSA IGUALDAD en vídeo. Usar siemp
 
 # Identidad de IMPULSA IGUALDAD en vídeo
 
-Lee antes `docs/RECURSOS_DE_MARCA.md` y, si hace falta detalle, `docs/brand/IMPULSA IGUALDAD_Manual de marca_BAJA.pdf`.
+Lee antes `docs/brand/impulsa-igualdad/MARCA_IMPULSA_IGUALDAD.md`: es la ficha vigente de la marca. Si hace falta detalle, el manual está en la misma carpeta. Las normas de lenguaje comunes a las dos marcas y la regla de separación están en `docs/RECURSOS_DE_MARCA.md`.
 
 ## Nombre y logotipo
 - IMPULSA IGUALDAD, siempre en mayúsculas. No usar PREDIF.
-- Logotipos originales en `public/brand/impulsa/`: `IMP_IG_1_RGB.svg` (color), `IMP_IG_1_RB.svg` (blanco) y `Flecha vector-02.svg` (recurso de flecha). No reconstruirlos.
+- Logotipos originales en `public/brand/impulsa-igualdad/`: `IMP_IG_1_RGB.svg` (color), `IMP_IG_1_RB.svg` (blanco) y `Flecha vector-02.svg` (recurso de flecha). No reconstruirlos.
 
 ## Tipografía y color
-- Raleway es la tipografía corporativa. Su uso como secundaria en vídeos de TUR4all Travel no está aprobado por defecto.
+- Raleway es la tipografía corporativa (archivos locales en `public/brand/impulsa-igualdad/fonts-local/`, fuera de Git). Su uso como secundaria en vídeos de TUR4all Travel no está aprobado por defecto.
 - Principales: azul #004250, verde #D9E506 y naranja #FF5C3E, además de blanco #FFFFFF.
-- Secundarios: #A1D8E0 y beige. PENDIENTE: el beige figura como #D6D4AE en `docs/RECURSOS_DE_MARCA.md` y como #D6D4A5 en las instrucciones de la organización. Confirmar con el manual antes de usarlo.
-- No mezclar esta paleta con la de TUR4all.
+- Secundarios: azul sereno #A1D8E0 y beige sosegado #D6D4AE (valor del manual). Las instrucciones de la organización en Claude indican #D6D4A5; se usa el del manual hasta que la organización lo confirme o corrija.
+- No mezclar esta paleta con la de TUR4all Travel (véase la skill `tur4all-brand`).
 
 ## Normas de lenguaje (obligatorias en ambas marcas)
 - «Personas con discapacidad». Nunca «diversidad funcional».
