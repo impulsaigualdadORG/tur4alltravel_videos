@@ -1,0 +1,54 @@
+# Registro de cambios
+
+Cada agente (Claude, Codex, ChatGPT) añade aquí una entrada por sesión de trabajo: fecha, agente, rama, qué cambió, por qué y qué queda pendiente. Las entradas más recientes van arriba.
+
+## 09/12/2026 — Claude (Claude Code en la web) — rama `claude/separar-marcas`
+
+Qué cambió
+- Integrada la rama `assets/identidad-impulsa-tur4all` (manuales, SVG de IMPULSA IGUALDAD, `docs/RECURSOS_DE_MARCA.md`, `docs/CONTEXTO_PARA_CLAUDE.md`), que no estaba en `main`.
+- Marcas separadas: `docs/brand/impulsa-igualdad/` y `docs/brand/tur4all-travel/`, cada una con su manual y una ficha nueva (`MARCA_IMPULSA_IGUALDAD.md`, `MARCA_TUR4ALL_TRAVEL.md`). Logotipos en `public/brand/impulsa-igualdad/` (antes `public/brand/impulsa/`) y `public/brand/tur4all-travel/`.
+- `docs/RECURSOS_DE_MARCA.md` pasa a ser índice: normas de lenguaje comunes, regla de separación y ubicación de fuentes locales.
+- Incorporados los logotipos de TUR4all Travel aportados al proyecto de Claude: color (400 × 330 px) y blanco (1080 × 1080 px).
+- Las nueve skills, subidas a la raíz como `SKILL (n).md`, se colocan en `.claude/skills/<nombre>/SKILL.md`, donde las esperan `CLAUDE.md` y `AGENTS.md`. Las dos de marca remiten ahora a su ficha.
+- Este registro se mueve de la raíz a `docs/`, la ruta que citan `CLAUDE.md` y `AGENTS.md`.
+- `.gitignore` excluye también las carpetas `fonts-local/` de cada marca.
+
+Por qué
+- Petición de Jesús de diferenciar las marcas de IMPULSA IGUALDAD y TUR4all Travel.
+
+Conflictos detectados, sin resolver
+- Beige de IMPULSA IGUALDAD: el manual confirma #D6D4AE; las instrucciones de la organización en Claude dicen #D6D4A5. Las fichas usan el valor del manual.
+- El logotipo de TUR4all Travel dice «travel agency»; el nombre escrito de la marca es TUR4all Travel. No se ha tocado el logotipo.
+- «Inclusión» figura como valor en el manual de IMPULSA IGUALDAD y la norma de lenguaje pide evitarla.
+
+Pendiente
+- Quien tenga fuentes en `public/brand/fonts-local/` debe mover Raleway y Bebas Neue a la carpeta `fonts-local/` de su marca.
+- Logotipo de TUR4all Travel en vectorial o en color de mayor resolución.
+- Integrar esta rama en `main` cuando la responsable lo apruebe.
+
+## 13/11/2026 — Claude (Cowork) — rama `claude/skills-produccion-video`
+
+Qué cambió
+- Añadidas nueve skills en `.claude/skills/`. Ocho proceden del paquete `skills_TUR4all_Travel_para_Claude.zip` aportado por Jesús, revisadas; la novena, `impulsa-igualdad-brand`, es nueva.
+- Añadido `CLAUDE.md` para que Claude Code lea las mismas reglas que Codex.
+- Añadida en `AGENTS.md` una sección que remite a las skills y a este registro. El resto de `AGENTS.md` no se ha tocado.
+- Creado este registro.
+
+Por qué
+- Que Claude Code, Claude (Cowork) y Codex trabajen con los mismos criterios desde el repositorio.
+
+Cambios respecto al ZIP original
+- No se ha sustituido `AGENTS.md` por el del ZIP, que era más breve.
+- Descripciones de las skills reescritas para indicar cuándo usarlas.
+- Eliminado el bloque de método repetido en las ocho; ahora está en `CLAUDE.md`.
+- La skill de marca remite a los colores ya documentados en `docs/RECURSOS_DE_MARCA.md`.
+
+Conflictos detectados, sin resolver
+- Música al 30 %: el ZIP la da como «mezcla aprobada»; `AGENTS.md` como «sujeta a validación auditiva». Se mantiene como PENDIENTE.
+- Beige de IMPULSA IGUALDAD: #D6D4AE en `docs/RECURSOS_DE_MARCA.md` y #D6D4A5 en las instrucciones de la organización en Claude.
+- Portada 4:5 para el grid: aparece solo en el ZIP. Recogida como criterio por confirmar.
+- Voz aprobada: sigue sin determinarse entre las dos referencias documentadas.
+
+Pendiente
+- Todo lo listado en `docs/ESTADO_Y_PENDIENTES.md` sigue vigente.
+- Integrar esta rama cuando la responsable lo apruebe.

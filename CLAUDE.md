@@ -5,7 +5,7 @@ Instrucciones para Claude Code y Claude (Cowork). Codex lee `AGENTS.md`; las reg
 ## Leer primero
 1. `AGENTS.md`
 2. `docs/ESTADO_Y_PENDIENTES.md`
-3. `docs/RECURSOS_DE_MARCA.md`
+3. `docs/RECURSOS_DE_MARCA.md` y la ficha de la marca de la pieza: `docs/brand/tur4all-travel/MARCA_TUR4ALL_TRAVEL.md` o `docs/brand/impulsa-igualdad/MARCA_IMPULSA_IGUALDAD.md`
 4. `docs/REGISTRO_DE_CAMBIOS.md`
 5. Las skills de `.claude/skills/` que correspondan a la tarea.
 
