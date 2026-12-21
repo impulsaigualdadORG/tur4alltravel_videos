@@ -103,3 +103,8 @@ Por qué
 Pendiente
 - Aprobación del diseño, tipografía, música, cifras y duración.
 - Render con `--concurrency=1`: con concurrencia 2 aparecían fotogramas con la cabecera en mosaico (el fallo que Jesús vio en «Junio»).
+
+## 21/12/2026 · Claude · Ruta TUR4all 2026: cinco propuestas de diseño y guion de locución
+- Qué: nueva composición `Ruta2026Opciones` (`src/ruta2026/opciones/Opciones.tsx`) con cinco fotogramas fijos del mismo momento (febrero, Eje Cafetero): 1 tarjeta de embarque, 2 panel de salidas, 3 cuaderno de viaje, 4 foto a sangre, 5 mapa protagonista sin banda. Propuesta de guion de locución en `docs/producciones/RUTA2026_LOCUCION_PROPUESTA.md`.
+- Por qué: Comunicación no quiere la banda roja lisa de la v03 y pide elegir diseño antes de volver a renderizar; también pide voz en off.
+- Pendiente: elección de diseño (ninguna opción está aprobada), aprobación del guion, voz, música, cifras finales y posición de los subtítulos según el diseño elegido. No se ha hecho render completo.
