@@ -52,3 +52,23 @@ Conflictos detectados, sin resolver
 Pendiente
 - Todo lo listado en `docs/ESTADO_Y_PENDIENTES.md` sigue vigente.
 - Integrar esta rama cuando la responsable lo apruebe.
+
+## 21/12/2026 — Claude — rama `claude/ruta-tur4all-2026`
+
+Qué cambió
+- Nueva composición `Ruta2026` (reel «Nuestro viaje 2026» de TUR4all, 90 s, 30 fps) en `src/ruta2026/`. Ficha en `docs/producciones/RUTA2026.md`.
+- Añadidos los logotipos originales de TUR4all en `public/brand/tur4all/` y las fotos del equipo, reducidas, en `public/ruta2026/fotos/`.
+- Copia técnica del logotipo blanco de IMPULSA IGUALDAD sin el rectángulo negro de fondo en `public/brand/impulsa-igualdad/derivados/`.
+- Dependencias nuevas: d3-geo, topojson-client, world-atlas y @fontsource/nunito.
+- Scripts `render:draft:ruta2026` y `still:ruta2026`.
+
+Por qué
+- Petición del equipo de TUR4all (Paula Sande y María Hernández) de un resumen visual del año, a partir del Excel «Ruta TUR4all 2026».
+
+Conflictos detectados, sin resolver
+- Colores de TUR4all: el logotipo usa #FF0000, #00BDD6, #00695D, #9BCA5E y #E4ED98; el manual da #D52B1E, #006D55, #7AB800 y #00AFD8. Se usan los del logotipo por indicación de Jesús.
+- El SVG blanco de IMPULSA IGUALDAD incluye un rectángulo negro de fondo: conviene pedir un original limpio.
+- La composición usa 30 fps; el vídeo 01 está documentado a 60 fps.
+
+Pendiente
+- Lo listado en `docs/producciones/RUTA2026.md`. Nada está aprobado.
