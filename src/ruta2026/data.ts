@@ -1,164 +1,105 @@
-// Ruta TUR4all 2026 · contenido y tiempos
-// Fuente: Ruta_TUR4all_2026___destinos_y_escalas_2.xlsx (equipo TUR4all) y estructura propuesta del 18/12/2026.
-// Todo es PROPUESTA hasta que Comunicación lo apruebe. Tiempos en segundos.
+// Ruta TUR4all 2026 · contenido y tiempos (v03)
+// Fuente: Ruta_TUR4all_2026___destinos_y_escalas_2.xlsx e indicaciones del equipo (21/12/2026).
+// Todo es PROPUESTA hasta que Comunicación lo apruebe.
+//
+// Cada «momento» (beat) muestra una sola cosa: uno o varios pines del mismo lugar y una tarjeta
+// con el mismo texto. Así el mapa, la ruta y la tarjeta siempre coinciden.
 
 export type LonLat = [number, number];
+export type Kind = 'parada' | 'escala';
+export type RegionId = 'espana' | 'espanaCanarias' | 'colombia' | 'europa' | 'peru' | 'eeuu' | 'mundo';
 
-export type Parada = {name: string; at: LonLat};
-export type Card = {photo: string | null; title: string; sub?: string; tag?: 'Parada' | 'Escala'; ai?: boolean};
-export type Stamp = {title: string; place: string; month: string; at?: LonLat; featured?: boolean};
-
-export type Segment = {
-  id: string;
+export type Beat = {
+  kind: Kind;
   month: string;
-  start: number;
-  end: number;
-  focus: LonLat;
-  zoom: number;
-  paradas: Parada[];
-  cards: Card[];
-  stamps: Stamp[];
+  title: string;
+  sub?: string;
+  pins: {name: string; at: LonLat}[];
+  region: RegionId;
+  photo?: string;
+  ai?: boolean; // imagen generada con IA: se rotula
+  hold: number; // segundos con la tarjeta en pantalla
 };
 
-const P = (name: string, lon: number, lat: number): Parada => ({name, at: [lon, lat]});
+// Encuadres del mapa [lonMin, latMin, lonMax, latMax]
+export const REGIONS: Record<RegionId, [number, number, number, number]> = {
+  espana: [-9.8, 35.6, 4.6, 44.0],
+  espanaCanarias: [-14.8, 27.6, 4.8, 44.2],
+  colombia: [-79.6, 1.6, -66.8, 11.6],
+  europa: [-4.5, 43.6, 15.5, 55.2],
+  peru: [-81.5, -18.5, -68.5, -1.0],
+  eeuu: [-123, 31, -70, 45],
+  mundo: [-128, -28, 26, 60],
+};
 
-export const TIMING = {
-  intro: [0, 3],
-  leyenda: [3, 6],
-  cierre: [75, 83],
-  outro: [83, 90],
-  total: 90,
-} as const;
+// Regiones vecinas: el cambio entre ellas no pasa por la vista mundial
+export const NEIGHBOURS: [RegionId, RegionId][] = [
+  ['espana', 'europa'],
+  ['espana', 'espanaCanarias'],
+  ['espanaCanarias', 'europa'],
+  ['colombia', 'peru'],
+];
 
-export const SEGMENTS: Segment[] = [
-  {
-    id: 'enero', month: 'Enero', start: 6, end: 9, focus: [-3.7, 40.4], zoom: 9,
-    paradas: [], cards: [],
-    stamps: [{title: 'FITUR4all', place: 'Madrid', month: 'enero', at: [-3.7, 40.42]}],
-  },
-  {
-    id: 'colombia', month: 'Febrero y marzo', start: 9, end: 18, focus: [-74.8, 6.2], zoom: 4.6,
-    paradas: [
-      P('Colombia', -74.3, 4.6), P('Salento', -75.57, 4.64), P('Santa Rosa de Cabal', -75.62, 4.87),
-      P('Calarcá', -75.64, 4.53), P('Barranquilla', -74.8, 10.96), P('Sincelejo', -75.4, 9.3),
-      P('Cali', -76.53, 3.45), P('Bucaramanga', -73.12, 7.12), P('Chía', -74.06, 4.86),
-      P('Bogotá', -74.07, 4.71), P('Neiva', -75.28, 2.93),
-    ],
-    cards: [
-      {photo: 'bogota_marzo3.jpg', title: 'Colombia', sub: 'Bogotá · Museo Nacional'},
-      {photo: 'cali_2.jpg', title: 'Cali', sub: 'Trabajo en destino'},
-      {photo: 'neiva_tatacoa.jpg', title: 'Neiva', sub: 'Desierto de la Tatacoa'},
-      {photo: 'salento_3.jpg', title: 'Salento', sub: 'Eje Cafetero'},
-      {photo: 'bucaramanga_1.jpg', title: 'Bucaramanga', sub: 'Trabajo en destino'},
-    ],
-    stamps: [{title: 'ANATO', place: 'Bogotá', month: 'febrero', at: [-74.07, 4.71]}],
-  },
-  {
-    id: 'europa', month: 'Febrero a abril', start: 18, end: 23, focus: [8.5, 51], zoom: 5,
-    paradas: [P('Alemania', 10.4, 51.2)],
-    cards: [{photo: 'alemania_DSC0155.jpg', title: 'Alemania', sub: 'Promoción todo el año'}],
-    stamps: [
-      {title: 'VisitFlandes', place: 'Bélgica', month: 'febrero', at: [4.35, 50.85]},
-      {title: 'ITB', place: 'Berlín', month: 'marzo', at: [13.4, 52.52]},
-      {title: 'GTM', place: 'Oberhausen', month: 'abril', at: [6.85, 51.47]},
-    ],
-  },
-  {
-    id: 'abril-mayo', month: 'Abril y mayo', start: 23, end: 32, focus: [-6, 37.5], zoom: 5.6,
-    paradas: [
-      P('Mataró', 2.44, 41.54), P('Vallès Oriental', 2.29, 41.61), P('Castilla y León', -4.72, 41.65),
-      P('Murcia', -1.13, 37.99), P('Lanzarote', -13.63, 29.04), P('Gijón', -5.66, 43.53),
-    ],
-    cards: [
-      {photo: 'mataro_1.jpg', title: 'Mataró', sub: 'Formación en destino'},
-      {photo: 'valles_2.jpg', title: 'Vallès Oriental', sub: 'Barcelona'},
-      {photo: 'cyl_3.jpg', title: 'Castilla y León', sub: 'Proyecto autonómico'},
-    ],
-    stamps: [
-      {title: 'CEST 2026', place: 'Palma', month: 'abril', at: [2.65, 39.57]},
-      {title: 'Todo un país de turismo', place: 'Madrid', month: 'abril', at: [-3.7, 40.42]},
-    ],
-  },
-  {
-    id: 'junio', month: 'Junio', start: 32, end: 40, focus: [-5.5, 39.5], zoom: 6.5,
-    paradas: [P('Ribeira Sacra', -7.6, 42.43), P('Málaga', -4.42, 36.72), P('Torremolinos', -4.5, 36.62)],
-    cards: [
-      {photo: 'ribeira_3.jpg', title: 'Ribeira Sacra', sub: 'Lugo y Ourense'},
-      {photo: 'torremolinos_2.jpg', title: 'Torremolinos', sub: 'Málaga'},
-    ],
-    stamps: [
-      {title: 'Spain Talks', place: 'Los Ángeles', month: 'junio'},
-      {title: 'ENAT', place: 'Génova', month: 'junio'},
-      {title: 'DES 2026', place: 'Málaga', month: 'junio', at: [-4.42, 36.72]},
-      {title: 'Foro de Turismo', place: 'Madrid', month: 'junio', at: [-3.7, 40.42]},
-    ],
-  },
-  {
-    id: 'julio', month: 'Julio', start: 40, end: 45, focus: [-2.49, 43.06], zoom: 9,
-    paradas: [P('Debagoiena', -2.49, 43.06)],
-    cards: [{photo: 'debagoiena.jpg', title: 'Debagoiena', sub: 'Gipuzkoa'}],
-    stamps: [{title: 'Madrid Accessibility Week', place: 'Madrid', month: 'julio', at: [-3.7, 40.42]}],
-  },
-  {
-    id: 'septiembre', month: 'Septiembre', start: 45, end: 51, focus: [-4.5, 40.2], zoom: 6.5,
-    paradas: [P('Comunitat Valenciana', -0.38, 39.47), P('Camino Portugués', -8.64, 42.05)],
-    cards: [
-      {photo: 'camino_1.jpg', title: 'Camino Portugués', sub: 'Camino de Santiago'},
-      // Imagen generada con IA aportada por el equipo (21/12/2026): se rotula como tal.
-      {photo: 'cvalenciana_ia_1.jpg', title: 'Comunitat Valenciana', sub: 'Proyecto autonómico', ai: true},
-    ],
-    stamps: [
-      {title: 'Congreso de Parálisis Cerebral', place: 'Burgos', month: 'septiembre', at: [-3.7, 42.34]},
-      {title: 'Foro Internacional de Turismo', place: 'Roquetas de Mar', month: 'septiembre', at: [-2.61, 36.76]},
-    ],
-  },
-  {
-    id: 'octubre-peru', month: 'Octubre', start: 51, end: 56, focus: [-74.5, -12.5], zoom: 4.6,
-    // Indicación del equipo (21/12/2026): solo Perú como destino, con famtrip y entrega de distintivos.
-    paradas: [P('Perú', -73.5, -12.5)],
-    cards: [
-      {photo: 'peru_visita_3.jpg', title: 'Perú', sub: 'Famtrip'},
-      {photo: 'peru_premios.jpg', title: 'Distintivos TUR4all', sub: 'Más de 60 recursos'},
-    ],
-    stamps: [{title: 'Nueva York', place: 'Acción promocional', month: 'octubre'}],
-  },
-  {
-    id: 'octubre-espana', month: 'Octubre', start: 56, end: 62, focus: [-3.5, 39.5], zoom: 6.2,
-    paradas: [P('Castelldefels', 1.98, 41.28), P('Marbella', -4.89, 36.51)],
-    cards: [
-      {photo: 'castelldefels_2.jpg', title: 'Castelldefels', sub: 'Barcelona'},
-      {photo: 'marbella_3.jpg', title: 'Marbella', sub: 'Málaga'},
-      {photo: 'fetumi_1.jpg', title: 'FETUMI', sub: 'Cuencas Mineras de Asturias', tag: 'Escala'},
-    ],
-    stamps: [
-      {title: 'Convención Turespaña', place: 'Zaragoza', month: 'octubre', at: [-0.89, 41.65]},
-      {title: 'FETUMI', place: 'Asturias', month: 'octubre', at: [-5.77, 43.25]},
-      {title: 'TIS', place: 'Sevilla', month: 'octubre', at: [-5.98, 37.39]},
-    ],
-  },
-  {
-    id: 'noviembre', month: 'Noviembre', start: 62, end: 71, focus: [-2.94, 43.26], zoom: 9,
-    paradas: [P('Bizkaia', -2.94, 43.26)],
-    cards: [
-      // PENDIENTE: fotos del V Congreso, de TUR4all Connect y de Bizkaia.
-      {photo: 'congreso_3.jpg', title: 'V Congreso TUR4all', sub: 'Bilbao', tag: 'Escala'},
-      {photo: null, title: 'TUR4all Connect', sub: 'Primera edición', tag: 'Escala'},
-    ],
-    stamps: [
-      {title: 'V Congreso TUR4all', place: 'Bilbao', month: 'noviembre', featured: true, at: [-2.94, 43.26]},
-      {title: 'TUR4all Connect', place: 'Primera edición', month: 'noviembre', featured: true},
-      {title: 'WTM', place: 'Londres', month: 'noviembre', at: [-0.13, 51.51]},
-      {title: 'INTUR', place: 'Valladolid', month: 'noviembre', at: [-4.72, 41.65]},
-    ],
-  },
-  {
-    id: 'diciembre', month: 'Diciembre', start: 71, end: 75, focus: [-1.86, 37.24], zoom: 8,
-    paradas: [P('Vera', -1.86, 37.24)],
-    cards: [],
-    stamps: [
-      {title: 'Chicago', place: 'Acción promocional', month: 'diciembre'},
-    ],
-  },
+const MAD: LonLat = [-3.7, 40.42];
+const BOG: LonLat = [-74.07, 4.71];
+const LIM: LonLat = [-77.04, -12.05];
+const BIO: LonLat = [-2.94, 43.26];
+
+const p = (name: string, at: LonLat) => ({name, at});
+
+export const BEATS: Beat[] = [
+  // Enero
+  {kind: 'escala', month: 'Enero', title: 'FITUR4all', sub: 'Madrid', pins: [p('FITUR4all', MAD)], region: 'espana', hold: 1.35},
+  // Febrero
+  {kind: 'escala', month: 'Febrero', title: 'VisitFlandes', sub: 'Bélgica · acción promocional', pins: [p('VisitFlandes', [4.35, 50.85])], region: 'europa', hold: 1.35},
+  {kind: 'parada', month: 'Febrero', title: 'Colombia', sub: 'Proyecto país', pins: [p('Colombia', BOG)], region: 'colombia', photo: 'colombia_1.jpg', hold: 1.8},
+  {kind: 'parada', month: 'Febrero', title: 'Salento, Santa Rosa de Cabal y Calarcá', sub: 'Eje Cafetero', pins: [p('Salento', [-75.57, 4.64]), p('Santa Rosa de Cabal', [-75.62, 4.87]), p('Calarcá', [-75.64, 4.53])], region: 'colombia', photo: 'salento_3.jpg', hold: 2.0},
+  {kind: 'parada', month: 'Febrero', title: 'Barranquilla y Sincelejo', sub: 'Caribe colombiano', pins: [p('Barranquilla', [-74.8, 10.96]), p('Sincelejo', [-75.4, 9.3])], region: 'colombia', photo: 'barranquilla_2.jpg', hold: 1.8},
+  {kind: 'parada', month: 'Febrero', title: 'Cali y Bucaramanga', sub: 'Trabajo en destino', pins: [p('Cali', [-76.53, 3.45]), p('Bucaramanga', [-73.12, 7.12])], region: 'colombia', photo: 'cali_2.jpg', hold: 1.8},
+  {kind: 'escala', month: 'Febrero', title: 'ANATO', sub: 'Bogotá', pins: [p('ANATO', BOG)], region: 'colombia', hold: 1.35},
+  // Marzo
+  {kind: 'parada', month: 'Marzo', title: 'Chía y Bogotá', sub: 'Cundinamarca', pins: [p('Chía', [-74.06, 4.86]), p('Bogotá', BOG)], region: 'colombia', photo: 'bogota_marzo3.jpg', hold: 1.8},
+  {kind: 'parada', month: 'Marzo', title: 'Neiva', sub: 'Desierto de la Tatacoa', pins: [p('Neiva', [-75.28, 2.93])], region: 'colombia', photo: 'neiva_tatacoa.jpg', hold: 1.8},
+  {kind: 'parada', month: 'Marzo', title: 'Alemania', sub: 'Promoción todo el año', pins: [p('Alemania', [10.4, 51.2])], region: 'europa', photo: 'alemania_DSC0155.jpg', hold: 1.8},
+  {kind: 'escala', month: 'Marzo', title: 'ITB', sub: 'Berlín', pins: [p('ITB', [13.4, 52.52])], region: 'europa', hold: 1.35},
+  // Abril
+  {kind: 'escala', month: 'Abril', title: 'GTM', sub: 'Oberhausen', pins: [p('GTM', [6.85, 51.47])], region: 'europa', hold: 1.35},
+  {kind: 'parada', month: 'Abril', title: 'Mataró y Vallès Oriental', sub: 'Barcelona', pins: [p('Mataró', [2.44, 41.54]), p('Vallès Oriental', [2.29, 41.61])], region: 'espana', photo: 'mataro_1.jpg', hold: 1.8},
+  {kind: 'escala', month: 'Abril', title: 'CEST 2026 y Todo un país de turismo', sub: 'Palma y Madrid', pins: [p('CEST 2026', [2.65, 39.57]), p('Todo un país de turismo', MAD)], region: 'espana', hold: 1.9},
+  // Mayo
+  {kind: 'parada', month: 'Mayo', title: 'Castilla y León', sub: 'Proyecto autonómico', pins: [p('Castilla y León', [-4.72, 41.65])], region: 'espana', photo: 'cyl_3.jpg', hold: 1.8},
+  {kind: 'parada', month: 'Mayo', title: 'Murcia, Gijón y Lanzarote', sub: 'Proyectos con destino', pins: [p('Murcia', [-1.13, 37.99]), p('Gijón', [-5.66, 43.53]), p('Lanzarote', [-13.63, 29.04])], region: 'espanaCanarias', hold: 1.6},
+  // Junio
+  {kind: 'parada', month: 'Junio', title: 'Ribeira Sacra', sub: 'Lugo y Ourense', pins: [p('Ribeira Sacra', [-7.6, 42.43])], region: 'espana', photo: 'ribeira_3.jpg', hold: 1.8},
+  {kind: 'parada', month: 'Junio', title: 'Málaga y Torremolinos', sub: 'Costa del Sol', pins: [p('Málaga', [-4.42, 36.72]), p('Torremolinos', [-4.5, 36.62])], region: 'espana', photo: 'torremolinos_2.jpg', hold: 1.8},
+  {kind: 'escala', month: 'Junio', title: 'DES 2026 y Foro de Turismo de Madrid', sub: 'Málaga y Madrid', pins: [p('DES 2026', [-4.42, 36.72]), p('Foro de Turismo', MAD)], region: 'espana', hold: 1.9},
+  {kind: 'escala', month: 'Junio', title: 'ENAT', sub: 'Génova', pins: [p('ENAT', [8.93, 44.41])], region: 'europa', hold: 1.35},
+  {kind: 'escala', month: 'Junio', title: 'Spain Talks', sub: 'Los Ángeles · acción promocional', pins: [p('Spain Talks', [-118.24, 34.05])], region: 'eeuu', hold: 1.35},
+  // Julio
+  {kind: 'escala', month: 'Julio', title: 'Madrid Accessibility Week', sub: 'Madrid', pins: [p('Madrid Accessibility Week', MAD)], region: 'espana', hold: 1.6},
+  {kind: 'parada', month: 'Julio', title: 'Debagoiena', sub: 'Gipuzkoa', pins: [p('Debagoiena', [-2.49, 43.06])], region: 'espana', photo: 'debagoiena.jpg', hold: 1.8},
+  // Septiembre
+  {kind: 'parada', month: 'Septiembre', title: 'Comunitat Valenciana', sub: 'Proyecto autonómico', pins: [p('Comunitat Valenciana', [-0.38, 39.47])], region: 'espana', photo: 'cvalenciana_ia_1.jpg', ai: true, hold: 1.8},
+  {kind: 'parada', month: 'Septiembre', title: 'Camino Portugués', sub: 'Camino de Santiago', pins: [p('Camino Portugués', [-8.64, 42.05])], region: 'espana', photo: 'camino_1.jpg', hold: 1.8},
+  {kind: 'escala', month: 'Septiembre', title: 'Congreso de Parálisis Cerebral y Foro Internacional de Turismo', sub: 'Burgos y Roquetas de Mar', pins: [p('Congreso de Parálisis Cerebral', [-3.7, 42.34]), p('Foro Internacional de Turismo', [-2.61, 36.76])], region: 'espana', hold: 1.9},
+  // Octubre
+  {kind: 'parada', month: 'Octubre', title: 'Castelldefels', sub: 'Barcelona', pins: [p('Castelldefels', [1.98, 41.28])], region: 'espana', photo: 'castelldefels_2.jpg', hold: 1.8},
+  {kind: 'parada', month: 'Octubre', title: 'Marbella', sub: 'Málaga', pins: [p('Marbella', [-4.89, 36.51])], region: 'espana', photo: 'marbella_3.jpg', hold: 1.8},
+  {kind: 'escala', month: 'Octubre', title: 'Convención Turespaña y TIS', sub: 'Zaragoza y Sevilla', pins: [p('Convención Turespaña', [-0.89, 41.65]), p('TIS', [-5.98, 37.39])], region: 'espana', hold: 1.6},
+  {kind: 'escala', month: 'Octubre', title: 'FETUMI', sub: 'Cuencas Mineras de Asturias', pins: [p('FETUMI', [-5.77, 43.25])], region: 'espana', photo: 'fetumi_1.jpg', hold: 1.8},
+  {kind: 'escala', month: 'Octubre', title: 'Nueva York', sub: 'Acción promocional', pins: [p('Nueva York', [-74.0, 40.71])], region: 'eeuu', hold: 1.35},
+  // Indicación del equipo: solo Perú como destino, con famtrip y entrega de distintivos
+  {kind: 'parada', month: 'Octubre', title: 'Perú', sub: 'Famtrip', pins: [p('Perú', LIM)], region: 'peru', photo: 'peru_visita_3.jpg', hold: 1.8},
+  {kind: 'parada', month: 'Octubre', title: 'Distintivos TUR4all', sub: 'Perú · más de 60 recursos', pins: [p('Perú', LIM)], region: 'peru', photo: 'peru_premios.jpg', hold: 1.8},
+  // Noviembre
+  {kind: 'parada', month: 'Noviembre', title: 'Bizkaia', sub: 'Proyectos en destino', pins: [p('Bizkaia', BIO)], region: 'espana', hold: 1.35},
+  {kind: 'escala', month: 'Noviembre', title: 'V Congreso Internacional de Turismo Accesible TUR4all', sub: 'Bilbao', pins: [p('V Congreso', BIO)], region: 'espana', photo: 'congreso_3.jpg', hold: 2.0},
+  {kind: 'escala', month: 'Noviembre', title: 'TUR4all Connect', sub: 'Bilbao · primera edición', pins: [p('TUR4all Connect', BIO)], region: 'espana', photo: 'connect_1.jpg', hold: 1.8},
+  {kind: 'escala', month: 'Noviembre', title: 'INTUR', sub: 'Valladolid', pins: [p('INTUR', [-4.72, 41.65])], region: 'espana', hold: 1.35},
+  {kind: 'escala', month: 'Noviembre', title: 'WTM', sub: 'Londres', pins: [p('WTM', [-0.13, 51.51])], region: 'europa', hold: 1.35},
+  // Diciembre
+  {kind: 'parada', month: 'Diciembre', title: 'Vera', sub: 'Almería', pins: [p('Vera', [-1.86, 37.24])], region: 'espana', hold: 1.35},
+  {kind: 'escala', month: 'Diciembre', title: 'Chicago', sub: 'Acción promocional', pins: [p('Chicago', [-87.63, 41.88])], region: 'eeuu', hold: 1.35},
 ];
 
 // Cierre: entidades del Excel marcadas «Cierre (agradecimientos)».
@@ -172,11 +113,14 @@ export const COMPANEROS = [
   'Universidad de Murcia', // PENDIENTE: la nota del Excel menciona UCAM
 ];
 
-// PENDIENTE de validar con el equipo: recuento derivado del Excel.
+// PENDIENTE de validar con el equipo
 export const CIFRAS = [
   {n: 8, label: 'países'},
-  {n: 29, label: 'paradas'}, // 31 del Excel sin Lima y Cuzco por separado
-  {n: 23, label: 'escalas'}, // 24 del Excel sin Innovación Turística Perú (era una ponencia)
+  {n: 29, label: 'paradas'},
+  {n: 23, label: 'escalas'},
 ];
 
 export const VISITED_COUNTRIES = ['724', '170', '604', '276', '840', '826', '380', '056'];
+
+// Duraciones de las escenas fijas (s)
+export const SCENES = {intro: 3, leyenda: 2.8, cierre: 6, outro: 6};

@@ -85,3 +85,21 @@ Por qué
 
 Pendiente
 - Foto de TUR4all Connect (archivos de más de 10 MB), música, tipografía y validación de cifras.
+
+## 21/12/2026 (tarde, v03) — Claude — rama `claude/ruta-tur4all-2026`
+
+Qué cambió
+- Rediseño completo de `Ruta2026` tras la revisión de Jesús: fondo blanco con mapa plano gris claro (se retira el globo rojo), cabecera roja fija, un momento cada vez con pin, línea guía y tarjeta tipo billete con el mismo texto.
+- Paradas y escalas se distinguen por forma (círculo y rombo) y por palabra, no solo por color.
+- Se eliminan los parpadeos entre tramos: no hay fundidos a vacío; el mes cambia deslizándose.
+- Cámara: solo se mueve al cambiar de región; los saltos intercontinentales se alejan y vuelven a acercarse.
+- Escalas del mismo mes y región agrupadas en un solo momento. Duración: 107 s.
+- Foto de TUR4all Connect incorporada (aportada en el chat).
+- Archivos retirados: `Globe.tsx` y `camera.ts`. Nuevos: `timeline.ts` y `MapLayer.tsx`.
+
+Por qué
+- El globo rojo no se distinguía, los nombres no coincidían con las fotos y sellos, había parpadeos y faltaba criterio de accesibilidad visual.
+
+Pendiente
+- Aprobación del diseño, tipografía, música, cifras y duración.
+- Render con `--concurrency=1`: con concurrencia 2 aparecían fotogramas con la cabecera en mosaico (el fallo que Jesús vio en «Junio»).

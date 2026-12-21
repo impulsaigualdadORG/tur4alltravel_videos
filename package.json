@@ -6,7 +6,7 @@
     "studio": "remotion studio src/index.ts",
     "compositions": "remotion compositions src/index.ts",
     "render:draft": "remotion render src/index.ts Video01 output/video01-borrador.mp4",
-    "render:draft:ruta2026": "remotion render src/index.ts Ruta2026 output/ruta2026-borrador.mp4",
+    "render:draft:ruta2026": "remotion render src/index.ts Ruta2026 output/ruta2026-borrador.mp4 --concurrency=1",
     "still:ruta2026": "remotion still src/index.ts Ruta2026 output/ruta2026-still.png --frame=640"
   },
   "dependencies": {

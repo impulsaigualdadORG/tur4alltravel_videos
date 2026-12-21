@@ -1,102 +1,114 @@
 import React from 'react';
-import {AbsoluteFill, Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {C, FONT, SAFE} from './theme';
-import {Card, Stamp} from './data';
+import {Easing, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {BAND_H, C, FONT, SAFE} from './theme';
+import {Beat, BEATS} from './data';
+import {beatAt, TIMINGS} from './timeline';
+import {TICKET_TOP} from './MapLayer';
 
-// Rótulo de mes, arriba dentro de la zona segura
-export const MonthHeader: React.FC<{month: string; durationInFrames: number}> = ({month, durationInFrames}) => {
-  const f = useCurrentFrame();
-  const inn = interpolate(f, [0, 10], [0, 1], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
-  const out = interpolate(f, [durationInFrames - 8, durationInFrames], [1, 0], {extrapolateLeft: 'clamp'});
-  return (
-    <div style={{position: 'absolute', left: SAFE.left, top: SAFE.top + 10, opacity: inn * out, transform: `translateX(${(1 - inn) * -60}px)`, fontFamily: FONT}}>
-      <div style={{color: C.blanco, fontSize: 30, fontWeight: 800, letterSpacing: 1, opacity: 0.9}}>Nuestro viaje 2026</div>
-      <div style={{color: C.blanco, fontSize: 92, fontWeight: 900, lineHeight: 1}}>{month}</div>
-    </div>
+const MESES: Record<string, string> = {
+  Enero: 'ENE', Febrero: 'FEB', Marzo: 'MAR', Abril: 'ABR', Mayo: 'MAY', Junio: 'JUN', Julio: 'JUL',
+  Agosto: 'AGO', Septiembre: 'SEP', Octubre: 'OCT', Noviembre: 'NOV', Diciembre: 'DIC',
+};
+
+// Icono pequeño de la tarjeta, igual que el pin del mapa
+export const KindIcon: React.FC<{kind: Beat['kind']; size: number; light?: boolean}> = ({kind, size, light}) => {
+  const fg = light ? C.blanco : C.verdeOscuro;
+  return kind === 'parada' ? (
+    <svg width={size} height={size} viewBox="0 0 40 40">
+      <circle cx={20} cy={20} r={18} fill={fg} />
+      <circle cx={20} cy={20} r={14} fill={light ? C.verdeOscuro : C.blanco} />
+      <circle cx={20} cy={20} r={9} fill={C.rojo} />
+    </svg>
+  ) : (
+    <svg width={size} height={size} viewBox="0 0 40 40">
+      <rect x={8} y={8} width={24} height={24} transform="rotate(45 20 20)" fill={fg} />
+      <rect x={16} y={16} width={8} height={8} transform="rotate(45 20 20)" fill={light ? C.verdeOscuro : C.blanco} />
+    </svg>
   );
 };
 
-// Ciudad en la que «aterrizamos»: cambia a la vez que aparece cada pin
-export const NameTicker: React.FC<{names: {name: string; frame: number}[]; endFrame: number}> = ({names, endFrame}) => {
+// ---------- Cabecera roja con el mes (cambia sin desaparecer) ----------
+export const Header: React.FC<{label?: string; title?: string}> = ({label, title}) => {
   const f = useCurrentFrame();
-  const current = [...names].reverse().find((n) => f >= n.frame);
-  if (!current) return null;
-  const age = f - current.frame;
-  const flip = interpolate(age, [0, 5], [90, 0], {extrapolateRight: 'clamp'});
-  const out = interpolate(f, [endFrame - 8, endFrame], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const i = beatAt(f);
+  const month = title ?? (i >= 0 ? BEATS[i].month : '');
+  const prevIdx = i > 0 ? i - 1 : -1;
+  const changed = !title && i > 0 && BEATS[prevIdx].month !== month;
+  const t = changed ? interpolate(f - TIMINGS[i].start, [0, 12], [0, 1], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)}) : 1;
+  const prev = changed ? BEATS[prevIdx].month : '';
   return (
-    <div style={{position: 'absolute', left: SAFE.left, top: 470, opacity: out, fontFamily: FONT, display: 'flex', alignItems: 'center', gap: 16}}>
-      <div style={{background: C.verdeOscuro, color: C.blanco, padding: '10px 22px', borderRadius: 14, fontSize: 28, fontWeight: 800}}>Parada</div>
-      <div style={{background: C.blanco, color: C.verdeOscuro, padding: '6px 22px', borderRadius: 14, fontSize: 46, fontWeight: 900, transform: `perspective(600px) rotateX(${flip}deg)`}}>
-        {current.name}
+    <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: BAND_H, background: C.rojo, fontFamily: FONT}}>
+      <div style={{position: 'absolute', left: SAFE.left, top: SAFE.top + 14, color: C.blanco, fontSize: 32, fontWeight: 800}}>{label ?? 'Nuestro viaje 2026'}</div>
+      <div style={{position: 'absolute', left: SAFE.left, top: SAFE.top + 52, height: 112, width: 900, overflow: 'hidden'}}>
+        {changed && t < 1 && (
+          <div style={{position: 'absolute', color: C.blanco, fontSize: 100, fontWeight: 900, lineHeight: '112px', transform: `translateY(${-112 * t}px)`}}>{prev}</div>
+        )}
+        <div style={{position: 'absolute', color: C.blanco, fontSize: 100, fontWeight: 900, lineHeight: '112px', whiteSpace: 'nowrap', transform: `translateY(${112 * (1 - t)}px)`}}>{month}</div>
       </div>
     </div>
   );
 };
 
-// Foto de parada con marco blanco y pie
-export const PhotoCard: React.FC<{card: Card; from: number; to: number; x: number; y: number; w: number; h: number; rot: number}> = ({card, from, to, x, y, w, h, rot}) => {
-  const f = useCurrentFrame();
-  const {fps} = useVideoConfig();
-  if (f < from || f > to) return null;
-  const s = spring({frame: f - from, fps, config: {damping: 14, stiffness: 120}});
-  const out = interpolate(f, [to - 8, to], [1, 0], {extrapolateLeft: 'clamp'});
-  const caption = card.title.length > 14 ? 140 : 118;
-  const ken = interpolate(f, [from, to], [1.04, 1.12]);
+// ---------- Tarjeta tipo billete ----------
+export const TicketCard: React.FC<{beat: Beat; opacity: number; dy: number}> = ({beat, opacity, dy}) => {
+  const W = 904;
+  const H = 280;
+  const media = 280;
+  const len = beat.title.length;
+  const fs = len > 40 ? 36 : len > 26 ? 42 : len > 16 ? 50 : 60;
+  const isParada = beat.kind === 'parada';
   return (
-    <div
-      style={{
-        position: 'absolute', left: x, top: y, width: w, height: h, background: C.blanco, borderRadius: 18, padding: 14,
-        boxShadow: '0 24px 60px rgba(0,0,0,0.28)', opacity: out, fontFamily: FONT,
-        transform: `translateY(${(1 - s) * 70}px) rotate(${rot * s}deg) scale(${0.9 + 0.1 * s})`,
-      }}
-    >
-      <div style={{width: '100%', height: h - 28 - caption, overflow: 'hidden', borderRadius: 10, background: C.verdeOscuro, position: 'relative'}}>
-        {card.photo ? (
-          <Img src={staticFile(`ruta2026/fotos/${card.photo}`)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${ken})`}} />
-        ) : (
-          <AbsoluteFill style={{background: `repeating-linear-gradient(45deg, ${C.verdeOscuro} 0 24px, #0b7a6d 24px 48px)`, alignItems: 'center', justifyContent: 'center'}}>
-            <div style={{color: C.blanco, fontSize: 34, fontWeight: 900}}>Foto pendiente</div>
-          </AbsoluteFill>
-        )}
-        {card.ai && (
-          <div style={{position: 'absolute', right: 12, bottom: 12, background: 'rgba(0,0,0,0.6)', color: C.blanco, fontWeight: 800, fontSize: 20, padding: '4px 12px', borderRadius: 8}}>Imagen generada con IA</div>
-        )}
-        {card.tag && (
-          <div style={{position: 'absolute', left: 14, top: 14, background: C.cian, color: C.verdeOscuro, fontWeight: 900, fontSize: 24, padding: '4px 14px', borderRadius: 10}}>{card.tag}</div>
-        )}
-      </div>
-      <div style={{height: caption, display: 'flex', flexDirection: 'column', justifyContent: 'center', paddingLeft: 8}}>
-        <div style={{color: C.verdeOscuro, fontSize: card.title.length > 14 ? 38 : 46, fontWeight: 900, lineHeight: 1.05}}>{card.title}</div>
-        {card.sub && <div style={{color: C.verdeOscuro, fontSize: 28, fontWeight: 700, marginTop: 4}}>{card.sub}</div>}
+    <div style={{position: 'absolute', left: SAFE.left, top: TICKET_TOP, width: W, height: H, opacity, transform: `translateY(${dy}px)`, fontFamily: FONT}}>
+      <div style={{position: 'absolute', inset: 0, background: C.blanco, borderRadius: 26, border: `3px solid ${C.verdeOscuro}`, overflow: 'hidden', display: 'flex', boxShadow: '0 14px 26px rgba(0,0,0,0.16)'}}>
+        <div style={{width: media, height: '100%', position: 'relative', flexShrink: 0, background: isParada ? C.rojo : C.verdeOscuro}}>
+          {beat.photo ? (
+            <>
+              <Img src={staticFile(`ruta2026/fotos/${beat.photo}`)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+              {beat.ai && (
+                <div style={{position: 'absolute', left: 10, right: 10, bottom: 10, background: 'rgba(0,0,0,0.72)', color: C.blanco, fontWeight: 800, fontSize: 20, padding: '6px 10px', borderRadius: 8, textAlign: 'center'}}>Imagen generada con IA</div>
+              )}
+            </>
+          ) : (
+            <div style={{height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14}}>
+              <KindIcon kind={beat.kind} size={96} light />
+              <div style={{color: C.blanco, fontSize: 32, fontWeight: 900, letterSpacing: 2}}>{isParada ? 'PARADA' : 'ESCALA'}</div>
+            </div>
+          )}
+        </div>
+        <div style={{width: 0, borderLeft: `3px dashed ${C.verdeOscuro}`, margin: '18px 0'}} />
+        <div style={{flex: 1, padding: '20px 140px 20px 28px', display: 'flex', flexDirection: 'column', justifyContent: 'center', position: 'relative'}}>
+          <div style={{display: 'flex', alignItems: 'center', gap: 10, color: C.verdeOscuro, fontSize: 26, fontWeight: 900, letterSpacing: 1.5}}>
+            <KindIcon kind={beat.kind} size={30} />
+            <span>{isParada ? 'PARADA' : 'ESCALA'}</span>
+          </div>
+          <div style={{color: C.verdeOscuro, fontSize: fs, fontWeight: 900, lineHeight: 1.08, marginTop: 8}}>{beat.title}</div>
+          {beat.sub && <div style={{color: C.verdeOscuro, fontSize: 30, fontWeight: 700, marginTop: 8}}>{beat.sub}</div>}
+          <div style={{position: 'absolute', right: 0, top: 0, bottom: 0, width: 120, borderLeft: `3px dashed ${C.verdeOscuro}`, display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: 34}}>
+            <div style={{color: C.rojo, fontSize: 36, fontWeight: 900}}>{MESES[beat.month]}</div>
+            <div style={{color: C.verdeOscuro, fontSize: 24, fontWeight: 800}}>2026</div>
+          </div>
+        </div>
       </div>
     </div>
   );
 };
 
-// Sello de pasaporte para las escalas
-const STAMP_COLORS = [C.cian, C.verde, C.verdeOscuro];
-export const StampCard: React.FC<{stamp: Stamp; from: number; to: number; x: number; y: number; w: number; idx: number}> = ({stamp, from, to, x, y, w, idx}) => {
+export const Tickets: React.FC = () => {
   const f = useCurrentFrame();
-  if (f < from || f > to) return null;
-  const age = f - from;
-  const sc = interpolate(age, [0, 5, 9], [1.9, 0.95, 1], {extrapolateRight: 'clamp', easing: Easing.out(Easing.quad)});
-  const op = interpolate(age, [0, 3], [0, 1], {extrapolateRight: 'clamp'}) * interpolate(f, [to - 8, to], [1, 0], {extrapolateLeft: 'clamp'});
-  const rot = [-7, 5, -4, 6][idx % 4];
-  const col = stamp.featured ? C.rojo : STAMP_COLORS[idx % 3];
-  return (
-    <div
-      style={{
-        position: 'absolute', left: x, top: y, width: w, opacity: op, transform: `rotate(${rot}deg) scale(${sc})`,
-        background: C.blanco, borderRadius: 22, border: `7px solid ${col}`, outline: `3px solid ${col}`, outlineOffset: -18,
-        padding: '18px 24px', fontFamily: FONT, boxShadow: '0 14px 30px rgba(0,0,0,0.22)',
-      }}
-    >
-      <div style={{color: C.verdeOscuro, fontSize: 21, fontWeight: 800, letterSpacing: 1.5}}>ESCALA · {stamp.month.toUpperCase()}</div>
-      <div style={{color: C.verdeOscuro, fontSize: stamp.title.length > 18 ? 32 : 38, fontWeight: 900, lineHeight: 1.05, marginTop: 6}}>{stamp.title}</div>
-      <div style={{color: C.verdeOscuro, fontSize: 27, fontWeight: 700, marginTop: 6}}>{stamp.place}</div>
-    </div>
-  );
+  const i = beatAt(f);
+  if (i < 0) return null;
+  const tm = TIMINGS[i];
+  const items: React.ReactNode[] = [];
+  // Durante el movimiento se mantiene la tarjeta anterior: sin huecos ni parpadeos
+  if (f < tm.moveEnd + 8 && i > 0) {
+    const out = interpolate(f, [tm.moveEnd, tm.moveEnd + 8], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+    items.push(<TicketCard key={'o' + (i - 1)} beat={BEATS[i - 1]} opacity={out} dy={(1 - out) * -20} />);
+  }
+  if (f >= tm.moveEnd) {
+    const inn = interpolate(f, [tm.moveEnd, tm.moveEnd + 8], [0, 1], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+    items.push(<TicketCard key={'n' + i} beat={BEATS[i]} opacity={inn} dy={(1 - inn) * 30} />);
+  }
+  return <>{items}</>;
 };
 
 export const Logo: React.FC<{src: string; height: number; style?: React.CSSProperties}> = ({src, height, style}) => (
