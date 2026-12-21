@@ -5,7 +5,7 @@
 export type LonLat = [number, number];
 
 export type Parada = {name: string; at: LonLat};
-export type Card = {photo: string | null; title: string; sub?: string; tag?: 'Parada' | 'Escala'};
+export type Card = {photo: string | null; title: string; sub?: string; tag?: 'Parada' | 'Escala'; ai?: boolean};
 export type Stamp = {title: string; place: string; month: string; at?: LonLat; featured?: boolean};
 
 export type Segment = {
@@ -49,6 +49,7 @@ export const SEGMENTS: Segment[] = [
       {photo: 'cali_2.jpg', title: 'Cali', sub: 'Trabajo en destino'},
       {photo: 'neiva_tatacoa.jpg', title: 'Neiva', sub: 'Desierto de la Tatacoa'},
       {photo: 'salento_3.jpg', title: 'Salento', sub: 'Eje Cafetero'},
+      {photo: 'bucaramanga_1.jpg', title: 'Bucaramanga', sub: 'Trabajo en destino'},
     ],
     stamps: [{title: 'ANATO', place: 'Bogotá', month: 'febrero', at: [-74.07, 4.71]}],
   },
@@ -101,7 +102,11 @@ export const SEGMENTS: Segment[] = [
   {
     id: 'septiembre', month: 'Septiembre', start: 45, end: 51, focus: [-4.5, 40.2], zoom: 6.5,
     paradas: [P('Comunitat Valenciana', -0.38, 39.47), P('Camino Portugués', -8.64, 42.05)],
-    cards: [{photo: 'camino_1.jpg', title: 'Camino Portugués', sub: 'Camino de Santiago'}],
+    cards: [
+      {photo: 'camino_1.jpg', title: 'Camino Portugués', sub: 'Camino de Santiago'},
+      // Imagen generada con IA aportada por el equipo (21/12/2026): se rotula como tal.
+      {photo: 'cvalenciana_ia_1.jpg', title: 'Comunitat Valenciana', sub: 'Proyecto autonómico', ai: true},
+    ],
     stamps: [
       {title: 'Congreso de Parálisis Cerebral', place: 'Burgos', month: 'septiembre', at: [-3.7, 42.34]},
       {title: 'Foro Internacional de Turismo', place: 'Roquetas de Mar', month: 'septiembre', at: [-2.61, 36.76]},
@@ -109,8 +114,12 @@ export const SEGMENTS: Segment[] = [
   },
   {
     id: 'octubre-peru', month: 'Octubre', start: 51, end: 56, focus: [-74.5, -12.5], zoom: 4.6,
-    paradas: [P('Perú', -75, -10), P('Lima', -77.04, -12.05), P('Cuzco', -71.97, -13.53)],
-    cards: [{photo: 'peru_mincetur.jpg', title: 'Perú', sub: 'Lima · Cuzco'}],
+    // Indicación del equipo (21/12/2026): solo Perú como destino, con famtrip y entrega de distintivos.
+    paradas: [P('Perú', -73.5, -12.5)],
+    cards: [
+      {photo: 'peru_visita_3.jpg', title: 'Perú', sub: 'Famtrip'},
+      {photo: 'peru_premios.jpg', title: 'Distintivos TUR4all', sub: 'Más de 60 recursos'},
+    ],
     stamps: [{title: 'Nueva York', place: 'Acción promocional', month: 'octubre'}],
   },
   {
@@ -118,6 +127,7 @@ export const SEGMENTS: Segment[] = [
     paradas: [P('Castelldefels', 1.98, 41.28), P('Marbella', -4.89, 36.51)],
     cards: [
       {photo: 'castelldefels_2.jpg', title: 'Castelldefels', sub: 'Barcelona'},
+      {photo: 'marbella_3.jpg', title: 'Marbella', sub: 'Málaga'},
       {photo: 'fetumi_1.jpg', title: 'FETUMI', sub: 'Cuencas Mineras de Asturias', tag: 'Escala'},
     ],
     stamps: [
@@ -131,7 +141,7 @@ export const SEGMENTS: Segment[] = [
     paradas: [P('Bizkaia', -2.94, 43.26)],
     cards: [
       // PENDIENTE: fotos del V Congreso, de TUR4all Connect y de Bizkaia.
-      {photo: null, title: 'V Congreso TUR4all', sub: 'Bilbao', tag: 'Escala'},
+      {photo: 'congreso_3.jpg', title: 'V Congreso TUR4all', sub: 'Bilbao', tag: 'Escala'},
       {photo: null, title: 'TUR4all Connect', sub: 'Primera edición', tag: 'Escala'},
     ],
     stamps: [
@@ -147,7 +157,6 @@ export const SEGMENTS: Segment[] = [
     cards: [],
     stamps: [
       {title: 'Chicago', place: 'Acción promocional', month: 'diciembre'},
-      {title: 'Innovación Turística', place: 'Perú', month: 'diciembre'},
     ],
   },
 ];
@@ -166,8 +175,8 @@ export const COMPANEROS = [
 // PENDIENTE de validar con el equipo: recuento derivado del Excel.
 export const CIFRAS = [
   {n: 8, label: 'países'},
-  {n: 31, label: 'paradas'},
-  {n: 24, label: 'escalas'},
+  {n: 29, label: 'paradas'}, // 31 del Excel sin Lima y Cuzco por separado
+  {n: 23, label: 'escalas'}, // 24 del Excel sin Innovación Turística Perú (era una ponencia)
 ];
 
 export const VISITED_COUNTRIES = ['724', '170', '604', '276', '840', '826', '380', '056'];

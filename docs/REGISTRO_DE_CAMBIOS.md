@@ -72,3 +72,16 @@ Conflictos detectados, sin resolver
 
 Pendiente
 - Lo listado en `docs/producciones/RUTA2026.md`. Nada está aprobado.
+
+## 21/12/2026 (tarde) — Claude — rama `claude/ruta-tur4all-2026`
+
+Qué cambió
+- Borrador v02: fotos nuevas de Bucaramanga, Marbella, Perú (famtrip y entrega de distintivos), Comunitat Valenciana (imagen generada con IA, rotulada) y V Congreso.
+- Perú queda como un solo destino; se retira la escala «Innovación Turística Perú» y la foto del MINCETUR Lab.
+- Cifras provisionales: 29 paradas y 23 escalas.
+
+Por qué
+- Indicaciones del equipo de TUR4all (María Triñanes y Miguel Carrasco) transmitidas por Jesús.
+
+Pendiente
+- Foto de TUR4all Connect (archivos de más de 10 MB), música, tipografía y validación de cifras.

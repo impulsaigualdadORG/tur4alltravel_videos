@@ -59,6 +59,9 @@ export const PhotoCard: React.FC<{card: Card; from: number; to: number; x: numbe
             <div style={{color: C.blanco, fontSize: 34, fontWeight: 900}}>Foto pendiente</div>
           </AbsoluteFill>
         )}
+        {card.ai && (
+          <div style={{position: 'absolute', right: 12, bottom: 12, background: 'rgba(0,0,0,0.6)', color: C.blanco, fontWeight: 800, fontSize: 20, padding: '4px 12px', borderRadius: 8}}>Imagen generada con IA</div>
+        )}
         {card.tag && (
           <div style={{position: 'absolute', left: 14, top: 14, background: C.cian, color: C.verdeOscuro, fontWeight: 900, fontSize: 24, padding: '4px 14px', borderRadius: 10}}>{card.tag}</div>
         )}
