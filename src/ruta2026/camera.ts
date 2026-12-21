@@ -31,7 +31,7 @@ export const cameraAt = (frame: number): Camera => {
     const p = interpolate(t, [0, SEGMENTS[0].start], [0, 1], {extrapolateRight: 'clamp'});
     const lon = interpolate(p, [0, 1], [WORLD_START[0], WORLD_JOURNEY[0]]);
     const lat = interpolate(p, [0, 1], [WORLD_START[1], WORLD_JOURNEY[1]]);
-    return {lon, lat, zoom: 1, ...base};
+    return {lon, lat, zoom: 1, ...base, cy: 1020};
   }
   if (t >= TIMING.outro[0]) {
     const p = (t - TIMING.outro[0]) / (TIMING.outro[1] - TIMING.outro[0]);
@@ -53,7 +53,8 @@ export const cameraAt = (frame: number): Camera => {
   const zoom = Math.max(0.9, zLin * dip);
   // Ligero avance tras aterrizar para que el mapa no quede estático
   const drift = 1 + 0.04 * Math.max(0, (local - fly) / ((s.end - s.start) * FPS));
-  return {lon, lat, zoom: zoom * drift, ...base};
+  const cy = i === 0 ? 1020 + (base.cy - 1020) * e : base.cy;
+  return {lon, lat, zoom: zoom * drift, ...base, cy};
 };
 
 // Momento en que aparece cada parada (fotograma absoluto)
