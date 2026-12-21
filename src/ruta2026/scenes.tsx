@@ -25,14 +25,16 @@ const FlapWord: React.FC<{word: string; start: number; tile: number}> = ({word, 
   );
 };
 
-export const Intro: React.FC = () => {
+// exit 'band': el rojo se recoge en la cabecera (v03); 'up': la pantalla entera sube y deja ver el diseño (v4 y v5)
+export const Intro: React.FC<{exit?: 'band' | 'up'}> = ({exit = 'band'}) => {
   const f = useCurrentFrame();
   const end = sec(SCENES.intro);
-  const h = interpolate(f, [end - 14, end], [1920, BAND_H], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
-  const content = interpolate(f, [end - 16, end - 8], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const h = exit === 'band' ? interpolate(f, [end - 14, end], [1920, BAND_H], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)}) : 1920;
+  const content = exit === 'band' ? interpolate(f, [end - 16, end - 8], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 1;
+  const up = exit === 'up' ? interpolate(f, [end - 14, end], [0, -1920], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.cubic)}) : 0;
   const sub = interpolate(f, [40, 52], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
-    <AbsoluteFill>
+    <AbsoluteFill style={{transform: `translateY(${up}px)`}}>
       <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: h, background: C.rojo}} />
       <div style={{opacity: content}}>
         <div style={{position: 'absolute', top: SAFE.top + 20, width: '100%', display: 'flex', justifyContent: 'center'}}>

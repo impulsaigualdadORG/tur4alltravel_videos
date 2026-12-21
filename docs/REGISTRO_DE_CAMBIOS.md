@@ -108,3 +108,8 @@ Pendiente
 - Qué: nueva composición `Ruta2026Opciones` (`src/ruta2026/opciones/Opciones.tsx`) con cinco fotogramas fijos del mismo momento (febrero, Eje Cafetero): 1 tarjeta de embarque, 2 panel de salidas, 3 cuaderno de viaje, 4 foto a sangre, 5 mapa protagonista sin banda. Propuesta de guion de locución en `docs/producciones/RUTA2026_LOCUCION_PROPUESTA.md`.
 - Por qué: Comunicación no quiere la banda roja lisa de la v03 y pide elegir diseño antes de volver a renderizar; también pide voz en off.
 - Pendiente: elección de diseño (ninguna opción está aprobada), aprobación del guion, voz, música, cifras finales y posición de los subtítulos según el diseño elegido. No se ha hecho render completo.
+
+## 21/12/2026 · Claude · Ruta TUR4all 2026: versiones 4 y 5 en vídeo completo
+- Qué: composiciones `Ruta2026V4` (foto a sangre con mapa en círculo; las tarjetas sin foto llevan fondo verde con la forma de su tipo; cierre en mosaico de fotos) y `Ruta2026V5` (mapa protagonista sin banda, mes en número calado, foto en círculo unida al pin, tarjeta inferior; cierre con el mapa del mundo y logos en color). `MapLayer` y `timeline` aceptan ahora cualquier encuadre; `Intro` admite salida hacia arriba. Copia técnica `public/brand/impulsa-igualdad/derivados/IMP_IG_1_RGB_recortado.svg` (solo cambia el viewBox; el original no se toca).
+- Por qué: Comunicación eligió probar las opciones 4 y 5 de las cinco propuestas.
+- Pendiente: elegir versión; 19 tarjetas sin foto (pedidas a Comunicación); misma duración que la v03 (106,6 s); tipografía, música, voz, cifras y UCAM/Universidad de Murcia siguen pendientes. Son borradores, no exportaciones definitivas.

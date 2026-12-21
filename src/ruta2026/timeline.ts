@@ -6,17 +6,18 @@ import {FPS} from './theme';
 export const VIEWPORT = {x: 88, y: 470, w: 904, h: 440};
 
 export type View = {x: number; y: number; k: number}; // centro en unidades Mercator y escala
+export type Viewport = {x: number; y: number; w: number; h: number};
 
 const merc = (lon: number, lat: number) => {
   const l = (Math.max(-80, Math.min(80, lat)) * Math.PI) / 180;
   return [(lon * Math.PI) / 180, Math.log(Math.tan(Math.PI / 4 + l / 2))];
 };
 
-export const regionView = (id: RegionId): View => {
+export const regionView = (id: RegionId, vp: Viewport = VIEWPORT): View => {
   const [a, b, c, d] = REGIONS[id];
   const [x0, y0] = merc(a, b);
   const [x1, y1] = merc(c, d);
-  const k = Math.min(VIEWPORT.w / (x1 - x0), VIEWPORT.h / (y1 - y0)) * 0.92;
+  const k = Math.min(vp.w / (x1 - x0), vp.h / (y1 - y0)) * 0.92;
   return {x: (x0 + x1) / 2, y: (y0 + y1) / 2, k};
 };
 
@@ -62,7 +63,6 @@ const lerpView = (a: View, b: View, t: number): View => ({
   k: Math.exp(lerp(Math.log(a.k), Math.log(b.k), t)),
 });
 
-const INTRO_VIEW = regionView('mundo');
 
 export const beatAt = (frame: number) => {
   if (frame < JOURNEY_START) return -1;
@@ -70,12 +70,13 @@ export const beatAt = (frame: number) => {
   return idx === -1 ? TIMINGS.length - 1 : idx;
 };
 
-export const viewAt = (frame: number): View => {
+export const viewAt = (frame: number, vp: Viewport = VIEWPORT): View => {
+  const INTRO_VIEW = regionView('mundo', vp);
   if (frame >= OUTRO_START || frame < JOURNEY_START) return INTRO_VIEW;
   const i = beatAt(frame);
   const tm = TIMINGS[i];
-  const to = regionView(BEATS[i].region);
-  const from = i === 0 ? INTRO_VIEW : regionView(BEATS[i - 1].region);
+  const to = regionView(BEATS[i].region, vp);
+  const from = i === 0 ? INTRO_VIEW : regionView(BEATS[i - 1].region, vp);
   const p = tm.moveEnd === tm.start ? 1 : Math.min(1, Math.max(0, (frame - tm.start) / (tm.moveEnd - tm.start)));
   if (!tm.via) return lerpView(from, to, ease(p));
   // Salto largo: se aleja a la vista mundial y vuelve a acercarse

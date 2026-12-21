@@ -5,7 +5,7 @@ import world from 'world-atlas/countries-50m.json';
 import {interpolate, useCurrentFrame} from 'remotion';
 import {C} from './theme';
 import {BEATS, Kind, VISITED_COUNTRIES} from './data';
-import {beatAt, JOURNEY_START, OUTRO_START, TIMINGS, viewAt, VIEWPORT} from './timeline';
+import {beatAt, JOURNEY_START, OUTRO_START, TIMINGS, View, viewAt, VIEWPORT, Viewport} from './timeline';
 
 const PLANE = 'M0,-22 L5,-8 L22,2 L22,7 L5,2 L4,15 L10,20 L10,24 L0,21 L-10,24 L-10,20 L-4,15 L-5,2 L-22,7 L-22,2 L-5,-8 Z';
 export const TICKET_TOP = 950;
@@ -41,7 +41,17 @@ const qPoint = (a: number[], c: number[], b: number[], t: number) => [
   (1 - t) * (1 - t) * a[1] + 2 * (1 - t) * t * c[1] + t * t * b[1],
 ];
 
-export const MapLayer: React.FC = () => {
+// Proyección para un encuadre dado (también la usan las versiones 4 y 5 para colocar elementos)
+export const projFor = (v: View, vp: Viewport = VIEWPORT) =>
+  geoMercator()
+    .center([0, 0])
+    .scale(v.k)
+    .translate([vp.x + vp.w / 2 - v.k * v.x, vp.y + vp.h / 2 + v.k * v.y])
+    .clipExtent([[-60, -60], [1140, 1980]]);
+
+type MapProps = {vp?: Viewport; circle?: {cx: number; cy: number; r: number}; scale?: number; leader?: boolean};
+
+export const MapLayer: React.FC<MapProps> = ({vp = VIEWPORT, circle, scale = 1, leader: withLeader = true}) => {
   const frame = useCurrentFrame();
   const land = useMemo(() => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -49,14 +59,8 @@ export const MapLayer: React.FC = () => {
     return fc.features as {id: string}[];
   }, []);
 
-  const v = viewAt(frame);
-  const cx = VIEWPORT.x + VIEWPORT.w / 2;
-  const cy = VIEWPORT.y + VIEWPORT.h / 2;
-  const proj = geoMercator()
-    .center([0, 0])
-    .scale(v.k)
-    .translate([cx - v.k * v.x, cy + v.k * v.y])
-    .clipExtent([[-60, -60], [1140, 1980]]);
+  const proj = projFor(viewAt(frame, vp), vp);
+  const s = scale;
   const path = geoPath(proj);
   const P = (ll: [number, number]) => proj(ll) as [number, number];
 
@@ -83,12 +87,12 @@ export const MapLayer: React.FC = () => {
     const age = cur - i;
     if (!outro && age > 2) continue;
     const op = outro ? 0.45 : [1, 0.5, 0.22][age];
-    routes.push(<path key={'r' + i} d={d} fill="none" stroke={C.rojo} strokeWidth={active || age === 0 ? 6 : 4} strokeLinecap="round" opacity={op} />);
+    routes.push(<path key={'r' + i} d={d} fill="none" stroke={C.rojo} strokeWidth={(active || age === 0 ? 6 : 4) * s} strokeLinecap="round" opacity={op} />);
     if (active) {
       const h = qPoint(A, Cc, B, prog);
       const h2 = qPoint(A, Cc, B, Math.min(1, prog + 0.02));
       const ang = (Math.atan2(h2[1] - h[1], h2[0] - h[0]) * 180) / Math.PI + 90;
-      routes.push(<path key={'pl' + i} d={PLANE} transform={`translate(${h[0]},${h[1]}) rotate(${ang}) scale(1.5)`} fill={C.rojo} stroke={C.blanco} strokeWidth={2} />);
+      routes.push(<path key={'pl' + i} d={PLANE} transform={`translate(${h[0]},${h[1]}) rotate(${ang}) scale(${1.5 * s})`} fill={C.rojo} stroke={C.blanco} strokeWidth={2} />);
     }
   }
 
@@ -105,23 +109,23 @@ export const MapLayer: React.FC = () => {
       const isActive = !outro && i === cur;
       if (isActive) {
         const age = frame - appear;
-        const s = interpolate(age, [0, 6, 10], [0.2, 1.25, 1], {extrapolateRight: 'clamp'});
+        const pop = interpolate(age, [0, 6, 10], [0.2, 1.25, 1], {extrapolateRight: 'clamp'});
         const ring = interpolate(age, [0, 22], [0, 1], {extrapolateRight: 'clamp'});
         activePins.push(
           <g key={`a${i}-${j}`}>
-            {ring < 1 && <circle cx={x} cy={y} r={18 + 46 * ring} fill="none" stroke={C.rojo} strokeWidth={4} opacity={1 - ring} />}
-            <PinShape kind={BEATS[i].kind} x={x} y={y} r={15 * s} />
+            {ring < 1 && <circle cx={x} cy={y} r={(18 + 46 * ring) * s} fill="none" stroke={C.rojo} strokeWidth={4 * s} opacity={1 - ring} />}
+            <PinShape kind={BEATS[i].kind} x={x} y={y} r={15 * pop * scale} />
           </g>,
         );
       } else {
-        pins.push(<PinShape key={`p${i}-${j}`} kind={BEATS[i].kind} x={x} y={y} r={outro ? 7 : 9} />);
+        pins.push(<PinShape key={`p${i}-${j}`} kind={BEATS[i].kind} x={x} y={y} r={(outro ? 7 : 9) * s} />);
       }
     });
   }
 
   // Línea guía del pin activo a la tarjeta
   let leader: React.ReactNode = null;
-  if (!outro && cur >= 0 && frame >= TIMINGS[cur].moveEnd) {
+  if (withLeader && !outro && cur >= 0 && frame >= TIMINGS[cur].moveEnd) {
     const [x, y] = P(BEATS[cur].pins[0].at);
     const op = interpolate(frame - TIMINGS[cur].moveEnd, [0, 8], [0, 1], {extrapolateRight: 'clamp'});
     const tx = Math.min(800, Math.max(200, x));
@@ -137,16 +141,23 @@ export const MapLayer: React.FC = () => {
 
   return (
     <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
-      <rect width={1080} height={1920} fill={C.mar} />
-      <g opacity={fadeIn}>
-        {land.map((f, idx) => (
-          <path key={idx} d={path(f as never) ?? ''} fill={VISITED_COUNTRIES.includes(f.id) ? C.tierraVisitada : C.tierra} stroke={C.frontera} strokeWidth={1.4} />
-        ))}
+      {circle && (
+        <defs>
+          <clipPath id="mapa-circulo"><circle cx={circle.cx} cy={circle.cy} r={circle.r} /></clipPath>
+        </defs>
+      )}
+      <g clipPath={circle ? 'url(#mapa-circulo)' : undefined}>
+        {circle ? <circle cx={circle.cx} cy={circle.cy} r={circle.r} fill={C.mar} /> : <rect width={1080} height={1920} fill={C.mar} />}
+        <g opacity={fadeIn}>
+          {land.map((f, idx) => (
+            <path key={idx} d={path(f as never) ?? ''} fill={VISITED_COUNTRIES.includes(f.id) ? C.tierraVisitada : C.tierra} stroke={C.frontera} strokeWidth={1.4 * Math.max(0.6, s)} />
+          ))}
+        </g>
+        {leader}
+        {routes}
+        {pins}
+        {activePins}
       </g>
-      {leader}
-      {routes}
-      {pins}
-      {activePins}
     </svg>
   );
 };
