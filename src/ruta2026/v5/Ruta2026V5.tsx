@@ -216,8 +216,9 @@ export const Ruta2026V5: React.FC = () => {
       <Sequence from={CIERRE_START} durationInFrames={OUTRO_START - CIERRE_START} name="Compañeros de viaje">
         <Cierre />
       </Sequence>
-      {/* Locución: guion 3, voz «Daniel - Young, Incredibly Natural» (ElevenLabs), montada con scripts/ruta2026_locucion.py */}
-      <Audio src={staticFile('ruta2026/audio/locucion_guion3.wav')} />
+      {/* Audio: locución del guion 3 (voz «Daniel - Young, Incredibly Natural», ElevenLabs) y música «The Trip» (MarkJuly, Pixabay),
+          mezcladas con scripts/ruta2026_locucion.py y scripts/ruta2026_mezcla.py (-14 LUFS, música ~20 dB bajo la voz) */}
+      <Audio src={staticFile('ruta2026/audio/mezcla_guion3_the_trip.wav')} />
       <Sequence from={0} durationInFrames={leyendaStart} name="Despegue">
         <Intro exit="up" />
       </Sequence>

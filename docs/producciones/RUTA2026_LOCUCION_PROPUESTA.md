@@ -45,4 +45,4 @@ Subtítulos (criterio acordado): solo se subtitula lo que la voz dice y no está
 - Montaje: `python3 -I scripts/ruta2026_locucion.py public/ruta2026/audio/locucion_elevenlabs_daniel_toma1.mp3 public/ruta2026/audio/locucion_guion3.wav 107.6` coloca cada frase en su entrada (`src/ruta2026/locucion.ts`), aplica filtro de graves, de-esser y compresión suave y normaliza a −16 LUFS / −1,5 dBTP. El cierre pasa de 6 a 7 s para que quepa la última frase (total 107,6 s).
 
 ## Mezcla
-Voz por delante, música atenuada cuando habla. Referencia −14 LUFS integrados y −1 dBTP. La música sigue PENDIENTE.
+Música: «Uplifting Acoustic Indie Folk (The Trip)», MarkJuly (Pixabay), elegida por Comunicación el 22/12/2026. Edición en la rejilla de compases y ducking de 21 dB bajo la voz (la música queda unos 18–20 dB por debajo, WCAG 1.4.7). Mezcla a −14 LUFS / −1 dBTP con `scripts/ruta2026_mezcla.py`. PENDIENTE: escucha y aprobación de Comunicación.

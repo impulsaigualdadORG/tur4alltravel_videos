@@ -134,3 +134,7 @@ Pendiente
 ## 22/12/2026 (5) · Claude · Ruta TUR4all 2026: locución montada
 - Qué: toma de ElevenLabs de Comunicación (voz «Daniel - Young, Incredibly Natural») montada frase a frase con `scripts/ruta2026_locucion.py`; entradas y subtítulos ajustados a las pausas reales de la voz (`src/ruta2026/locucion.ts`); `<Audio>` en las versiones 4 y 5; cierre de 7 s (total 107,6 s). Nueva foto de GTM (gtm_2, subida por Comunicación).
 - Pendiente: música de Pixabay (la elige y descarga Comunicación); mezcla final a −14 LUFS; elegir versión 4 o 5; cifras.
+
+## 22/12/2026 (6) · Claude · Ruta TUR4all 2026: música y mezcla
+- Qué: música «Uplifting Acoustic Indie Folk (The Trip)» de MarkJuly (Pixabay, elegida y descargada por Comunicación) en `public/ruta2026/audio/`. `scripts/ruta2026_mezcla.py` la edita sobre su rejilla de compases (117 ppm): la banda entra al empezar el viaje (5,8 s), salta 7 compases en el segundo 62 (tramo sin voz) y el final de la canción cae en el cierre (100,5 s). La música baja 21 dB bajo la voz (queda unos 18–20 dB por debajo, criterio WCAG 1.4.7) y la mezcla se normaliza a −14 LUFS / −1 dBTP. Las versiones 4 y 5 usan la mezcla.
+- Pendiente: revisión de Comunicación de las dos versiones; elegir una; validar cifras; exportación definitiva solo con aprobación expresa.
