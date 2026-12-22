@@ -1,6 +1,6 @@
 # Ruta TUR4all 2026 · Locución: propuesta (PENDIENTE de aprobación)
 
-Fecha: 21/12/2026. Base de tiempos: borrador v03 (106,6 s). Si cambia el diseño o el ritmo, los tiempos se recalculan.
+Fecha: 21/12/2026, actualizada el 22/12/2026. Base de tiempos: v03 y versiones 4 y 5 (106,6 s). Si cambia el diseño o el ritmo, los tiempos se recalculan.
 
 ## Tono
 Referencia: IG10000 (IMPULSA IGUALDAD, diciembre de 2026). Allí la voz serena e institucional se percibió «demasiado pausada… muy triste», y se corrigió hacia una voz cálida, positiva y con ritmo de conversación. Para Ruta 2026 se propone ese mismo punto, con algo más de energía: alguien del equipo que cuenta con orgullo un año de viajes, cercano y sin solemnidad. Registro cercano, porque el público principal de la cuenta de TUR4all son personas con discapacidad, sus familias y el sector turístico.
@@ -11,25 +11,27 @@ Referencia: IG10000 (IMPULSA IGUALDAD, diciembre de 2026). Allí la voz serena e
 - En el texto de locución los números van en letra y TUR4all se escribe con su pronunciación orientativa («tur for ol»). En pantalla se mantiene TUR4all.
 - Las cifras finales (8, 29, 23) están PENDIENTES de validación.
 
-## Guion
-| Entra en | Bloque | Locución (texto para la voz) | Subtítulo en pantalla |
-|---|---|---|---|
-| 0,4 s | Intro | Esto fue nuestro viaje de dos mil veintiséis. Un año de turismo accesible. | Esto fue nuestro viaje de 2026. Un año de turismo accesible |
-| 6,0 s | Enero | Arrancamos en Madrid, con Fitur for ol. | Arrancamos en Madrid, con FITUR4all |
-| 8,3 s | Febrero | En febrero, Flandes… y después Colombia, de Barranquilla al Eje Cafetero. | En febrero, Flandes… y después Colombia, de Barranquilla al Eje Cafetero |
-| 21,5 s | Marzo | Marzo: Chía, Bogotá, Neiva… y Alemania. | Marzo: Chía, Bogotá, Neiva… y Alemania |
-| 30,3 s | Abril | En abril, Mataró y el Vallès Oriental. | En abril, Mataró y el Vallès Oriental |
-| 36,7 s | Mayo | En mayo, Castilla y León, Murcia, Gijón y Lanzarote. | En mayo, Castilla y León, Murcia, Gijón y Lanzarote |
-| 41,1 s | Junio | Junio fue intenso: Ribeira Sacra, Málaga, Torremolinos… y salto a Los Ángeles. | Junio fue intenso: Ribeira Sacra, Málaga, Torremolinos… y salto a Los Ángeles |
-| 52,5 s | Julio | En julio, Madrid y Debagoiena. | En julio, Madrid y Debagoiena |
-| 57,3 s | Septiembre | Septiembre: Comunitat Valenciana y el Camino Portugués. | Septiembre: Comunitat Valenciana y el Camino Portugués |
-| 63,7 s | Octubre | Octubre, a toda velocidad: Castelldefels, Marbella, Nueva York y Perú, donde entregamos distintivos tur for ol a más de sesenta recursos. | Octubre, a toda velocidad: Castelldefels, Marbella, Nueva York y Perú, donde entregamos distintivos TUR4all a más de 60 recursos |
-| 79,5 s | Noviembre | En noviembre, nuestro quinto Congreso Internacional de Turismo Accesible… y el primer tur for ol Connect, en Bilbao. | En noviembre, nuestro V Congreso Internacional de Turismo Accesible… y el primer TUR4all Connect, en Bilbao |
-| 90,2 s | Diciembre | Y cerramos en Vera y Chicago. | Y cerramos en Vera y Chicago |
-| 94,8 s | Cierre | Gracias a todas las entidades que han viajado con nosotros. | Gracias a todas las entidades que han viajado con nosotros |
-| 100,8 s | Outro | Ocho países. Veintinueve paradas. Veintitrés escalas. Próximo destino: dos mil veintisiete. | 8 países · 29 paradas · 23 escalas. Próximo destino: 2027 |
+## Guiones (22/12/2026: tres alternativas para elegir; los tiempos valen para las versiones 4 y 5)
+En el texto que lee la voz, los números van en letra y TUR4all como «tur for ol». En pantalla, tal cual aparece aquí.
 
-Unas 190 palabras: entran en 107 s a ritmo natural, con aire entre bloques para la música.
+| Entra | Guion 1 · Contado (cercano) | Guion 2 · Wrapped (frases cortas) | Guion 3 · Institucional cálido |
+|---|---|---|---|
+| 0,4 s | Esto fue nuestro viaje de 2026. Un año de turismo accesible. | Así fue nuestro 2026. Un año de turismo accesible. | Nuestro viaje de 2026: un año trabajando por un turismo accesible. |
+| 6,0 s | Arrancamos en Madrid, con FITUR4all. | Enero: FITUR4all. | Empezamos en FITUR4all, en Madrid. |
+| 8,3 s | En febrero, Flandes… y después Colombia, de Barranquilla al Eje Cafetero. | Febrero: Flandes. Y Colombia, de norte a sur. | En febrero llevamos el proyecto país a Colombia, del Caribe al Eje Cafetero. |
+| 21,5 s | Marzo: Chía, Bogotá, Neiva… y Alemania. | Marzo: Bogotá, Neiva, Alemania y Berlín. | En marzo seguimos en Cundinamarca y Neiva, y promocionamos el turismo accesible en Alemania. |
+| 30,3 s | En abril, Mataró y el Vallès Oriental. | Abril: Mataró, el Vallès y Palma. | En abril, trabajo en destino en Mataró y el Vallès Oriental. |
+| 36,7 s | En mayo, Castilla y León, Murcia, Gijón y Lanzarote. | Mayo: Castilla y León, Murcia, Gijón y Lanzarote. | En mayo, Castilla y León, Murcia, Gijón y Lanzarote. |
+| 41,1 s | Junio fue intenso: Ribeira Sacra, Málaga, Torremolinos… y salto a Los Ángeles. | Junio: Galicia, la Costa del Sol, Génova… y Los Ángeles. | En junio, Ribeira Sacra y la Costa del Sol, y presencia en Génova y Los Ángeles. |
+| 52,5 s | En julio, Madrid y Debagoiena. | Julio: Madrid y Debagoiena. | En julio, Madrid y Debagoiena. |
+| 57,3 s | Septiembre: Comunitat Valenciana y el Camino Portugués. | Septiembre: Comunitat Valenciana y el Camino. | En septiembre, la Comunitat Valenciana y el Camino Portugués. |
+| 63,7 s | Octubre, a toda velocidad: Castelldefels, Marbella, Nueva York y Perú, donde entregamos distintivos TUR4all a más de 60 recursos. | Octubre: Marbella, Nueva York y Perú. Distintivos TUR4all para más de 60 recursos. | En octubre, más de 60 recursos de Perú recibieron el distintivo TUR4all. |
+| 79,5 s | En noviembre, nuestro V Congreso Internacional de Turismo Accesible… y el primer TUR4all Connect, en Bilbao. | Noviembre: Bilbao. Congreso, Connect… y Londres. | En noviembre celebramos en Bilbao el V Congreso Internacional de Turismo Accesible y el primer TUR4all Connect. |
+| 90,2 s | Y cerramos en Vera y Chicago. | Diciembre: Vera y Chicago. | Y cerramos el año en Vera y en Chicago. |
+| 94,8 s | Gracias a todas las entidades que han viajado con nosotros. | Gracias a quienes viajan con nosotros. | Gracias a las entidades que nos han acompañado. |
+| 100,8 s | 8 países. 29 paradas. 23 escalas. Próximo destino: 2027. | 8 países. 29 paradas. 23 escalas. Próximo destino: 2027. | 8 países, 29 paradas y 23 escalas. Próximo destino: 2027. |
+
+PENDIENTE: elección de guion; cifras finales por validar.
 
 ## Ajustes de ElevenLabs (según IG10000)
 - Modelo Eleven v4, no Turbo. Idioma: Español. Quitar «Small Room».

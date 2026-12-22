@@ -56,14 +56,14 @@ export const BEATS: Beat[] = [
   {kind: 'parada', month: 'Febrero', title: 'Salento, Santa Rosa de Cabal y Calarcá', sub: 'Eje Cafetero', pins: [p('Salento', [-75.57, 4.64]), p('Santa Rosa de Cabal', [-75.62, 4.87]), p('Calarcá', [-75.64, 4.53])], region: 'colombia', photo: 'salento_3.jpg', hold: 2.0},
   {kind: 'parada', month: 'Febrero', title: 'Barranquilla y Sincelejo', sub: 'Caribe colombiano', pins: [p('Barranquilla', [-74.8, 10.96]), p('Sincelejo', [-75.4, 9.3])], region: 'colombia', photo: 'barranquilla_2.jpg', hold: 1.8},
   {kind: 'parada', month: 'Febrero', title: 'Cali y Bucaramanga', sub: 'Trabajo en destino', pins: [p('Cali', [-76.53, 3.45]), p('Bucaramanga', [-73.12, 7.12])], region: 'colombia', photo: 'cali_2.jpg', hold: 1.8},
-  {kind: 'escala', month: 'Febrero', title: 'ANATO', sub: 'Bogotá', pins: [p('ANATO', BOG)], region: 'colombia', hold: 1.35},
+  {kind: 'escala', month: 'Febrero', title: 'ANATO', sub: 'Bogotá', pins: [p('ANATO', BOG)], region: 'colombia', photo: 'anato_2.jpg', hold: 1.35},
   // Marzo
   {kind: 'parada', month: 'Marzo', title: 'Chía y Bogotá', sub: 'Cundinamarca', pins: [p('Chía', [-74.06, 4.86]), p('Bogotá', BOG)], region: 'colombia', photo: 'bogota_marzo3.jpg', hold: 1.8},
   {kind: 'parada', month: 'Marzo', title: 'Neiva', sub: 'Desierto de la Tatacoa', pins: [p('Neiva', [-75.28, 2.93])], region: 'colombia', photo: 'neiva_tatacoa.jpg', hold: 1.8},
   {kind: 'parada', month: 'Marzo', title: 'Alemania', sub: 'Promoción todo el año', pins: [p('Alemania', [10.4, 51.2])], region: 'europa', photo: 'alemania_15oct.jpg', hold: 1.8},
-  {kind: 'escala', month: 'Marzo', title: 'ITB', sub: 'Berlín', pins: [p('ITB', [13.4, 52.52])], region: 'europa', hold: 1.35},
+  {kind: 'escala', month: 'Marzo', title: 'ITB', sub: 'Berlín', pins: [p('ITB', [13.4, 52.52])], region: 'europa', photo: 'itb_berlin.jpg', hold: 1.35},
   // Abril
-  {kind: 'escala', month: 'Abril', title: 'GTM', sub: 'Oberhausen', pins: [p('GTM', [6.85, 51.47])], region: 'europa', hold: 1.35},
+  {kind: 'escala', month: 'Abril', title: 'GTM', sub: 'Oberhausen', pins: [p('GTM', [6.85, 51.47])], region: 'europa', photo: 'gtm_1.jpg', hold: 1.35},
   {kind: 'parada', month: 'Abril', title: 'Mataró y Vallès Oriental', sub: 'Barcelona', pins: [p('Mataró', [2.44, 41.54]), p('Vallès Oriental', [2.29, 41.61])], region: 'espana', photo: 'mataro_1.jpg', hold: 1.8},
   {kind: 'escala', month: 'Abril', title: 'CEST 2026 y Todo un país de turismo', sub: 'Palma y Madrid', pins: [p('CEST 2026', [2.65, 39.57]), p('Todo un país de turismo', MAD)], region: 'espana', photo: 'cest_2.jpg', hold: 1.9},
   // Mayo
