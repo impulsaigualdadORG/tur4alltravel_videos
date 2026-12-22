@@ -11,6 +11,7 @@ import {Beat, BEATS, CIFRAS, SCENES} from '../data';
 import {beatAt, CIERRE_START, JOURNEY_START, OUTRO_START, sec, TIMINGS, TOTAL_FRAMES} from '../timeline';
 import {MapLayer} from '../MapLayer';
 import {KindIcon, Logo} from '../components';
+import {ASPECT} from '../fotosMeta';
 import {Cierre, Intro, Leyenda} from '../scenes';
 
 const MINI = {cx: 851, cy: 407, r: 118};
@@ -21,6 +22,20 @@ const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const Backdrop: React.FC<{beat: Beat | null; t: number}> = ({beat, t}) => {
   if (beat?.photo) {
     const k = 1.03 + 0.07 * Math.min(1, t / 90);
+    const aspect = ASPECT[beat.photo] ?? 1;
+    if (aspect > 1.05) {
+      // Foto horizontal: entera de lado a lado sobre un fondo desenfocado de sí misma (no se recorta a nadie)
+      const h = 1080 / aspect;
+      const kk = 1 + 0.04 * Math.min(1, t / 90);
+      return (
+        <AbsoluteFill style={{background: '#000'}}>
+          <Img src={staticFile(`ruta2026/fotos/fondo/${beat.photo}`)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.05 + 0.05 * Math.min(1, t / 90)})`}} />
+          <div style={{position: 'absolute', left: 0, top: 760 - h / 2, width: 1080, height: h, overflow: 'hidden', boxShadow: '0 20px 60px rgba(0,0,0,0.45)'}}>
+            <Img src={staticFile(`ruta2026/fotos/${beat.photo}`)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${kk})`}} />
+          </div>
+        </AbsoluteFill>
+      );
+    }
     return (
       <AbsoluteFill style={{background: '#000'}}>
         <Img src={staticFile(`ruta2026/fotos/${beat.photo}`)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${k})`}} />
