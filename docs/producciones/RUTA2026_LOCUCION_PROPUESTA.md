@@ -41,7 +41,7 @@ Subtítulos (criterio acordado): solo se subtitula lo que la voz dice y no está
 - WAV 48 kHz si está disponible.
 - Etiqueta inicial: `[Spanish from Spain, warm, upbeat and confident voice-over, natural conversational pace]`. Para el cierre, `[warm, smiling]`.
 - Una toma completa; en edición cada frase se coloca en su mes.
-- PROPUESTA de voz: «Gabriel Blanco» (voz de España, cálida y expresiva; ya figuraba como referencia en el repositorio). En IG10000 se usó «Daniel» para IMPULSA IGUALDAD; otra voz para TUR4all separa las marcas. PENDIENTE de aprobación.
+- Voz aprobada por Comunicación (22/12/2026): «Gabriel Blanco» (ElevenLabs, ID 4R9s73RrCF4wi6GqmzrT; voz de España, cálida y expresiva). Distinta de «Daniel», usada en IG10000 para IMPULSA IGUALDAD. La genera Comunicación en ElevenLabs y sube el WAV; desde la sesión de Claude no hay acceso a ElevenLabs.
 
 ## Mezcla
 Voz por delante, música atenuada cuando habla. Referencia −14 LUFS integrados y −1 dBTP. La música sigue PENDIENTE.
