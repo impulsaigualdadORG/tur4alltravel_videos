@@ -150,3 +150,7 @@ Pendiente
 ## 22/12/2026 (9) · Claude · Ruta TUR4all 2026: propuesta de guion 3 ampliado
 - Qué: Comunicación pide menos silencio y subtítulos para toda la voz. Propuesta de 20 frases (antes 14) alineadas con las tarjetas, todas subtituladas, en `RUTA2026_LOCUCION_PROPUESTA.md`.
 - Pendiente: aprobación del texto; nueva toma de ElevenLabs con la voz «Daniel - Young, Incredibly Natural»; volver a montar voz, subtítulos y mezcla.
+
+## 22/12/2026 (10) · Claude · Ruta TUR4all 2026: locución ampliada (toma 2) y subtítulos completos
+- Qué: toma 2 de ElevenLabs (20 frases, 90,7 s) montada con entradas ajustadas a las tarjetas; `locucion.ts` reescrito con bloques de subtítulo por frase y tiempos calculados de la toma; subtítulos en todas las frases salvo apertura y cifras finales (ya en pantalla), condensados donde hacía falta. Subtítulos por encima de todas las escenas. Filas de «Compañeros de viaje» más compactas (terminan en y 1076). Salto de la música en el segundo 62 (pausa entre septiembre y octubre).
+- Pendiente: revisión de Comunicación; elegir versión; cifras; exportación definitiva con aprobación expresa.

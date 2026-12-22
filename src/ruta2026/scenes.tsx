@@ -95,7 +95,7 @@ export const Cierre: React.FC = () => {
         const a = 16 + i * 8;
         const p = interpolate(f, [a, a + 10], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
         return (
-          <div key={i} style={{position: 'absolute', left: SAFE.left, width: SAFE.right - SAFE.left, top: 560 + i * 84, height: 72, background: C.blanco, borderRadius: 14, display: 'flex', alignItems: 'center', padding: '0 26px', color: C.verdeOscuro, fontSize: name.length > 40 ? 28 : 34, fontWeight: 800, opacity: p, transform: `translateX(${(1 - p) * 60}px)`}}>
+          <div key={i} style={{position: 'absolute', left: SAFE.left, width: SAFE.right - SAFE.left, top: 540 + i * 78, height: 68,  /* termina en 1076: deja libre la franja de subtítulos */ background: C.blanco, borderRadius: 14, display: 'flex', alignItems: 'center', padding: '0 26px', color: C.verdeOscuro, fontSize: name.length > 40 ? 28 : 34, fontWeight: 800, opacity: p, transform: `translateX(${(1 - p) * 60}px)`}}>
             {name}
           </div>
         );

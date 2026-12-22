@@ -61,7 +61,9 @@ Motivo: con 14 frases quedaban silencios de hasta 12 s y solo tres frases tenía
 | 95,2 s | Compañeros de viaje | Gracias a las entidades que nos han acompañado: juntas hacemos un turismo más accesible. |
 | 100,8 s | Cierre | 8 países, 29 paradas y 23 escalas. Próximo destino: 2027. |
 
-PENDIENTE: aprobación del texto, nueva toma en ElevenLabs (misma voz y ajustes) y validación de las cifras.
+Toma 2 (22/12/2026): `public/ruta2026/audio/locucion_elevenlabs_daniel_toma2.mp3`, 90,7 s, misma voz y ajustes. Montada frase a frase (`src/ruta2026/locucion.ts`); silencios de voz máximos de ~3 s.
+
+Subtítulos de la toma 2 (criterio propuesto por Claude a petición de Comunicación): sin subtítulo la apertura y las cifras finales, porque la pantalla ya muestra ese texto; literal cuando se lee con comodidad; condensado cuando la voz va a ~19–20 caracteres/s (sin «Después», «Además», «Seguimos en», «la red europea», «celebramos nuestro»); en el agradecimiento solo «Juntas hacemos un turismo más accesible», porque el panel ya dice «Gracias por acompañarnos». Media ≈ 15 caracteres/s. PENDIENTE: revisión de Comunicación y validación de las cifras.
 
 ## Ajustes de ElevenLabs (según IG10000)
 - Modelo Eleven v4, no Turbo. Idioma: Español. Quitar «Small Room».

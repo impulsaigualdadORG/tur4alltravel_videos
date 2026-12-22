@@ -13,7 +13,7 @@ import librosa
 MUSICA, VOZ, SALIDA, TOTAL = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4])
 SR = 48000
 INICIO_VIAJE = 5.8          # JOURNEY_START
-CORTE_VIDEO = 64.0          # segundo del vídeo donde se hace el salto (tramo sin voz de octubre)
+CORTE_VIDEO = 62.9          # segundo del vídeo donde se hace el salto (pausa sin voz entre septiembre y octubre)
 SALTO_COMPASES = 7
 MUSICA_DB = -3.0            # ganancia de la música sin voz (antes de normalizar el total)
 DUCK_DB = -21.0             # bajo la voz, la música queda ~20 dB por debajo (WCAG 1.4.7, audio de fondo)

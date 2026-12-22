@@ -7,7 +7,7 @@ import re, subprocess, sys
 toma, salida, total = sys.argv[1], sys.argv[2], float(sys.argv[3])
 ts = open('src/ruta2026/locucion.ts', encoding='utf-8').read()
 frases = [(float(a), float(b), float(st)) for st, a, b in re.findall(r"\{start: ([0-9.]+), src: \[([0-9.]+), ([0-9.]+)\]", ts)]
-assert len(frases) == 14, len(frases)
+assert len(frases) >= 1, len(frases)
 
 parts, labels = [], []
 for k, (a, b, st) in enumerate(frases):

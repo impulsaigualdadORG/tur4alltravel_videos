@@ -223,7 +223,6 @@ export const Ruta2026V4: React.FC = () => {
           <Titles />
         </>
       )}
-      <Subtitulos />
       <Sequence from={leyendaStart} durationInFrames={JOURNEY_START - leyendaStart} name="Cómo leer la ruta">
         <Leyenda />
       </Sequence>
@@ -236,6 +235,8 @@ export const Ruta2026V4: React.FC = () => {
       {/* Audio: locución del guion 3 (voz «Daniel - Young, Incredibly Natural», ElevenLabs) y música «The Trip» (MarkJuly, Pixabay),
           mezcladas con scripts/ruta2026_locucion.py y scripts/ruta2026_mezcla.py (-14 LUFS, música ~20 dB bajo la voz) */}
       <Audio src={staticFile('ruta2026/audio/mezcla_guion3_the_trip.wav')} />
+      {/* Subtítulos por encima de todas las escenas (también del panel «Compañeros de viaje») */}
+      <Subtitulos />
       <Sequence from={0} durationInFrames={leyendaStart} name="Despegue">
         <Intro exit="up" />
       </Sequence>
