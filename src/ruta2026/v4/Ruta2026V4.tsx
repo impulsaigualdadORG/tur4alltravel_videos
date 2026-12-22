@@ -13,6 +13,7 @@ import {MapLayer} from '../MapLayer';
 import {KindIcon, Logo} from '../components';
 import {ASPECT} from '../fotosMeta';
 import {Cierre, Intro, Leyenda} from '../scenes';
+import {Subtitulos} from '../Subtitulos';
 
 const MINI = {cx: 851, cy: 407, r: 118};
 const VP_MINI = {x: MINI.cx - 88, y: MINI.cy - 88, w: 176, h: 176};
@@ -222,6 +223,7 @@ export const Ruta2026V4: React.FC = () => {
           <Titles />
         </>
       )}
+      <Subtitulos top={560} />
       <Sequence from={leyendaStart} durationInFrames={JOURNEY_START - leyendaStart} name="Cómo leer la ruta">
         <Leyenda />
       </Sequence>

@@ -122,3 +122,7 @@ Pendiente
 ## 22/12/2026 (2) · Claude · Ruta TUR4all 2026: últimas fotos y tres guiones
 - Qué: fotos de ANATO (anato_febrero (2), grupo en el estand de Bogotá), ITB (subida por Comunicación, estand de Ecuador) y GTM (GTM_abril): las 40 tarjetas tienen foto. Se descarta anato_febrero (4) porque en pantalla pone «Bogotá 2025». `RUTA2026_LOCUCION_PROPUESTA.md` recoge tres guiones alternativos (contado, Wrapped e institucional cálido).
 - Pendiente: elegir versión (4 o 5) y guion; voz; música; cifras; confirmar Bizkaia. Sin render nuevo hasta la elección.
+
+## 22/12/2026 (3) · Claude · Ruta TUR4all 2026: guion 3 y subtítulos
+- Qué: Comunicación elige el guion 3 (institucional cálido). `src/ruta2026/locucion.ts` recoge cada frase con su entrada alineada con las tarjetas, el texto para ElevenLabs y si lleva subtítulo. Criterio acordado: solo se subtitula lo que la voz dice y no está ya escrito en pantalla (febrero, marzo y junio). `src/ruta2026/Subtitulos.tsx`: Nunito ExtraBold 46 px, blanco sobre negro al 85 % (contraste > 15:1), dos líneas como máximo con cortes a mano, ≤ 15 caracteres por segundo, sin parpadeo entre bloques. Versión 4: franja y 560; versión 5: franja y 462, con el mapa desplazado a y 625 y las fotos en círculo por debajo de la franja.
+- Pendiente: los tiempos son provisionales hasta tener el audio real; voz (propuesta: Gabriel Blanco); elegir versión 4 o 5; música; cifras.

@@ -12,8 +12,10 @@ import {beatAt, CIERRE_START, JOURNEY_START, OUTRO_START, regionView, sec, TIMIN
 import {MapLayer, projFor} from '../MapLayer';
 import {KindIcon, Logo} from '../components';
 import {Cierre, Intro, Leyenda} from '../scenes';
+import {Subtitulos} from '../Subtitulos';
 
-const VP = {x: 88, y: 500, w: 904, h: 520};
+// El mapa empieza en 625 para dejar libre la franja de subtítulos (462–610)
+const VP = {x: 88, y: 625, w: 904, h: 400};
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const NUM: Record<string, string> = {
   Enero: '01', Febrero: '02', Marzo: '03', Abril: '04', Mayo: '05', Junio: '06', Julio: '07',
@@ -67,7 +69,7 @@ const R = 150;
 const badgeFor = (i: number) => {
   const [px, py] = projFor(regionView(BEATS[i].region, VP), VP)(BEATS[i].pins[0].at) as [number, number];
   const bx = px < 540 ? 992 - R - 10 : 88 + R + 10;
-  const by = Math.min(880, Math.max(650, py - 40));
+  const by = Math.min(880, Math.max(775, py - 40)); // por debajo de la franja de subtítulos
   return {px, py, bx, by};
 };
 
@@ -204,6 +206,7 @@ export const Ruta2026V5: React.FC = () => {
           <Cards />
         </>
       )}
+      <Subtitulos top={462} />
       <Sequence from={leyendaStart} durationInFrames={JOURNEY_START - leyendaStart} name="Cómo leer la ruta">
         <Leyenda />
       </Sequence>
