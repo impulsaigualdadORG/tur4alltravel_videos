@@ -83,7 +83,7 @@ const Backdrops: React.FC = () => {
 
 // Degradados para que el texto blanco se lea sobre cualquier foto
 const Scrims: React.FC = () => (
-  <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.25) 22%, rgba(0,0,0,0) 34%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.55) 52%, rgba(0,0,0,0.86) 66%, rgba(0,0,0,0.9) 100%)'}} />
+  <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.25) 22%, rgba(0,0,0,0) 34%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.5) 48%, rgba(0,0,0,0.84) 58%, rgba(0,0,0,0.84) 66%, rgba(0,0,0,0.45) 76%, rgba(0,0,0,0.35) 100%)'}} />
 );
 
 // ---------- Cabecera: «Nuestro viaje 2026» y el mes ----------
@@ -124,7 +124,7 @@ const TitleBlock: React.FC<{beat: Beat; p: number; out: number}> = ({beat, p, ou
   const fs = len > 44 ? 54 : len > 28 ? 64 : len > 16 ? 76 : 88;
   const isParada = beat.kind === 'parada';
   return (
-    <div style={{position: 'absolute', left: SAFE.left, width: 780, bottom: 1920 - 1140, fontFamily: FONT, color: C.blanco, opacity: p * out, transform: `translateY(${(1 - p) * 40 - (1 - out) * 30}px)`}}>
+    <div style={{position: 'absolute', left: SAFE.left, width: 780, bottom: 1920 - 1088, fontFamily: FONT, color: C.blanco, opacity: p * out, transform: `translateY(${(1 - p) * 40 - (1 - out) * 30}px)`}}>
       <div style={{display: 'inline-flex', alignItems: 'center', gap: 12, background: isParada ? C.rojo : C.verdeOscuro, border: isParada ? 'none' : `3px solid ${C.blanco}`, borderRadius: 10, padding: '6px 18px 6px 10px'}}>
         <KindIcon kind={beat.kind} size={38} light />
         <span style={{fontSize: 32, fontWeight: 900, letterSpacing: 2}}>{isParada ? 'PARADA' : 'ESCALA'}</span>
@@ -192,10 +192,10 @@ const OutroMosaico: React.FC = () => {
           );
         })}
       </div>
-      <div style={{position: 'absolute', left: SAFE.left, top: 860, opacity: dest, transform: `translateY(${(1 - dest) * 24}px)`}}>
+      <div style={{position: 'absolute', left: 0, width: 1080, textAlign: 'center', top: 860, opacity: dest, transform: `translateY(${(1 - dest) * 24}px)`}}>
         <div style={{display: 'inline-block', background: C.rojo, color: C.blanco, fontSize: 64, fontWeight: 900, padding: '8px 24px', borderRadius: 12}}>Próximo destino: 2027</div>
       </div>
-      <div style={{position: 'absolute', left: SAFE.left, top: 1010, display: 'flex', alignItems: 'center', gap: 44, opacity: logos}}>
+      <div style={{position: 'absolute', left: 0, width: 1080, top: 1010, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 44, opacity: logos}}>
         <Logo src="brand/tur4all/TUR4all_logo_blanco_horizontal.svg" height={96} />
         <div style={{width: 3, height: 76, background: C.blanco}} />
         <Logo src="brand/impulsa-igualdad/derivados/IMP_IG_1_RB_sin_fondo.svg" height={62} />
@@ -223,7 +223,7 @@ export const Ruta2026V4: React.FC = () => {
           <Titles />
         </>
       )}
-      <Subtitulos top={560} />
+      <Subtitulos />
       <Sequence from={leyendaStart} durationInFrames={JOURNEY_START - leyendaStart} name="Cómo leer la ruta">
         <Leyenda />
       </Sequence>

@@ -14,8 +14,8 @@ import {KindIcon, Logo} from '../components';
 import {Cierre, Intro, Leyenda} from '../scenes';
 import {Subtitulos} from '../Subtitulos';
 
-// El mapa empieza en 625 para dejar libre la franja de subtítulos (462–610)
-const VP = {x: 88, y: 625, w: 904, h: 400};
+// Mapa entre la cabecera y la tarjeta; los subtítulos van abajo (1105–1250)
+const VP = {x: 88, y: 480, w: 904, h: 390};
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const NUM: Record<string, string> = {
   Enero: '01', Febrero: '02', Marzo: '03', Abril: '04', Mayo: '05', Junio: '06', Julio: '07',
@@ -24,7 +24,7 @@ const NUM: Record<string, string> = {
 
 // Velo blanco arriba para que el título se lea sobre el mapa
 const TopFade: React.FC = () => (
-  <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 560, background: 'linear-gradient(180deg, #fff 0%, #fff 70%, rgba(255,255,255,0) 100%)'}} />
+  <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 480, background: 'linear-gradient(180deg, #fff 0%, #fff 78%, rgba(255,255,255,0) 100%)'}} />
 );
 
 // ---------- Cabecera: número del mes calado y nombre ----------
@@ -65,11 +65,11 @@ const MonthHeader: React.FC<{title?: string}> = ({title}) => {
 };
 
 // ---------- Foto en círculo unida al pin ----------
-const R = 150;
+const R = 130;
 const badgeFor = (i: number) => {
   const [px, py] = projFor(regionView(BEATS[i].region, VP), VP)(BEATS[i].pins[0].at) as [number, number];
   const bx = px < 540 ? 992 - R - 10 : 88 + R + 10;
-  const by = Math.min(880, Math.max(775, py - 40)); // por debajo de la franja de subtítulos
+  const by = Math.min(720, Math.max(620, py - 40)); // entre la cabecera y la tarjeta
   return {px, py, bx, by};
 };
 
@@ -123,7 +123,7 @@ const InfoCard: React.FC<{beat: Beat; p: number; out: number}> = ({beat, p, out}
   const fs = len > 44 ? 38 : len > 28 ? 44 : 52;
   const isParada = beat.kind === 'parada';
   return (
-    <div style={{position: 'absolute', left: SAFE.left, width: 760, bottom: 1920 - 1240, fontFamily: FONT, opacity: p * out, transform: `translateY(${(1 - p) * 40 + (1 - out) * 20}px)`}}>
+    <div style={{position: 'absolute', left: SAFE.left, width: 760, bottom: 1920 - 1088, fontFamily: FONT, opacity: p * out, transform: `translateY(${(1 - p) * 40 + (1 - out) * 20}px)`}}>
       <div style={{background: C.blanco, borderRadius: 24, padding: '22px 30px 24px', borderLeft: `14px solid ${isParada ? C.rojo : C.verdeOscuro}`, boxShadow: '0 14px 30px rgba(0,0,0,0.16)', color: C.verdeOscuro}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 10, fontSize: 26, fontWeight: 900, letterSpacing: 2}}>
           <KindIcon kind={beat.kind} size={32} />
@@ -176,8 +176,8 @@ const Outro: React.FC = () => {
         })}
       </div>
       <div style={{position: 'absolute', left: SAFE.left, width: SAFE.right - SAFE.left, top: 960, background: C.blanco, borderRadius: 28, padding: '26px 36px', boxShadow: '0 16px 36px rgba(0,0,0,0.16)', borderLeft: `14px solid ${C.rojo}`, opacity: dest, transform: `translateY(${(1 - dest) * 24}px)`}}>
-        <div style={{color: C.rojo, fontSize: 66, fontWeight: 900, lineHeight: 1}}>Próximo destino: 2027</div>
-        <div style={{display: 'flex', alignItems: 'center', gap: 44, marginTop: 26, opacity: logos}}>
+        <div style={{color: C.rojo, fontSize: 66, fontWeight: 900, lineHeight: 1, textAlign: 'center'}}>Próximo destino: 2027</div>
+        <div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 44, marginTop: 26, opacity: logos}}>
           <Logo src="brand/tur4all/TUR4all_logo_color_vectorial.svg" height={130} />
           <div style={{width: 3, height: 100, background: C.verdeOscuro}} />
           <Logo src="brand/impulsa-igualdad/derivados/IMP_IG_1_RGB_recortado.svg" height={78} />
@@ -206,7 +206,7 @@ export const Ruta2026V5: React.FC = () => {
           <Cards />
         </>
       )}
-      <Subtitulos top={462} />
+      <Subtitulos />
       <Sequence from={leyendaStart} durationInFrames={JOURNEY_START - leyendaStart} name="Cómo leer la ruta">
         <Leyenda />
       </Sequence>

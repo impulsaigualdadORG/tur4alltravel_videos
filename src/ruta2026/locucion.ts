@@ -18,13 +18,13 @@ export const LOCUCION: Linea[] = [
   {start: 6.0, src: [5.02, 7.06], texto: 'Empezamos en FITUR4all, en Madrid.', voz: 'Empezamos en Fitur for ol, en Madrid.', sub: false, por: 'Tarjeta «FITUR4all · Madrid».'},
   {start: 10.2, src: [7.5, 11.66], texto: 'En febrero llevamos el proyecto país a Colombia, del Caribe al Eje Cafetero.', voz: 'En febrero llevamos el proyecto país a Colombia, del Caribe al Eje Cafetero.', sub: true, por: 'Resume varias tarjetas que no están a la vez en pantalla.',
     trozos: [
-      {texto: 'En febrero llevamos\nel proyecto país a Colombia,', start: 10.1, end: 12.6},
+      {texto: 'En febrero llevamos el\nproyecto país a Colombia,', start: 10.1, end: 12.6},
       {texto: 'del Caribe al Eje Cafetero.', start: 12.6, end: 15.1},
     ]},
   {start: 21.6, src: [12.05, 16.51], texto: 'En marzo seguimos en Cundinamarca y Neiva, y promocionamos el turismo accesible en Alemania.', voz: 'En marzo seguimos en Cundinamarca y Neiva, y promocionamos el turismo accesible en Alemania.', sub: true, por: '«Promocionamos el turismo accesible» no está escrito en pantalla.',
     trozos: [
-      {texto: 'En marzo seguimos\nen Cundinamarca y Neiva,', start: 21.5, end: 23.8},
-      {texto: 'y promocionamos\nel turismo accesible en Alemania.', start: 23.8, end: 26.8},
+      {texto: 'En marzo seguimos en\nCundinamarca y Neiva,', start: 21.5, end: 23.8},
+      {texto: 'y promocionamos el turismo\naccesible en Alemania.', start: 23.8, end: 26.8},
     ]},
   {start: 32.5, src: [16.94, 19.83], texto: 'En abril, trabajo en destino en Mataró y el Vallès Oriental.', voz: 'En abril, trabajo en destino en Mataró y el Vallés Oriental.', sub: false, por: 'Tarjeta «Mataró y Vallès Oriental».'},
   {start: 36.8, src: [20.3, 23.63], texto: 'En mayo, Castilla y León, Murcia, Gijón y Lanzarote.', voz: 'En mayo, Castilla y León, Murcia, Gijón y Lanzarote.', sub: false, por: 'Tarjetas «Castilla y León» y «Murcia, Gijón y Lanzarote».'},

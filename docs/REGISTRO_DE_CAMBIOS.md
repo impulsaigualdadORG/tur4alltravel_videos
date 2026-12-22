@@ -138,3 +138,7 @@ Pendiente
 ## 22/12/2026 (6) · Claude · Ruta TUR4all 2026: música y mezcla
 - Qué: música «Uplifting Acoustic Indie Folk (The Trip)» de MarkJuly (Pixabay, elegida y descargada por Comunicación) en `public/ruta2026/audio/`. `scripts/ruta2026_mezcla.py` la edita sobre su rejilla de compases (117 ppm): la banda entra al empezar el viaje (5,8 s), salta 7 compases en el segundo 62 (tramo sin voz) y el final de la canción cae en el cierre (100,5 s). La música baja 21 dB bajo la voz (queda unos 18–20 dB por debajo, criterio WCAG 1.4.7) y la mezcla se normaliza a −14 LUFS / −1 dBTP. Las versiones 4 y 5 usan la mezcla.
 - Pendiente: revisión de Comunicación de las dos versiones; elegir una; validar cifras; exportación definitiva solo con aprobación expresa.
+
+## 22/12/2026 (7) · Claude · Ruta TUR4all 2026: subtítulos abajo y logos centrados
+- Qué (petición de Comunicación tras revisar): subtítulos anclados abajo, en la última franja de la zona segura (terminan en y 1250 y no pasan de x 850), Nunito ExtraBold 44 px con cortes de línea nuevos; título (v4) y tarjeta (v5) suben a y 1088 para dejarles sitio. En la v5 el mapa vuelve a y 480–870 y la foto en círculo pasa a 260 px. Cierre: logos y «Próximo destino: 2027» centrados en las dos versiones. En la v4 el degradado oscuro se limita a la zona del texto y por debajo de la zona segura se ve la foto.
+- Pendiente: revisión de Comunicación; elegir versión; cifras; exportación definitiva con aprobación expresa.
