@@ -63,7 +63,7 @@ export const BEATS: Beat[] = [
   {kind: 'parada', month: 'Marzo', title: 'Alemania', sub: 'Promoción todo el año', pins: [p('Alemania', [10.4, 51.2])], region: 'europa', photo: 'alemania_15oct.jpg', hold: 1.8},
   {kind: 'escala', month: 'Marzo', title: 'ITB', sub: 'Berlín', pins: [p('ITB', [13.4, 52.52])], region: 'europa', photo: 'itb_berlin.jpg', hold: 1.35},
   // Abril
-  {kind: 'escala', month: 'Abril', title: 'GTM', sub: 'Oberhausen', pins: [p('GTM', [6.85, 51.47])], region: 'europa', photo: 'gtm_1.jpg', hold: 1.35},
+  {kind: 'escala', month: 'Abril', title: 'GTM', sub: 'Oberhausen', pins: [p('GTM', [6.85, 51.47])], region: 'europa', photo: 'gtm_2.jpg', hold: 1.35},
   {kind: 'parada', month: 'Abril', title: 'Mataró y Vallès Oriental', sub: 'Barcelona', pins: [p('Mataró', [2.44, 41.54]), p('Vallès Oriental', [2.29, 41.61])], region: 'espana', photo: 'mataro_1.jpg', hold: 1.8},
   {kind: 'escala', month: 'Abril', title: 'CEST 2026 y Todo un país de turismo', sub: 'Palma y Madrid', pins: [p('CEST 2026', [2.65, 39.57]), p('Todo un país de turismo', MAD)], region: 'espana', photo: 'cest_2.jpg', hold: 1.9},
   // Mayo
@@ -123,4 +123,4 @@ export const CIFRAS = [
 export const VISITED_COUNTRIES = ['724', '170', '604', '276', '840', '826', '380', '056'];
 
 // Duraciones de las escenas fijas (s)
-export const SCENES = {intro: 3, leyenda: 2.8, cierre: 6, outro: 6};
+export const SCENES = {intro: 3, leyenda: 2.8, cierre: 6, outro: 7};

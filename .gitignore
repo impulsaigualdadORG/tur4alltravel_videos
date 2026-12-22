@@ -5,3 +5,6 @@ output/
 # Fuentes recibidas: no redistribuir hasta comprobar licencias.
 public/brand/fonts-local/
 public/brand/*/fonts-local/
+
+# Pista de locución montada: se regenera con scripts/ruta2026_locucion.py
+public/ruta2026/audio/*.wav

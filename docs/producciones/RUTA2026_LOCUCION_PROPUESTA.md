@@ -31,7 +31,7 @@ En el texto que lee la voz, los números van en letra y TUR4all como «tur for o
 | 94,8 s | Gracias a todas las entidades que han viajado con nosotros. | Gracias a quienes viajan con nosotros. | Gracias a las entidades que nos han acompañado. |
 | 100,8 s | 8 países. 29 paradas. 23 escalas. Próximo destino: 2027. | 8 países. 29 paradas. 23 escalas. Próximo destino: 2027. | 8 países, 29 paradas y 23 escalas. Próximo destino: 2027. |
 
-Elegido por Comunicación (22/12/2026): Guion 3 · Institucional cálido. Cifras finales por validar.
+Elegido por Comunicación (22/12/2026): Guion 3 · Institucional cálido. Cifras finales por validar. Entradas ajustadas a la toma real: 0,6 · 6,0 · 10,2 · 21,6 · 32,5 · 36,8 · 41,6 · 53,4 · 57,4 · 74,8 · 82,2 · 90,7 · 95,2 · 100,8 s.
 
 Subtítulos (criterio acordado): solo se subtitula lo que la voz dice y no está ya escrito en pantalla. Con las entradas alineadas con las tarjetas, llevan subtítulo las frases de febrero, marzo y junio; el resto coincide con rótulos o tarjetas. Estilo: Nunito ExtraBold 46 px, blanco sobre negro al 85 %, dos líneas como máximo, ≤ 15 caracteres por segundo. Las entradas definitivas y los tiempos provisionales están en `src/ruta2026/locucion.ts` y se ajustarán al audio real.
 
@@ -41,7 +41,8 @@ Subtítulos (criterio acordado): solo se subtitula lo que la voz dice y no está
 - WAV 48 kHz si está disponible.
 - Etiqueta inicial: `[Spanish from Spain, warm, upbeat and confident voice-over, natural conversational pace]`. Para el cierre, `[warm, smiling]`.
 - Una toma completa; en edición cada frase se coloca en su mes.
-- Voz aprobada por Comunicación (22/12/2026): «Gabriel Blanco» (ElevenLabs, ID 4R9s73RrCF4wi6GqmzrT; voz de España, cálida y expresiva). Distinta de «Daniel», usada en IG10000 para IMPULSA IGUALDAD. La genera Comunicación en ElevenLabs y sube el WAV; desde la sesión de Claude no hay acceso a ElevenLabs.
+- Voz usada (22/12/2026): Comunicación generó la toma con «Daniel - Young, Incredibly Natural» (Eleven v4, estabilidad 55 %, similitud 88 %), en lugar de Gabriel Blanco, que se había propuesto antes. Toma original: `public/ruta2026/audio/locucion_elevenlabs_daniel_toma1.mp3` (56,9 s, 14 frases).
+- Montaje: `python3 -I scripts/ruta2026_locucion.py public/ruta2026/audio/locucion_elevenlabs_daniel_toma1.mp3 public/ruta2026/audio/locucion_guion3.wav 107.6` coloca cada frase en su entrada (`src/ruta2026/locucion.ts`), aplica filtro de graves, de-esser y compresión suave y normaliza a −16 LUFS / −1,5 dBTP. El cierre pasa de 6 a 7 s para que quepa la última frase (total 107,6 s).
 
 ## Mezcla
 Voz por delante, música atenuada cuando habla. Referencia −14 LUFS integrados y −1 dBTP. La música sigue PENDIENTE.

@@ -2,7 +2,7 @@
 // La foto de cada momento ocupa toda la pantalla; el mapa queda en un círculo arriba a la derecha.
 // Las tarjetas sin foto usan un fondo verde con la forma de su tipo (círculo = parada, rombo = escala).
 import React, {useEffect, useState} from 'react';
-import {AbsoluteFill, continueRender, delayRender, Easing, Img, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, continueRender, delayRender, Easing, Img, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import '@fontsource/nunito/700.css';
 import '@fontsource/nunito/800.css';
 import '@fontsource/nunito/900.css';
@@ -233,6 +233,8 @@ export const Ruta2026V4: React.FC = () => {
       <Sequence from={CIERRE_START} durationInFrames={OUTRO_START - CIERRE_START} name="Compañeros de viaje">
         <Cierre />
       </Sequence>
+      {/* Locución: guion 3, voz «Daniel - Young, Incredibly Natural» (ElevenLabs), montada con scripts/ruta2026_locucion.py */}
+      <Audio src={staticFile('ruta2026/audio/locucion_guion3.wav')} />
       <Sequence from={0} durationInFrames={leyendaStart} name="Despegue">
         <Intro exit="up" />
       </Sequence>

@@ -130,3 +130,7 @@ Pendiente
 ## 22/12/2026 (4) · Claude · Ruta TUR4all 2026: voz aprobada
 - Qué: Comunicación aprueba la voz «Gabriel Blanco» (ElevenLabs) para la locución del guion 3. Anotado en `RUTA2026_LOCUCION_PROPUESTA.md`.
 - Pendiente: archivo de locución (lo genera Comunicación); ajustar tiempos y subtítulos al audio real; elegir versión 4 o 5; música; cifras.
+
+## 22/12/2026 (5) · Claude · Ruta TUR4all 2026: locución montada
+- Qué: toma de ElevenLabs de Comunicación (voz «Daniel - Young, Incredibly Natural») montada frase a frase con `scripts/ruta2026_locucion.py`; entradas y subtítulos ajustados a las pausas reales de la voz (`src/ruta2026/locucion.ts`); `<Audio>` en las versiones 4 y 5; cierre de 7 s (total 107,6 s). Nueva foto de GTM (gtm_2, subida por Comunicación).
+- Pendiente: música de Pixabay (la elige y descarga Comunicación); mezcla final a −14 LUFS; elegir versión 4 o 5; cifras.

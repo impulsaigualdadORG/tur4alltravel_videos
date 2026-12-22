@@ -2,7 +2,7 @@
 // Sin banda roja: el mapa ocupa el centro, el mes va en número grande calado y la foto
 // aparece en un círculo unido al pin. Los momentos sin foto se cuentan solo con mapa y tarjeta.
 import React, {useEffect, useState} from 'react';
-import {AbsoluteFill, continueRender, delayRender, Easing, Img, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, continueRender, delayRender, Easing, Img, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import '@fontsource/nunito/700.css';
 import '@fontsource/nunito/800.css';
 import '@fontsource/nunito/900.css';
@@ -216,6 +216,8 @@ export const Ruta2026V5: React.FC = () => {
       <Sequence from={CIERRE_START} durationInFrames={OUTRO_START - CIERRE_START} name="Compañeros de viaje">
         <Cierre />
       </Sequence>
+      {/* Locución: guion 3, voz «Daniel - Young, Incredibly Natural» (ElevenLabs), montada con scripts/ruta2026_locucion.py */}
+      <Audio src={staticFile('ruta2026/audio/locucion_guion3.wav')} />
       <Sequence from={0} durationInFrames={leyendaStart} name="Despegue">
         <Intro exit="up" />
       </Sequence>
