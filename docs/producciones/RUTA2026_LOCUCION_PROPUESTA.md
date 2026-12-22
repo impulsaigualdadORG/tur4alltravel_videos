@@ -7,7 +7,7 @@ Referencia: IG10000 (IMPULSA IGUALDAD, diciembre de 2026). Allí la voz serena e
 
 ## Criterio
 - En IG10000 la voz leía exactamente los rótulos. Aquí no es posible: hay 40 tarjetas en 107 s. La voz va por meses y no repite cada tarjeta.
-- Por accesibilidad, cada frase de la voz aparece también como subtítulo, en una zona libre y dentro de los márgenes seguros. Su posición depende del diseño elegido.
+- Subtítulos solo para lo que la voz dice y no está ya escrito en pantalla (criterio acordado el 22/12/2026), en una franja libre y dentro de los márgenes seguros.
 - En el texto de locución los números van en letra y TUR4all se escribe con su pronunciación orientativa («tur for ol»). En pantalla se mantiene TUR4all.
 - Las cifras finales (8, 29, 23) están PENDIENTES de validación.
 
