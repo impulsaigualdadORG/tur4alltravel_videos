@@ -146,3 +146,7 @@ Pendiente
 ## 22/12/2026 (8) · Claude · Ruta TUR4all 2026: más aire para los subtítulos
 - Qué (petición de Comunicación): los subtítulos ya terminaban en el límite inferior de la zona segura de Meta para reels (14 % arriba, 35 % abajo, 40 % abajo a la derecha sobre el 21 % derecho), así que no bajan más; se suben la tarjeta (v5) y el título (v4) para que terminen en y 1000 y quede ~100 px de aire hasta los subtítulos (1105–1250). Reparto v5: cabecera 270–450 · mapa 480–800 · tarjeta · aire · subtítulos. Degradado de la v4 ajustado a la nueva altura del texto.
 - Pendiente: revisión; elegir versión; cifras; exportación definitiva con aprobación expresa.
+
+## 22/12/2026 (9) · Claude · Ruta TUR4all 2026: propuesta de guion 3 ampliado
+- Qué: Comunicación pide menos silencio y subtítulos para toda la voz. Propuesta de 20 frases (antes 14) alineadas con las tarjetas, todas subtituladas, en `RUTA2026_LOCUCION_PROPUESTA.md`.
+- Pendiente: aprobación del texto; nueva toma de ElevenLabs con la voz «Daniel - Young, Incredibly Natural»; volver a montar voz, subtítulos y mezcla.

@@ -35,6 +35,34 @@ Elegido por Comunicación (22/12/2026): Guion 3 · Institucional cálido. Cifras
 
 Subtítulos (criterio acordado): solo se subtitula lo que la voz dice y no está ya escrito en pantalla. Con las entradas alineadas con las tarjetas, llevan subtítulo las frases de febrero, marzo y junio; el resto coincide con rótulos o tarjetas. Estilo: Nunito ExtraBold 46 px, blanco sobre negro al 85 %, dos líneas como máximo, ≤ 15 caracteres por segundo. Las entradas definitivas y los tiempos provisionales están en `src/ruta2026/locucion.ts` y se ajustarán al audio real.
 
+## Guion 3 ampliado (22/12/2026, PROPUESTA tras la revisión de Comunicación)
+Motivo: con 14 frases quedaban silencios de hasta 12 s y solo tres frases tenían subtítulo. Se amplía a 20 frases con el mismo tono; cada frase va con las tarjetas que están en pantalla y **todas llevan subtítulo**. Duración estimada con la velocidad real de la voz (≈ 19,5 caracteres/s): unos 70 s de voz en 107,6 s.
+
+| Entra (previsto) | Tarjetas en pantalla | Texto (pantalla y subtítulo) |
+|---|---|---|
+| 0,6 s | Intro | Nuestro viaje de 2026: un año trabajando por un turismo accesible. |
+| 6,0 s | FITUR4all · VisitFlandes | Empezamos en FITUR4all, en Madrid, y seguimos en Flandes. |
+| 10,8 s | Colombia · Eje Cafetero · Caribe | En febrero llevamos el proyecto país a Colombia, del Eje Cafetero al Caribe. |
+| 17,6 s | Cali y Bucaramanga · ANATO | Seguimos en Cali y Bucaramanga, y en la feria ANATO, en Bogotá. |
+| 21,6 s | Chía y Bogotá · Neiva · Alemania | En marzo seguimos en Cundinamarca y Neiva, y promocionamos el turismo accesible en Alemania. |
+| 28,5 s | ITB · GTM | Después, la ITB de Berlín y la GTM de Oberhausen. |
+| 32,2 s | Mataró y Vallès · CEST y Todo un país | En abril, Mataró y el Vallès Oriental, y congresos en Palma y Madrid. |
+| 36,8 s | Castilla y León · Murcia, Gijón y Lanzarote | En mayo, Castilla y León, Murcia, Gijón y Lanzarote. |
+| 41,3 s | Ribeira Sacra · Málaga y Torremolinos | En junio, Ribeira Sacra y la Costa del Sol, |
+| 44,3 s | DES y Foro Madrid · ENAT · Spain Talks | jornadas en Málaga y Madrid, la red europea ENAT en Génova y Spain Talks en Los Ángeles. |
+| 53,2 s | Madrid Accessibility Week · Debagoiena | En julio, la semana de la accesibilidad en Madrid y Debagoiena. |
+| 57,4 s | C. Valenciana · Camino Portugués · Congreso PC y Foro | En septiembre, la Comunitat Valenciana y el Camino Portugués, y congresos en Burgos y Roquetas de Mar. |
+| 63,8 s | Castelldefels · Marbella | En octubre, Castelldefels y Marbella, |
+| 67,9 s | Turespaña y TIS · FETUMI · Nueva York | la Convención de Turespaña en Zaragoza, el TIS en Sevilla, FETUMI en Asturias y Nueva York. |
+| 75,2 s | Perú · Distintivos TUR4all | Y en Perú, más de 60 recursos recibieron el distintivo TUR4all. |
+| 80,2 s | Bizkaia · V Congreso · TUR4all Connect | En noviembre, Bizkaia, y en Bilbao celebramos nuestro V Congreso Internacional de Turismo Accesible y el primer TUR4all Connect. |
+| 88,1 s | INTUR · WTM | Además, INTUR en Valladolid y la WTM en Londres. |
+| 90,9 s | Vera · Chicago | Y cerramos el año en Vera y en Chicago. |
+| 95,2 s | Compañeros de viaje | Gracias a las entidades que nos han acompañado: juntas hacemos un turismo más accesible. |
+| 100,8 s | Cierre | 8 países, 29 paradas y 23 escalas. Próximo destino: 2027. |
+
+PENDIENTE: aprobación del texto, nueva toma en ElevenLabs (misma voz y ajustes) y validación de las cifras.
+
 ## Ajustes de ElevenLabs (según IG10000)
 - Modelo Eleven v4, no Turbo. Idioma: Español. Quitar «Small Room».
 - Estabilidad 45–50 % (más energía); similitud 75–80 %.
