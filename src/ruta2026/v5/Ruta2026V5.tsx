@@ -14,8 +14,8 @@ import {KindIcon, Logo} from '../components';
 import {Cierre, Intro, Leyenda} from '../scenes';
 import {Subtitulos} from '../Subtitulos';
 
-// Mapa entre la cabecera y la tarjeta; los subtítulos van abajo (1105–1250)
-const VP = {x: 88, y: 480, w: 904, h: 390};
+// Reparto vertical: cabecera 270–450 · mapa 480–800 · tarjeta (termina en 1000) · aire · subtítulos (terminan en 1250)
+const VP = {x: 88, y: 480, w: 904, h: 320};
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const NUM: Record<string, string> = {
   Enero: '01', Febrero: '02', Marzo: '03', Abril: '04', Mayo: '05', Junio: '06', Julio: '07',
@@ -69,7 +69,7 @@ const R = 130;
 const badgeFor = (i: number) => {
   const [px, py] = projFor(regionView(BEATS[i].region, VP), VP)(BEATS[i].pins[0].at) as [number, number];
   const bx = px < 540 ? 992 - R - 10 : 88 + R + 10;
-  const by = Math.min(720, Math.max(620, py - 40)); // entre la cabecera y la tarjeta
+  const by = Math.min(665, Math.max(600, py - 40)); // entre la cabecera y la tarjeta
   return {px, py, bx, by};
 };
 
@@ -123,7 +123,7 @@ const InfoCard: React.FC<{beat: Beat; p: number; out: number}> = ({beat, p, out}
   const fs = len > 44 ? 38 : len > 28 ? 44 : 52;
   const isParada = beat.kind === 'parada';
   return (
-    <div style={{position: 'absolute', left: SAFE.left, width: 760, bottom: 1920 - 1088, fontFamily: FONT, opacity: p * out, transform: `translateY(${(1 - p) * 40 + (1 - out) * 20}px)`}}>
+    <div style={{position: 'absolute', left: SAFE.left, width: 760, bottom: 1920 - 1000, fontFamily: FONT, opacity: p * out, transform: `translateY(${(1 - p) * 40 + (1 - out) * 20}px)`}}>
       <div style={{background: C.blanco, borderRadius: 24, padding: '22px 30px 24px', borderLeft: `14px solid ${isParada ? C.rojo : C.verdeOscuro}`, boxShadow: '0 14px 30px rgba(0,0,0,0.16)', color: C.verdeOscuro}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 10, fontSize: 26, fontWeight: 900, letterSpacing: 2}}>
           <KindIcon kind={beat.kind} size={32} />

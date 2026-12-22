@@ -142,3 +142,7 @@ Pendiente
 ## 22/12/2026 (7) · Claude · Ruta TUR4all 2026: subtítulos abajo y logos centrados
 - Qué (petición de Comunicación tras revisar): subtítulos anclados abajo, en la última franja de la zona segura (terminan en y 1250 y no pasan de x 850), Nunito ExtraBold 44 px con cortes de línea nuevos; título (v4) y tarjeta (v5) suben a y 1088 para dejarles sitio. En la v5 el mapa vuelve a y 480–870 y la foto en círculo pasa a 260 px. Cierre: logos y «Próximo destino: 2027» centrados en las dos versiones. En la v4 el degradado oscuro se limita a la zona del texto y por debajo de la zona segura se ve la foto.
 - Pendiente: revisión de Comunicación; elegir versión; cifras; exportación definitiva con aprobación expresa.
+
+## 22/12/2026 (8) · Claude · Ruta TUR4all 2026: más aire para los subtítulos
+- Qué (petición de Comunicación): los subtítulos ya terminaban en el límite inferior de la zona segura de Meta para reels (14 % arriba, 35 % abajo, 40 % abajo a la derecha sobre el 21 % derecho), así que no bajan más; se suben la tarjeta (v5) y el título (v4) para que terminen en y 1000 y quede ~100 px de aire hasta los subtítulos (1105–1250). Reparto v5: cabecera 270–450 · mapa 480–800 · tarjeta · aire · subtítulos. Degradado de la v4 ajustado a la nueva altura del texto.
+- Pendiente: revisión; elegir versión; cifras; exportación definitiva con aprobación expresa.
