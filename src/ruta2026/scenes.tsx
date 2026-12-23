@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Easing, interpolate, useCurrentFrame} from 'remotion';
 import {BAND_H, C, FONT, SAFE} from './theme';
-import {CIFRAS, COMPANEROS_PAGINAS, SCENES} from './data';
+import {CIFRAS, COMPANEROS, SCENES} from './data';
 import {sec} from './timeline';
 import {KindIcon, Logo} from './components';
 
@@ -79,6 +79,25 @@ export const Leyenda: React.FC = () => {
 };
 
 // ---------- Compañeros de viaje ----------
+
+// Reparto de los agradecimientos en 3 pantallas, mezclados de forma estable (siempre igual en cada render)
+const mezcla = <T,>(arr: T[], semilla: number) => {
+  const a = [...arr];
+  let x = semilla;
+  for (let i = a.length - 1; i > 0; i--) {
+    x = (x * 9301 + 49297) % 233280;
+    const j = Math.floor((x / 233280) * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+const MEZCLADOS = mezcla(COMPANEROS, 2026);
+const POR_PANTALLA = Math.ceil(MEZCLADOS.length / 3); // 3 pantallas de ~26 nombres: tumulto y aún legible
+const TUMULTO = [0, 1, 2].map((k) => MEZCLADOS.slice(k * POR_PANTALLA, (k + 1) * POR_PANTALLA)).map((pag, k) => {
+  const llegada = mezcla(pag.map((_, i) => i), 7 + k);
+  return pag.map((name, i) => ({name, orden: llegada.indexOf(i)}));
+});
+
 export const Cierre: React.FC = () => {
   const f = useCurrentFrame();
   const dur = sec(SCENES.cierre);
@@ -88,36 +107,36 @@ export const Cierre: React.FC = () => {
     <AbsoluteFill style={{transform: `translateY(${inn + out}px)`, background: C.verdeOscuro, fontFamily: FONT}}>
       <div style={{position: 'absolute', left: SAFE.left, top: SAFE.top + 10, color: C.blanco}}>
         <div style={{fontSize: 32, fontWeight: 800}}>Nuestro viaje 2026</div>
-        <div style={{fontSize: 78, fontWeight: 900, lineHeight: 1.05}}>Compañeros de viaje</div>
-        <div style={{fontSize: 36, fontWeight: 800, marginTop: 10}}>Gracias por acompañarnos en 2026</div>
+        <div style={{fontSize: 58, fontWeight: 900, lineHeight: 1.05}}>Compañeros de viaje</div>
+        <div style={{fontSize: 30, fontWeight: 800, marginTop: 6}}>Gracias por acompañarnos en 2026</div>
       </div>
-      {COMPANEROS_PAGINAS.map((pagina, k) => {
-        // 4 páginas de ~4 s encadenadas; cada nombre es una etiqueta y las etiquetas se reparten a lo ancho
-        const len = Math.floor((dur - 14) / COMPANEROS_PAGINAS.length);
+      {TUMULTO.map((pagina, k) => {
+        // «Tumulto»: 3 pantallas de ~4 s; los nombres llegan en desorden y cada fila se estira hasta llenar
+        // el ancho seguro de Instagram (65–1015 px). La nube termina en y 1150: deja libre la esquina de los botones
+        // (abajo a la derecha) y la franja de subtítulos.
+        const len = Math.floor((dur - 14) / TUMULTO.length);
         const p0 = k * len;
-        const p1 = k === COMPANEROS_PAGINAS.length - 1 ? dur : p0 + len;
+        const p1 = k === TUMULTO.length - 1 ? dur : p0 + len;
         if (f < p0 - 8 || f > p1 + 2) return null;
-        const salida = k === COMPANEROS_PAGINAS.length - 1 ? 1 : interpolate(f, [p1 - 8, p1], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+        const salida = k === TUMULTO.length - 1 ? 1 : interpolate(f, [p1 - 8, p1], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
         const d0 = k === 0 ? 8 : -6;
-        let n = 0;
         return (
-          <div key={k} style={{position: 'absolute', left: SAFE.left, width: SAFE.right - SAFE.left, top: 505, display: 'flex', flexDirection: 'column', gap: 14, opacity: salida}}>
-            {pagina.map((g, gi) => (
-              <div key={gi}>
-                <div style={{color: C.lima, fontSize: 30, fontWeight: 900, marginBottom: 12, opacity: interpolate(f, [p0 + d0, p0 + d0 + 8], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}>{g.grupo}</div>
-                <div style={{display: 'flex', flexWrap: 'wrap', gap: 10}}>
-                  {g.nombres.map((name) => {
-                    const a = p0 + d0 + 2 + n++ * 1.2;
-                    const p = interpolate(f, [a, a + 8], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
-                    return (
-                      <div key={name} style={{background: C.blanco, color: C.verdeOscuro, borderRadius: 10, padding: '8px 16px 9px', fontSize: 29, fontWeight: 800, lineHeight: 1.15, opacity: p, transform: `translateY(${(1 - p) * 14}px)`}}>
-                        {name}
-                      </div>
-                    );
-                  })}
+          <div key={k} style={{position: 'absolute', left: 65, width: 950, top: 452, height: 698, display: 'flex', flexWrap: 'wrap', alignContent: 'space-between', gap: '9px 8px', opacity: salida}}>
+            {pagina.map(({name, orden}, i) => {
+              const a = p0 + d0 + orden * 1.4;
+              const p = interpolate(f, [a, a + 9], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.back(1.6))});
+              const estilo = i % 3;
+              const fs = name.length <= 12 ? 30 : name.length <= 24 ? 24 : 21;
+              return (
+                <div key={name} style={{flexGrow: 1, textAlign: 'center', borderRadius: 10, padding: '7px 12px 8px', fontSize: fs, fontWeight: 800, lineHeight: 1.15, whiteSpace: 'nowrap',
+                  background: estilo === 0 ? C.blanco : estilo === 1 ? C.lima : 'transparent',
+                  color: estilo === 2 ? C.blanco : C.verdeOscuro,
+                  border: estilo === 2 ? `2px solid ${C.blanco}` : '2px solid transparent',
+                  opacity: Math.min(1, p * 1.5), transform: `scale(${0.6 + 0.4 * p})`}}>
+                  {name}
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         );
       })}

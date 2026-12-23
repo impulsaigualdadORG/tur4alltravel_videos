@@ -166,3 +166,7 @@ Pendiente
 ## 23/12/2026 (3) · Claude · Ruta TUR4all 2026 (v5): propuesta de agradecimientos con 75 entidades (vista previa)
 - Qué: lista completa de Comunicación (75 entidades, sin duplicados) agrupada en 4 páginas de ~4 s: instituciones y organismos de turismo; destinos y ayuntamientos; internacional; ferias, congresos y redes + universidades y empresas. Nombres en etiquetas de 29 px que se reparten a lo ancho. Panel de 16 s (total 117,6 s); frase final de la voz en 110,8 s; salto de la música de 2 compases. Solo fotogramas de muestra; sin render.
 - Pendiente: lista definitiva (Comunicación está recibiendo más nombres); aprobar la agrupación; grupo de SETUR y FUMDIR; Universidad de Murcia o UCAM; nueva toma de la frase de Debagoiena; rehacer voz y mezcla; render.
+
+## 23/12/2026 (4) · Claude · Ruta TUR4all 2026 (v5): agradecimientos en «tumulto» (vista previa)
+- Qué: Comunicación pide no separar por instituciones y dar sensación de tumulto ocupando el máximo espacio. 78 entidades (se añaden Turgalicia, Belvera y Travelhub) mezcladas en 3 pantallas de ~4 s (26 por pantalla); etiquetas de tres estilos y tamaños según longitud (30/24/21 px); filas estiradas a todo el ancho seguro (65–1015 px) entre y 452 y 1150, fuera de la esquina de botones; llegada en desorden. Con 39 por pantalla haría falta letra de ~18 px (poco legible). Cierre de 12 s (total 113,6 s); frase final en 106,8 s; salto de música de 4 compases.
+- Pendiente: lista definitiva; aprobación de la vista previa; voz de la frase de Debagoiena; render.
