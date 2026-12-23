@@ -66,7 +66,7 @@ TERRITORIO = [
          beats=[(1, 'el foro')]),
     dict(voz='En Andalucía, la Costa del Sol, jornadas en Málaga, Marbella y Vera, el Tis en Sevilla y el Foro Internacional de Turismo de Roquetas de Mar.',
          sub=['En Andalucía,\nla Costa del Sol,', 'jornadas en Málaga,\nMarbella y Vera,', 'el TIS en Sevilla y el Foro\nInternacional de Turismo', 'de Roquetas de Mar.'],
-         beats=[(2, ''), (3, 'jornadas'), (4, 'Marbella'), (5, 'Vera'), (6, 'el Tis')]),
+         beats=[(2, ''), (3, 'jornadas'), (4, 'Marbella'), (5, 'Vera'), (6, 'el Foro')]),
     dict(voz='Y saltamos a Lanzarote.', sub=['Y saltamos a Lanzarote.'], beats=[(7, '')]),
     dict(voz='Por el Mediterráneo, Murcia, la Comunitat Valenciana y el congreso Cest en Palma.',
          sub=['Por el Mediterráneo, Murcia,\nla Comunitat Valenciana', 'y el congreso CEST en Palma.'], beats=[(8, ''), (9, 'congreso')]),

@@ -108,6 +108,7 @@ beat_start = [None] * NB
 libre = JOURNEY_START
 tarde, esperas = [], []
 cur = None
+ult_x = -1
 for k, u in enumerate(U):
     tipo = u.get('tipo', 'viaje')
     a_k = seg[segs_u[k][0]][0]
@@ -130,7 +131,11 @@ for k, u in enumerate(U):
         lead = LEAD_CAMBIO if cambia(bi) else LEAD_MISMA
         x = seg_de(k, mt)
         s_ = mt + off[x] - lead
-        if s_ < libre:
+        if s_ < libre and x == ult_x:
+            # mismo tramo de voz que la tarjeta anterior: no hay pausa donde esperar; la tarjeta llega algo tarde
+            tarde.append((bi, round(libre - s_, 2)))
+            s_ = libre
+        elif s_ < libre:
             # la voz espera desde el principio de su tramo hasta que la tarjeta pueda entrar
             extra = libre - s_
             for y in range(x, n):
@@ -141,6 +146,7 @@ for k, u in enumerate(U):
             s_ = libre
         beat_start[bi] = s_
         libre = s_ + span(bi)
+        ult_x = x
 
 assert all(s is not None for s in beat_start), beat_start
 journey_end = cierre
@@ -201,6 +207,7 @@ for k, u in enumerate(U):
     print(f"{v(x0, seg[x0][0]):7.2f}–{v(x1, seg[x1][1]):7.2f}  [{seg[x0][0]:6.2f}–{seg[x1][1]:6.2f}]  {u['voz'][:64]}")
 print(f'tramos de voz: {n} · frases: {m} · piezas: {len(piezas)} · fin del viaje {journey_end:.2f} s · total {total:.2f} s')
 print('esperas de la voz (momento, s):', esperas)
+print('tarjetas que llegan tarde (momento, s):', tarde)
 largas = [ln for u in U if u['sub'] for t in u['sub'] for ln in t.split('\n') if len(ln) > 30]
 print('líneas de subtítulo > 30 caracteres:', largas)
 cps = [(s_['t'].replace(chr(10), ' ')[:30], round(len(s_['t']) / max(0.1, s_['end'] - s_['start']), 1)) for s_ in subs]

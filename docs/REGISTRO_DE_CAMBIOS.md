@@ -193,5 +193,5 @@ Pendiente
   - Cabecera de la versión por territorio: sin número de mes; el nombre del bloque (España, Europa, América) en grande.
   - Sincronía nueva: `scripts/ruta2026_guiones.py` (frases, subtítulos y en qué palabra entra cada tarjeta) y `scripts/ruta2026_sincroniza.py`, que reparte los tramos de voz entre las frases, coloca cada tarjeta justo antes de que la voz la nombre y, si dos tarjetas quedarían demasiado juntas, hace esperar a la voz en una pausa. Genera `src/ruta2026/sincro_<versión>.ts`. La toma 2 queda en `locucion_toma2.ts`.
   - `ruta2026_locucion.py` y `ruta2026_mezcla.py` aceptan `--sincro=`, y la mezcla `--corte=` y `--compases=` (negativo = repite compases). Música: corte en 60 s; meses repite 8 compases (la canción termina en 138,5 s), territorio repite 4 (termina en 130,5 s).
-  - Duración: meses 141,4 s (2:21); territorio 135,3 s (2:15).
+  - Duración: meses 139,5 s (2:20); territorio 132,9 s (2:13). La voz espera en las pausas cuando hace falta para que cada tarjeta entre a tiempo; en enumeraciones rápidas sin pausa (Andalucía, Colombia) alguna tarjeta llega hasta ~1 s después de nombrarse.
 - Pendiente: elegir versión; revisar pronunciación de la toma 3 (Debagoyena, press trip, fam trip); lista definitiva de agradecimientos; cifras; aprobación antes de exportar.
