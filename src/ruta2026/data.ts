@@ -177,14 +177,25 @@ export const COMPANEROS: string[] = [
   "Alcaldía de Calarcá",
   "Ayuntamiento de Málaga",
   "CEST",
-  "Todo un país de turismo",
+  "elDiario.es",
   "Madrid Accessibility Week",
   "Foro Internacional de Turismo de Roquetas de Mar",
   "Congreso de Parálisis Cerebral",
+  "Universidad de Burgos",
   "Xacobeo – Camino Portugués",
   "Turgalicia",
   "Belvera",
-  "Travelhub"
+  "Travelhub",
+  // Añadidos el 23/12 (12:38). PENDIENTE decidir: Gobierno de España o solo SETUR, HABI, Music for All,
+  // Divertia Gijón / Ayuntamiento de Gijón, Galiwonders, Universidad de Murcia o UCAM.
+  "IDT – Instituto Distrital de Turismo de Bogotá",
+  "Xunta de Galicia",
+  "Swiss Butter Restaurant",
+  "Cámara de la Diversidad de Colombia",
+  "Inteligencia Turística",
+  "Ayuntamiento de Lorca",
+  "Fundación ONCE",
+  "Ayuntamiento de Madrid",
 ];
 
 // PENDIENTE de validar con el equipo

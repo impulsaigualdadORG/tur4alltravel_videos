@@ -76,3 +76,24 @@ Subtítulos de la toma 2 (criterio propuesto por Claude a petición de Comunicac
 
 ## Mezcla
 Música: «Uplifting Acoustic Indie Folk (The Trip)», MarkJuly (Pixabay), elegida por Comunicación el 22/12/2026. Edición en la rejilla de compases y ducking de 21 dB bajo la voz (la música queda unos 18–20 dB por debajo, WCAG 1.4.7). Mezcla a −14 LUFS / −1 dBTP con `scripts/ruta2026_mezcla.py`. PENDIENTE: escucha y aprobación de Comunicación.
+
+## Toma 3 · cambios pedidos el 23/12 (PROPUESTA, pendiente de aprobación)
+
+Solo se regeneran las frases que cambian, con la misma voz y ajustes (Daniel, Eleven v4, estabilidad 55 %, similitud 88 %). Para las frases en las que cruzamos el Atlántico se propone bajar la estabilidad a 40 % para que suenen con más intención. El texto de la columna «voz» es el que se pega en ElevenLabs; el de «subtítulo», el que aparece en pantalla.
+
+| Nº | Subtítulo | Voz (ElevenLabs) |
+|---|---|---|
+| 3 | En febrero cruzamos el Atlántico para llevar el proyecto país a Colombia: 10 destinos piloto, del Eje Cafetero al Caribe, que trabajaron por un turismo accesible para todas las personas. | En febrero... ¡cruzamos el Atlántico! Llevamos el proyecto país a Colombia: diez destinos piloto, del Eje Cafetero al Caribe, que trabajaron por un turismo accesible para todas las personas. |
+| 5 | En marzo seguimos en Cundinamarca y Neiva. | En marzo seguimos en Cundinamarca y Neiva. |
+| 5b (nueva) | Y volvimos a cruzar el Atlántico para promocionar el turismo accesible en Alemania. | Y volvimos a cruzar el Atlántico... para promocionar el turismo accesible en Alemania. |
+| 10 | Jornadas en Málaga y Madrid, ENAT en Génova y, al otro lado del Atlántico, Spain Talks en Los Ángeles. | jornadas en Málaga y Madrid, la red europea Enat en Génova y, al otro lado del Atlántico, Spain Talks en Los Ángeles. |
+| 11 | En julio, la Madrid Accessibility Week y Debagoiena. | En julio, la semana de la accesibilidad en Madrid y Debagoyena. |
+| 12 | En septiembre, la Comunitat Valenciana y un press trip por el Camino Portugués con periodistas estadounidenses. | En septiembre, la Comunitat Valenciana y un pres trip por el Camino Portugués con periodistas estadounidenses. |
+| 12b (nueva) | Y congresos en Burgos y Roquetas de Mar. | Y congresos en Burgos y Roquetas de Mar. |
+| 15 | La Convención de Turespaña en Zaragoza, el TIS en Sevilla y FETUMI en Asturias. | la Convención de Turespaña en Zaragoza, el Tis en Sevilla y Fetumi en Asturias. |
+| 15b (nueva) | Y de nuevo al otro lado del Atlántico: promoción de destinos en Nueva York. | Y de nuevo... ¡al otro lado del Atlántico! Promoción de destinos en Nueva York. |
+| 17 | En noviembre, un fam trip en Bizkaia con agencias de viajes europeas. Y en Bilbao, nuestro V Congreso Internacional de Turismo Accesible y el primer TUR4all Connect. | En noviembre, un fam trip en Bizkaia con agencias de viajes europeas. Y en Bilbao celebramos nuestro quinto Congreso Internacional de Turismo Accesible y el primer tur for ol Connect. |
+| 19 | Y cerramos el año en Vera y con promoción de destinos en Chicago. | Y cerramos el año en Vera... y con una acción de promoción de destinos en Chicago. |
+
+Efecto en el montaje: las frases nuevas alargan la locución unos 15–20 s; las paradas afectadas se alargan al recibir el audio (el reel pasaría de 1:54 a unos 2:10–2:15).
+PENDIENTE: confirmar si hay más fam trips o press trips entre las paradas; si Spain Talks (Los Ángeles) se presenta también como promoción de destinos.

@@ -70,12 +70,21 @@ export const ANCHOS_EM: Record<string, number> = {
  "Alcaldía de Calarcá": 9.184,
  "Ayuntamiento de Málaga": 11.938,
  "CEST": 2.562,
- "Todo un país de turismo": 11.451,
+ "elDiario.es": 5.051,
  "Madrid Accessibility Week": 12.593,
  "Foro Internacional de Turismo de Roquetas de Mar": 24.023,
  "Congreso de Parálisis Cerebral": 14.67,
+ "Universidad de Burgos": 10.748,
  "Xacobeo – Camino Portugués": 13.881,
  "Turgalicia": 4.71,
  "Belvera": 3.629,
- "Travelhub": 4.812
+ "Travelhub": 4.812,
+ "IDT – Instituto Distrital de Turismo de Bogotá": 21.75,
+ "Xunta de Galicia": 7.751,
+ "Swiss Butter Restaurant": 11.622,
+ "Cámara de la Diversidad de Colombia": 17.852,
+ "Inteligencia Turística": 9.888,
+ "Ayuntamiento de Lorca": 11.052,
+ "Fundación ONCE": 7.969,
+ "Ayuntamiento de Madrid": 11.776
 };
