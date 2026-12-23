@@ -4,17 +4,19 @@
   de la canción caiga en el cierre.
 - La música baja DUCK_DB cuando habla la voz (tramos sacados de src/ruta2026/locucion.ts).
 - Mezcla final normalizada a -14 LUFS / -1 dBTP.
-Uso: python3 -I scripts/ruta2026_mezcla.py <musica.mp3> <voz.wav> <salida.wav> <total_s>
+Uso: python3 -I scripts/ruta2026_mezcla.py <musica.mp3> <voz.wav> <salida.wav> <total_s> [--sincro=…] [--corte=s] [--compases=n]
+  --corte: segundo del vídeo donde se edita la música; --compases: compases que salta (negativo = repite).
 """
 import re, subprocess, sys, json
 import numpy as np
 import librosa
 
 MUSICA, VOZ, SALIDA, TOTAL = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4])
+OPC = dict(a[2:].split('=', 1) for a in sys.argv[5:] if a.startswith('--'))
 SR = 48000
 INICIO_VIAJE = 5.8          # JOURNEY_START
-CORTE_VIDEO = 62.9          # segundo del vídeo donde se hace el salto (pausa sin voz entre septiembre y octubre)
-SALTO_COMPASES = 4          # con el cierre de 12 s, el final de la canción cae al empezar el aterrizaje (~106,3 s)
+CORTE_VIDEO = float(OPC.get('corte', 62.9))         # segundo del vídeo donde se hace el salto (pausa sin voz entre septiembre y octubre)
+SALTO_COMPASES = int(OPC.get('compases', 4))         # con el cierre de 12 s, el final de la canción cae al empezar el aterrizaje (~106,3 s)
 MUSICA_DB = -3.0            # ganancia de la música sin voz (antes de normalizar el total)
 DUCK_DB = -21.0             # bajo la voz, la música queda ~20 dB por debajo (WCAG 1.4.7, audio de fondo)
 XF = 0.12                   # fundido del salto (s)
@@ -45,7 +47,7 @@ fin = s(1.2)
 musica[-fin:] *= np.linspace(1, 0, fin, dtype=np.float32)[:, None]   # cola suave al final del vídeo
 
 # Envolvente de ducking a partir de los tramos de voz
-ts = open('src/ruta2026/locucion.ts', encoding='utf-8').read()
+ts = open(OPC.get('sincro', 'src/ruta2026/locucion.ts'), encoding='utf-8').read()
 tramos = [(float(st), float(b2) - float(a2)) for st, a2, b2 in re.findall(r"\{start: ([0-9.]+), src: \[([0-9.]+), ([0-9.]+)\]", ts)]
 g = np.ones(L, np.float32)
 duck = 10 ** (DUCK_DB / 20)

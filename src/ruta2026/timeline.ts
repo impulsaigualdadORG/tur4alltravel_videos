@@ -1,6 +1,7 @@
 import {Easing} from 'remotion';
 import {BEATS, NEIGHBOURS, REGIONS, RegionId, SCENES} from './data';
 import {FPS} from './theme';
+import {SINCRO} from './locucion';
 
 // Rectángulo donde se encuadra el mapa (dentro de la zona segura, encima de la tarjeta)
 export const VIEWPORT = {x: 88, y: 470, w: 904, h: 440};
@@ -38,19 +39,16 @@ export type BeatTiming = {i: number; start: number; moveEnd: number; end: number
 
 export const JOURNEY_START = sec(SCENES.intro + SCENES.leyenda);
 
-export const TIMINGS: BeatTiming[] = (() => {
-  let t = JOURNEY_START;
-  return BEATS.map((b, i) => {
-    const mv = sec(moveSeconds(i));
-    const hold = sec(b.hold);
-    const via = i > 0 && !isNeighbour(BEATS[i - 1].region, b.region);
-    const out = {i, start: t, moveEnd: t + mv, end: t + mv + hold, via};
-    t += mv + hold;
-    return out;
-  });
-})();
-
-export const JOURNEY_END = TIMINGS[TIMINGS.length - 1].end;
+// Toma 3: cada momento entra cuando la voz lo nombra (BEAT_STARTS, generado a partir del audio real).
+// El momento dura hasta que entra el siguiente; el último, hasta el cierre.
+export const JOURNEY_END = sec(SINCRO.JOURNEY_END_S);
+export const TIMINGS: BeatTiming[] = BEATS.map((b, i) => {
+  const start = sec(SINCRO.BEAT_STARTS[i]);
+  const end = i + 1 < BEATS.length ? sec(SINCRO.BEAT_STARTS[i + 1]) : JOURNEY_END;
+  const mv = Math.min(sec(moveSeconds(i)), Math.max(1, end - start - sec(0.6)));
+  const via = i > 0 && !isNeighbour(BEATS[i - 1].region, b.region);
+  return {i, start, moveEnd: start + mv, end, via};
+});
 export const CIERRE_START = JOURNEY_END;
 export const OUTRO_START = CIERRE_START + sec(SCENES.cierre);
 export const TOTAL_FRAMES = OUTRO_START + sec(SCENES.outro);

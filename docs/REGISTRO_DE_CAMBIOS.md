@@ -186,3 +186,12 @@ Pendiente
 ## 23/12/2026 (8) · Claude · Ruta TUR4all 2026: correcciones del equipo sobre viajes
 - Qué: Perú pasa de «Famtrip» a «Trabajo técnico de campo» (data.ts). En las dos locuciones propuestas (orden por meses y orden geográfico): fam trip solo en Bizkaia, press trip en el Camino Portugués, jornada de testeo con personas con discapacidad en la Ribeira Sacra; Valencia no se menciona como viaje. La toma 3 por meses queda como texto completo. Se harán las dos versiones para elegir.
 - Pendiente: audio de las dos locuciones; comprobar en fotograma que «Trabajo técnico de campo» cabe en la tarjeta de Perú.
+
+## 23/12/2026 (9) · Claude · Ruta TUR4all 2026 (v5): dos versiones con la toma 3
+- Qué: Comunicación generó dos tomas completas (A, por meses, 123 s; B, por territorio, 118 s), guardadas en `public/ruta2026/audio/locucion_toma3_a.mp3` y `_b.mp3`. Se montan dos versiones del reel V5, que se eligen con `src/ruta2026/variante.ts` (`sh scripts/ruta2026_variante.sh meses|territorio`).
+  - `data.ts`: `BEATS_MESES` (orden de siempre) y `BEATS_TERRITORIO` (España → Europa → América; los momentos que juntaban sitios lejanos se reagrupan por zona, con las mismas fotos). Subtítulos de tarjeta actualizados: Ribeira Sacra «Jornada de testeo», Camino Portugués «Press trip», Bizkaia «Fam trip», Perú «Trabajo técnico de campo», Los Ángeles, Nueva York y Chicago «Promoción de destinos».
+  - Cabecera de la versión por territorio: sin número de mes; el nombre del bloque (España, Europa, América) en grande.
+  - Sincronía nueva: `scripts/ruta2026_guiones.py` (frases, subtítulos y en qué palabra entra cada tarjeta) y `scripts/ruta2026_sincroniza.py`, que reparte los tramos de voz entre las frases, coloca cada tarjeta justo antes de que la voz la nombre y, si dos tarjetas quedarían demasiado juntas, hace esperar a la voz en una pausa. Genera `src/ruta2026/sincro_<versión>.ts`. La toma 2 queda en `locucion_toma2.ts`.
+  - `ruta2026_locucion.py` y `ruta2026_mezcla.py` aceptan `--sincro=`, y la mezcla `--corte=` y `--compases=` (negativo = repite compases). Música: corte en 60 s; meses repite 8 compases (la canción termina en 138,5 s), territorio repite 4 (termina en 130,5 s).
+  - Duración: meses 141,4 s (2:21); territorio 135,3 s (2:15).
+- Pendiente: elegir versión; revisar pronunciación de la toma 3 (Debagoyena, press trip, fam trip); lista definitiva de agradecimientos; cifras; aprobación antes de exportar.

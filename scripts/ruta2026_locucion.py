@@ -1,13 +1,16 @@
 """Ruta TUR4all 2026 · monta la pista de locución a partir de la toma de ElevenLabs.
 Lee en src/ruta2026/locucion.ts, para cada frase, su tramo en la toma (src) y su entrada en el vídeo (start).
-Uso: python3 -I scripts/ruta2026_locucion.py <toma.mp3> <salida.wav> <duración_total_s> [N=frase.mp3 ...]
+Uso: python3 -I scripts/ruta2026_locucion.py <toma.mp3> <salida.wav> <duración_total_s> [--sincro=src/ruta2026/sincro_meses.ts] [N=frase.mp3 ...]
+  --sincro: archivo con las piezas ({start, src}); por defecto src/ruta2026/locucion.ts.
   N=frase.mp3 sustituye la frase N (1 = primera) por un archivo que contiene solo esa frase (se recortan sus silencios).
 """
 import re, subprocess, sys
 
 toma, salida, total = sys.argv[1], sys.argv[2], float(sys.argv[3])
-sustituye = {int(k) - 1: v for k, v in (a.split('=', 1) for a in sys.argv[4:])}
-ts = open('src/ruta2026/locucion.ts', encoding='utf-8').read()
+extra = sys.argv[4:]
+sincro = next((a.split('=', 1)[1] for a in extra if a.startswith('--sincro=')), 'src/ruta2026/locucion.ts')
+sustituye = {int(k) - 1: v for k, v in (a.split('=', 1) for a in extra if not a.startswith('--'))}
+ts = open(sincro, encoding='utf-8').read()
 frases = [(float(a), float(b), float(st)) for st, a, b in re.findall(r"\{start: ([0-9.]+), src: \[([0-9.]+), ([0-9.]+)\]", ts)]
 assert len(frases) >= 1, len(frases)
 

@@ -8,6 +8,7 @@ import '@fontsource/nunito/800.css';
 import '@fontsource/nunito/900.css';
 import {C, FONT, SAFE} from '../theme';
 import {Beat, BEATS, CIFRAS, SCENES} from '../data';
+import {VARIANTE} from '../variante';
 import {beatAt, CIERRE_START, JOURNEY_START, OUTRO_START, regionView, sec, TIMINGS, TOTAL_FRAMES} from '../timeline';
 import {MapLayer, projFor} from '../MapLayer';
 import {KindIcon, Logo} from '../components';
@@ -46,6 +47,21 @@ const MonthHeader: React.FC<{title?: string}> = ({title}) => {
       <div style={{position: 'absolute', left: SAFE.left, top: SAFE.top + 20, fontFamily: FONT}}>
         <div style={{color: C.verdeOscuro, fontSize: 32, fontWeight: 800}}>Nuestro viaje 2026</div>
         <div style={{color: C.rojo, fontSize: 80, fontWeight: 900, lineHeight: 1.05}}>{title}</div>
+      </div>
+    );
+  }
+  if (!NUM[month]) {
+    // Versión por territorio: sin número de mes; el nombre del bloque ocupa la cabecera
+    const big = (m: string, dy: number) => (
+      <div style={{position: 'absolute', left: 0, top: 0, fontSize: 150, fontWeight: 900, lineHeight: '170px', color: C.rojo, whiteSpace: 'nowrap', transform: `translateY(${dy}px)`}}>{m}</div>
+    );
+    return (
+      <div style={{fontFamily: FONT}}>
+        <div style={{position: 'absolute', left: SAFE.left, top: SAFE.top + 4, color: C.verdeOscuro, fontSize: 32, fontWeight: 800}}>Nuestro viaje 2026</div>
+        <div style={{position: 'absolute', left: SAFE.left - 6, top: SAFE.top + 40, width: 960, height: 170, overflow: 'hidden'}}>
+          {changed && t < 1 && big(prev, -170 * t)}
+          {big(month, 170 * (1 - t))}
+        </div>
       </div>
     );
   }
@@ -217,7 +233,7 @@ export const Ruta2026V5: React.FC = () => {
       </Sequence>
       {/* Audio: locución del guion 3 (voz «Daniel - Young, Incredibly Natural», ElevenLabs) y música «The Trip» (MarkJuly, Pixabay),
           mezcladas con scripts/ruta2026_locucion.py y scripts/ruta2026_mezcla.py (-14 LUFS, música ~20 dB bajo la voz) */}
-      <Audio src={staticFile('ruta2026/audio/mezcla_guion3_the_trip.wav')} />
+      <Audio src={staticFile(`ruta2026/audio/mezcla_${VARIANTE}.wav`)} />
       {/* Subtítulos por encima de todas las escenas (también del panel «Compañeros de viaje») */}
       <Subtitulos centrado bottom={1400} ancho={740} />
       <Sequence from={0} durationInFrames={leyendaStart} name="Despegue">
