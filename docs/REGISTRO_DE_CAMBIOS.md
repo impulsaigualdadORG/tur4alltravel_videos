@@ -178,3 +178,7 @@ Pendiente
 ## 23/12/2026 (6) · Claude · Ruta TUR4all 2026 (v5): agradecimientos ampliados y propuesta de toma 3
 - Qué: se añaden IDT – Instituto Distrital de Turismo de Bogotá, Xunta de Galicia, Swiss Butter Restaurant, Universidad de Burgos, Cámara de la Diversidad de Colombia, Inteligencia Turística, Ayuntamiento de Lorca, Fundación ONCE y Ayuntamiento de Madrid; «Todo un país de turismo» pasa a «elDiario.es» (el foro sigue con su nombre en el mapa). 87 nombres en 3 pantallas. Propuesta de textos de la toma 3 en `docs/producciones/RUTA2026_LOCUCION_PROPUESTA.md` (Colombia, Alemania, Debagoyena, press trip, fam trip, promoción de destinos en Nueva York y Chicago, más énfasis al cruzar el Atlántico).
 - Pendiente: decidir Gobierno de España o solo SETUR, HABI, Music for All, Divertia Gijón, Ayuntamiento de Gijón, Galiwonders y Universidad de Murcia o UCAM; nombre exacto de Swiss Butter y Lorca; aprobación de textos; audio de la toma 3 y reajuste de tiempos.
+
+## 23/12/2026 (7) · Claude · Ruta TUR4all 2026: propuesta de estructura geográfica
+- Qué: documento `docs/producciones/RUTA2026_ESTRUCTURA_GEOGRAFICA_PROPUESTA.md` con el orden España → Europa → al otro lado del Atlántico (escalas dentro de cada bloque) y la locución completa para ElevenLabs. No se ha tocado el vídeo.
+- Pendiente: decisión entre orden por meses y orden geográfico; resto en el propio documento.
