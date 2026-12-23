@@ -170,3 +170,7 @@ Pendiente
 ## 23/12/2026 (4) · Claude · Ruta TUR4all 2026 (v5): agradecimientos en «tumulto» (vista previa)
 - Qué: Comunicación pide no separar por instituciones y dar sensación de tumulto ocupando el máximo espacio. 78 entidades (se añaden Turgalicia, Belvera y Travelhub) mezcladas en 3 pantallas de ~4 s (26 por pantalla); etiquetas de tres estilos y tamaños según longitud (30/24/21 px); filas estiradas a todo el ancho seguro (65–1015 px) entre y 452 y 1150, fuera de la esquina de botones; llegada en desorden. Con 39 por pantalla haría falta letra de ~18 px (poco legible). Cierre de 12 s (total 113,6 s); frase final en 106,8 s; salto de música de 4 compases.
 - Pendiente: lista definitiva; aprobación de la vista previa; voz de la frase de Debagoiena; render.
+
+## 23/12/2026 (5) · Claude · Ruta TUR4all 2026 (v5): ajustes del «tumulto»
+- Qué: a petición de Jesús, solo dos colores alternos (blanco y verde lima; fuera el estilo de contorno) y la nube cubre más espacio abajo. Las filas se calculan con el ancho real de cada nombre (`src/ruta2026/anchos.ts`, generado por `scripts/ruta2026_anchos.py` con la Nunito 800) y cada pantalla usa el mayor tamaño de letra que llena el hueco: de y 452 a 1164 a todo el ancho seguro, y una franja hasta y 1262 que se detiene antes de la columna de botones de Instagram (x 845). El subtítulo final queda debajo sin tocarse.
+- Pendiente: al cambiar la lista, volver a ejecutar `python3 -I scripts/ruta2026_anchos.py`. Lista definitiva, aprobación, frase de Debagoiena y render.

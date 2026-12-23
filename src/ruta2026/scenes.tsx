@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Easing, interpolate, useCurrentFrame} from 'remotion';
 import {BAND_H, C, FONT, SAFE} from './theme';
 import {CIFRAS, COMPANEROS, SCENES} from './data';
+import {ANCHOS_EM} from './anchos';
 import {sec} from './timeline';
 import {KindIcon, Logo} from './components';
 
@@ -98,6 +99,54 @@ const TUMULTO = [0, 1, 2].map((k) => MEZCLADOS.slice(k * POR_PANTALLA, (k + 1) *
   return pag.map((name, i) => ({name, orden: llegada.indexOf(i)}));
 });
 
+// Maquetación del «tumulto»: se calculan las filas con el ancho real de cada nombre (anchos.ts) y se elige,
+// pantalla a pantalla, el mayor tamaño de letra que llena el espacio sin salirse de él.
+// Zona A: todo el ancho seguro (x 65–1015, y 452–1164). Zona B: franja inferior que se detiene antes de la
+// columna de botones de Instagram (x 65–845, y 1176–1262). Debajo queda la franja de subtítulos.
+const ZONA_A = {top: 452, bottom: 1164, w: 950};
+const ZONA_B = {top: 1176, bottom: 1262, w: 780};
+const GAP = 10, PAD_X = 14, PAD_Y = 21;
+const tamBase = (name: string) => (name.length <= 12 ? 40 : name.length <= 24 ? 31 : 26);
+type Item = {name: string; orden: number; i: number};
+type Fila = {items: Item[]; y: number; h: number; w: number};
+const maquetar = (pag: Item[]) => {
+  const anchoDe = (it: Item, e: number) => (ANCHOS_EM[it.name] ?? it.name.length * 0.6) * tamBase(it.name) * e + 2 * PAD_X;
+  const altoDe = (it: Item, e: number) => tamBase(it.name) * e * 1.15 + PAD_Y;
+  const empaquetar = (items: Item[], w: number, e: number) => {
+    const filas: Item[][] = [];
+    let fila: Item[] = [], usado = 0;
+    for (const it of items) {
+      const a = anchoDe(it, e);
+      if (fila.length && usado + GAP + a > w - 6) { filas.push(fila); fila = []; usado = 0; }
+      usado += (fila.length ? GAP : 0) + a; fila.push(it);
+    }
+    if (fila.length) filas.push(fila);
+    return filas;
+  };
+  const altoFila = (f: Item[], e: number) => Math.max(...f.map((it) => altoDe(it, e)));
+  for (let e = 1.3; e >= 0.5; e -= 0.01) {
+    const filas = empaquetar(pag, ZONA_A.w, e);
+    // cuántas filas caben en la zona A
+    let alto = 0, nA = 0;
+    while (nA < filas.length && alto + (nA ? GAP : 0) + altoFila(filas[nA], e) <= ZONA_A.bottom - ZONA_A.top) { alto += (nA ? GAP : 0) + altoFila(filas[nA], e); nA++; }
+    const resto = filas.slice(nA).flat();
+    const filasB = resto.length ? empaquetar(resto, ZONA_B.w, e) : [];
+    const altoB = filasB.reduce((s, f, k) => s + (k ? GAP : 0) + altoFila(f, e), 0);
+    if (altoB > ZONA_B.bottom - ZONA_B.top) continue;
+    // Repartir el espacio sobrante entre las filas de la zona A para que la nube llegue de arriba abajo
+    const filasA = filas.slice(0, nA);
+    const extra = filasA.length > 1 ? (ZONA_A.bottom - ZONA_A.top - alto) / (filasA.length - 1) : 0;
+    const out: Fila[] = [];
+    let y = ZONA_A.top;
+    filasA.forEach((f) => { const h = altoFila(f, e); out.push({items: f, y, h, w: ZONA_A.w}); y += h + GAP + extra; });
+    y = ZONA_B.top;
+    filasB.forEach((f) => { const h = altoFila(f, e); out.push({items: f, y, h, w: ZONA_B.w}); y += h + GAP; });
+    return {e, filas: out};
+  }
+  throw new Error('Los agradecimientos no caben en la pantalla: añade una pantalla más');
+};
+const MAQUETAS = TUMULTO.map((pag) => maquetar(pag.map((it, i) => ({...it, i}))));
+
 export const Cierre: React.FC = () => {
   const f = useCurrentFrame();
   const dur = sec(SCENES.cierre);
@@ -111,33 +160,34 @@ export const Cierre: React.FC = () => {
         <div style={{fontSize: 30, fontWeight: 800, marginTop: 6}}>Gracias por acompañarnos en 2026</div>
       </div>
       {TUMULTO.map((pagina, k) => {
-        // «Tumulto»: 3 pantallas de ~4 s; los nombres llegan en desorden y cada fila se estira hasta llenar
-        // el ancho seguro de Instagram (65–1015 px). La nube termina en y 1150: deja libre la esquina de los botones
-        // (abajo a la derecha) y la franja de subtítulos.
+        // «Tumulto»: 3 pantallas de ~4 s; los nombres llegan en desorden y cada fila se estira hasta llenar su ancho.
         const len = Math.floor((dur - 14) / TUMULTO.length);
         const p0 = k * len;
         const p1 = k === TUMULTO.length - 1 ? dur : p0 + len;
         if (f < p0 - 8 || f > p1 + 2) return null;
         const salida = k === TUMULTO.length - 1 ? 1 : interpolate(f, [p1 - 8, p1], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
         const d0 = k === 0 ? 8 : -6;
+        const {e, filas} = MAQUETAS[k];
         return (
-          <div key={k} style={{position: 'absolute', left: 65, width: 950, top: 452, height: 698, display: 'flex', flexWrap: 'wrap', alignContent: 'space-between', gap: '9px 8px', opacity: salida}}>
-            {pagina.map(({name, orden}, i) => {
-              const a = p0 + d0 + orden * 1.4;
-              const p = interpolate(f, [a, a + 9], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.back(1.6))});
-              const estilo = i % 3;
-              const fs = name.length <= 12 ? 30 : name.length <= 24 ? 24 : 21;
-              return (
-                <div key={name} style={{flexGrow: 1, textAlign: 'center', borderRadius: 10, padding: '7px 12px 8px', fontSize: fs, fontWeight: 800, lineHeight: 1.15, whiteSpace: 'nowrap',
-                  background: estilo === 0 ? C.blanco : estilo === 1 ? C.lima : 'transparent',
-                  color: estilo === 2 ? C.blanco : C.verdeOscuro,
-                  border: estilo === 2 ? `2px solid ${C.blanco}` : '2px solid transparent',
-                  opacity: Math.min(1, p * 1.5), transform: `scale(${0.6 + 0.4 * p})`}}>
-                  {name}
-                </div>
-              );
-            })}
-          </div>
+          <React.Fragment key={k}>
+            {filas.map((fila, r) => (
+              <div key={r} style={{position: 'absolute', left: 65, width: fila.w, top: fila.y, height: fila.h, display: 'flex', gap: GAP, opacity: salida}}>
+                {fila.items.map(({name, orden, i}) => {
+                  const a = p0 + d0 + orden * 1.4;
+                  const p = interpolate(f, [a, a + 9], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.back(1.6))});
+                  return (
+                    <div key={name} style={{flexGrow: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 12, padding: `0 ${PAD_X}px`,
+                      fontSize: tamBase(name) * e, fontWeight: 800, lineHeight: 1.15, whiteSpace: 'nowrap',
+                      // Solo dos colores, alternos: blanco y verde lima
+                      background: i % 2 === 0 ? C.blanco : C.lima, color: C.verdeOscuro,
+                      opacity: Math.min(1, p * 1.5), transform: `scale(${0.6 + 0.4 * p})`}}>
+                      {name}
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
+          </React.Fragment>
         );
       })}
     </AbsoluteFill>
