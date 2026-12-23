@@ -14,14 +14,14 @@ Las escalas (ferias, congresos y acciones promocionales) van dentro de cada bloq
    - Canarias: Lanzarote.
    - Mediterráneo: Murcia, Comunitat Valenciana, CEST en Palma.
    - Cataluña y Aragón: Mataró, Vallès Oriental, Castelldefels, Convención de Turespaña en Zaragoza.
-   - Galicia: Ribeira Sacra, press trip por el Camino Portugués con periodistas estadounidenses.
+   - Galicia: jornada de testeo con personas con discapacidad en la Ribeira Sacra, press trip por el Camino Portugués con periodistas estadounidenses.
    - Asturias: Gijón, FETUMI.
    - Castilla y León: proyecto autonómico, Congreso de Parálisis Cerebral en Burgos, INTUR en Valladolid.
    - Euskadi: Debagoiena, fam trip en Bizkaia con agencias de viajes europeas, V Congreso Internacional de Turismo Accesible y primer TUR4all Connect en Bilbao (cierre del bloque).
 2. **Europa**: VisitFlandes, WTM en Londres, ENAT en Génova, Alemania (promoción todo el año, ITB Berlín, GTM Oberhausen).
 3. **Al otro lado del Atlántico** (transición propia: el mapa se abre de Europa a América con un arco sobre el océano)
    - Colombia: proyecto país, 10 destinos piloto (Salento, Santa Rosa de Cabal, Calarcá, Barranquilla, Sincelejo, Cali, Bucaramanga, Chía, Bogotá y Neiva), ANATO en Bogotá.
-   - Perú: fam trip y más de 60 recursos con distintivo TUR4all.
+   - Perú: trabajo técnico de campo y más de 60 recursos con distintivo TUR4all.
    - Estados Unidos: promoción de destinos en Los Ángeles (Spain Talks), Nueva York y Chicago.
 4. Cifras, agradecimientos y cierre, sin cambios.
 
@@ -42,7 +42,7 @@ En Andalucía, la Costa del Sol, jornadas en Málaga, Marbella y Vera, el Tis en
 
 Por el Mediterráneo, Murcia, la Comunitat Valenciana y el congreso Cest en Palma. En Cataluña, Mataró, el Vallés Oriental y Castelldefels. Y en Zaragoza, la Convención de Turespaña.
 
-Subimos al norte. En Galicia, la Ribeira Sacra y un pres trip por el Camino Portugués con periodistas estadounidenses. En Asturias, Gijón y Fetumi. En Castilla y León, un proyecto autonómico, el congreso de parálisis cerebral en Burgos e Intur en Valladolid.
+Subimos al norte. En Galicia, una jornada de testeo con personas con discapacidad en la Ribeira Sacra y un pres trip por el Camino Portugués con periodistas estadounidenses. En Asturias, Gijón y Fetumi. En Castilla y León, un proyecto autonómico, el congreso de parálisis cerebral en Burgos e Intur en Valladolid.
 
 Y en Euskadi, Debagoyena, un fam trip en Bizkaia con agencias de viajes europeas y, en Bilbao, nuestro quinto Congreso Internacional de Turismo Accesible y el primer tur for ol Connect.
 
@@ -52,7 +52,7 @@ Y entonces... ¡cruzamos el Atlántico!
 
 Llevamos el proyecto país a Colombia: diez destinos piloto, del Eje Cafetero al Caribe, que trabajaron por un turismo accesible para todas las personas. Y estuvimos en Anato, en Bogotá.
 
-En Perú, un fam trip, y más de sesenta recursos recibieron el distintivo tur for ol.
+En Perú, trabajo técnico de campo, y más de sesenta recursos recibieron el distintivo tur for ol.
 
 Y en Estados Unidos, acciones de promoción de destinos en Los Ángeles, Nueva York y Chicago.
 
@@ -62,6 +62,6 @@ Ocho países, veintinueve paradas y veintitrés escalas. Próximo destino: dos m
 
 ## PENDIENTE
 - Aprobación de la estructura.
-- Confirmar el fam trip de Perú y si hay más fam trips o press trips.
+- Confirmado por el equipo (23/12): Perú fue trabajo técnico de campo; fam trip en Bizkaia; press trip en el Camino de Santiago; la Ribeira Sacra fue una jornada de testeo con personas con discapacidad; Valencia no se menciona porque no la organizamos nosotros.
 - Validar las cifras (8 países, 29 paradas, 23 escalas).
 - Que los 10 destinos piloto de Colombia son los diez de la lista anterior.

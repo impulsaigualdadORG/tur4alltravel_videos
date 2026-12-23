@@ -182,3 +182,7 @@ Pendiente
 ## 23/12/2026 (7) · Claude · Ruta TUR4all 2026: propuesta de estructura geográfica
 - Qué: documento `docs/producciones/RUTA2026_ESTRUCTURA_GEOGRAFICA_PROPUESTA.md` con el orden España → Europa → al otro lado del Atlántico (escalas dentro de cada bloque) y la locución completa para ElevenLabs. No se ha tocado el vídeo.
 - Pendiente: decisión entre orden por meses y orden geográfico; resto en el propio documento.
+
+## 23/12/2026 (8) · Claude · Ruta TUR4all 2026: correcciones del equipo sobre viajes
+- Qué: Perú pasa de «Famtrip» a «Trabajo técnico de campo» (data.ts). En las dos locuciones propuestas (orden por meses y orden geográfico): fam trip solo en Bizkaia, press trip en el Camino Portugués, jornada de testeo con personas con discapacidad en la Ribeira Sacra; Valencia no se menciona como viaje. La toma 3 por meses queda como texto completo. Se harán las dos versiones para elegir.
+- Pendiente: audio de las dos locuciones; comprobar en fotograma que «Trabajo técnico de campo» cabe en la tarjeta de Perú.

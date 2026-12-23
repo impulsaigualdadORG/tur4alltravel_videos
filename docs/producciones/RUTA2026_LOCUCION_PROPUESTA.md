@@ -77,23 +77,47 @@ Subtítulos de la toma 2 (criterio propuesto por Claude a petición de Comunicac
 ## Mezcla
 Música: «Uplifting Acoustic Indie Folk (The Trip)», MarkJuly (Pixabay), elegida por Comunicación el 22/12/2026. Edición en la rejilla de compases y ducking de 21 dB bajo la voz (la música queda unos 18–20 dB por debajo, WCAG 1.4.7). Mezcla a −14 LUFS / −1 dBTP con `scripts/ruta2026_mezcla.py`. PENDIENTE: escucha y aprobación de Comunicación.
 
-## Toma 3 · cambios pedidos el 23/12 (PROPUESTA, pendiente de aprobación)
+## Toma 3 · orden por meses, texto completo (PROPUESTA, pendiente de aprobación)
 
-Solo se regeneran las frases que cambian, con la misma voz y ajustes (Daniel, Eleven v4, estabilidad 55 %, similitud 88 %). Para las frases en las que cruzamos el Atlántico se propone bajar la estabilidad a 40 % para que suenen con más intención. El texto de la columna «voz» es el que se pega en ElevenLabs; el de «subtítulo», el que aparece en pantalla.
+Recoge todos los cambios del 23/12: Colombia y sus 10 destinos piloto, Alemania separada de Colombia, más énfasis al cruzar el Atlántico, Debagoyena, jornada de testeo en la Ribeira Sacra, press trip en el Camino Portugués, fam trip en Bizkaia, trabajo técnico de campo en Perú y promoción de destinos en Los Ángeles, Nueva York y Chicago. Valencia no se menciona como viaje porque no la organizamos nosotros.
+Se genera de una vez con la voz Daniel (Eleven v4, similitud 88 %, estabilidad 50 %). El texto está escrito como debe sonar; los subtítulos usarán la grafía correcta. La alternativa por territorio está en `RUTA2026_ESTRUCTURA_GEOGRAFICA_PROPUESTA.md`.
 
-| Nº | Subtítulo | Voz (ElevenLabs) |
-|---|---|---|
-| 3 | En febrero cruzamos el Atlántico para llevar el proyecto país a Colombia: 10 destinos piloto, del Eje Cafetero al Caribe, que trabajaron por un turismo accesible para todas las personas. | En febrero... ¡cruzamos el Atlántico! Llevamos el proyecto país a Colombia: diez destinos piloto, del Eje Cafetero al Caribe, que trabajaron por un turismo accesible para todas las personas. |
-| 5 | En marzo seguimos en Cundinamarca y Neiva. | En marzo seguimos en Cundinamarca y Neiva. |
-| 5b (nueva) | Y volvimos a cruzar el Atlántico para promocionar el turismo accesible en Alemania. | Y volvimos a cruzar el Atlántico... para promocionar el turismo accesible en Alemania. |
-| 10 | Jornadas en Málaga y Madrid, ENAT en Génova y, al otro lado del Atlántico, Spain Talks en Los Ángeles. | jornadas en Málaga y Madrid, la red europea Enat en Génova y, al otro lado del Atlántico, Spain Talks en Los Ángeles. |
-| 11 | En julio, la Madrid Accessibility Week y Debagoiena. | En julio, la semana de la accesibilidad en Madrid y Debagoyena. |
-| 12 | En septiembre, la Comunitat Valenciana y un press trip por el Camino Portugués con periodistas estadounidenses. | En septiembre, la Comunitat Valenciana y un pres trip por el Camino Portugués con periodistas estadounidenses. |
-| 12b (nueva) | Y congresos en Burgos y Roquetas de Mar. | Y congresos en Burgos y Roquetas de Mar. |
-| 15 | La Convención de Turespaña en Zaragoza, el TIS en Sevilla y FETUMI en Asturias. | la Convención de Turespaña en Zaragoza, el Tis en Sevilla y Fetumi en Asturias. |
-| 15b (nueva) | Y de nuevo al otro lado del Atlántico: promoción de destinos en Nueva York. | Y de nuevo... ¡al otro lado del Atlántico! Promoción de destinos en Nueva York. |
-| 17 | En noviembre, un fam trip en Bizkaia con agencias de viajes europeas. Y en Bilbao, nuestro V Congreso Internacional de Turismo Accesible y el primer TUR4all Connect. | En noviembre, un fam trip en Bizkaia con agencias de viajes europeas. Y en Bilbao celebramos nuestro quinto Congreso Internacional de Turismo Accesible y el primer tur for ol Connect. |
-| 19 | Y cerramos el año en Vera y con promoción de destinos en Chicago. | Y cerramos el año en Vera... y con una acción de promoción de destinos en Chicago. |
+Nuestro viaje de dos mil veintiséis: un año trabajando por un turismo accesible.
 
-Efecto en el montaje: las frases nuevas alargan la locución unos 15–20 s; las paradas afectadas se alargan al recibir el audio (el reel pasaría de 1:54 a unos 2:10–2:15).
-PENDIENTE: confirmar si hay más fam trips o press trips entre las paradas; si Spain Talks (Los Ángeles) se presenta también como promoción de destinos.
+Empezamos en Fitur for ol, en Madrid, y seguimos en Flandes.
+
+En febrero... ¡cruzamos el Atlántico! Llevamos el proyecto país a Colombia: diez destinos piloto, del Eje Cafetero al Caribe, que trabajaron por un turismo accesible para todas las personas.
+
+Seguimos en Cali y Bucaramanga, y en la feria Anato, en Bogotá.
+
+En marzo, Cundinamarca y Neiva.
+
+Y volvimos a cruzar el Atlántico... para promocionar el turismo accesible en Alemania. Primero, la i te be de Berlín, y después, la ge te eme de Oberhausen.
+
+En abril, Mataró y el Vallés Oriental, y congresos en Palma y Madrid.
+
+En mayo, Castilla y León, Murcia, Gijón y Lanzarote.
+
+En junio, una jornada de testeo con personas con discapacidad en la Ribeira Sacra, y la Costa del Sol.
+
+Jornadas en Málaga y Madrid, la red europea Enat en Génova y, al otro lado del Atlántico, promoción de destinos en Los Ángeles con Spain Talks.
+
+En julio, la semana de la accesibilidad en Madrid y Debagoyena.
+
+En septiembre, la Comunitat Valenciana y un pres trip por el Camino Portugués con periodistas estadounidenses. Y congresos en Burgos y Roquetas de Mar.
+
+En octubre, Castelldefels y Marbella, la Convención de Turespaña en Zaragoza, el Tis en Sevilla y Fetumi en Asturias.
+
+Y de nuevo... ¡al otro lado del Atlántico! Promoción de destinos en Nueva York. Y en Perú, trabajo técnico de campo: más de sesenta recursos recibieron el distintivo tur for ol.
+
+En noviembre, un fam trip en Bizkaia con agencias de viajes europeas. Y en Bilbao celebramos nuestro quinto Congreso Internacional de Turismo Accesible y el primer tur for ol Connect.
+
+Además, Intur en Valladolid y la uve doble te eme en Londres.
+
+Y cerramos el año en Vera... y con una acción de promoción de destinos en Chicago.
+
+Gracias a las entidades que nos han acompañado: juntas hacemos un turismo más accesible.
+
+Ocho países, veintinueve paradas y veintitrés escalas. Próximo destino: dos mil veintisiete.
+
+Efecto en el montaje: la locución se alarga unos 15–20 s y las paradas se reajustan al recibir el audio (unos 2:10–2:15 en total).

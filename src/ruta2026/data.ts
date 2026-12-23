@@ -89,7 +89,7 @@ export const BEATS: Beat[] = [
   {kind: 'escala', month: 'Octubre', title: 'FETUMI', sub: 'Cuencas Mineras de Asturias', pins: [p('FETUMI', [-5.77, 43.25])], region: 'espana', photo: 'fetumi_1.jpg', hold: 1.8},
   {kind: 'escala', month: 'Octubre', title: 'Nueva York', sub: 'Acción promocional', pins: [p('Nueva York', [-74.0, 40.71])], region: 'eeuu', photo: 'nuevayork_1.jpg', hold: 1.35},
   // Indicación del equipo: solo Perú como destino, con famtrip y entrega de distintivos
-  {kind: 'parada', month: 'Octubre', title: 'Perú', sub: 'Famtrip', pins: [p('Perú', LIM)], region: 'peru', photo: 'peru_visita_3.jpg', hold: 1.8},
+  {kind: 'parada', month: 'Octubre', title: 'Perú', sub: 'Trabajo técnico de campo', pins: [p('Perú', LIM)], region: 'peru', photo: 'peru_visita_3.jpg', hold: 1.8},
   {kind: 'parada', month: 'Octubre', title: 'Distintivos TUR4all', sub: 'Perú · más de 60 recursos', pins: [p('Perú', LIM)], region: 'peru', photo: 'peru_premios.jpg', hold: 1.8},
   // Noviembre
   {kind: 'parada', month: 'Noviembre', title: 'Bizkaia', sub: 'Proyectos en destino', pins: [p('Bizkaia', BIO)], region: 'espana', photo: 'bilbao_famtrip.jpg', hold: 1.35},
