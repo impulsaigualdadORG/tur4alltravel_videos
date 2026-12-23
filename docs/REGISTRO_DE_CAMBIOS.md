@@ -154,3 +154,7 @@ Pendiente
 ## 22/12/2026 (10) · Claude · Ruta TUR4all 2026: locución ampliada (toma 2) y subtítulos completos
 - Qué: toma 2 de ElevenLabs (20 frases, 90,7 s) montada con entradas ajustadas a las tarjetas; `locucion.ts` reescrito con bloques de subtítulo por frase y tiempos calculados de la toma; subtítulos en todas las frases salvo apertura y cifras finales (ya en pantalla), condensados donde hacía falta. Subtítulos por encima de todas las escenas. Filas de «Compañeros de viaje» más compactas (terminan en y 1076). Salto de la música en el segundo 62 (pausa entre septiembre y octubre).
 - Pendiente: revisión de Comunicación; elegir versión; cifras; exportación definitiva con aprobación expresa.
+
+## 23/12/2026 · Claude · Ruta TUR4all 2026: se trabaja solo la versión 5; subtítulos centrados y más bajos
+- Qué: Comunicación decide seguir solo con la versión 5 (mapa protagonista). Subtítulos centrados en la pantalla (caja de 740 px) y más abajo: terminan en y 1400, dentro de la zona segura de contenido promocionable (420 px libres abajo) y lejos de la columna de botones. Instagram no publica márgenes propios para reels orgánicos; los de Meta (35 % abajo) son para anuncios. La versión 4 no se toca.
+- Pendiente: revisión; cifras; exportación definitiva con aprobación expresa.

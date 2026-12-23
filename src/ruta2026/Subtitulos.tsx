@@ -12,7 +12,12 @@ import {FPS} from './theme';
 export const SUB_BOTTOM = 1250;
 export const SUB_RIGHT = 850;
 
-export const Subtitulos: React.FC = () => {
+// Por defecto (versión 4): abajo de la zona segura de anuncios de Meta, a la izquierda de los botones.
+// Versión 5 (petición de Comunicación, 23/12/2026): centrados en la pantalla y más abajo (terminan en y 1400),
+// dentro de la zona segura de contenido promocionable (420 px libres abajo) y lejos de la columna de botones.
+type Props = {centrado?: boolean; bottom?: number; ancho?: number};
+
+export const Subtitulos: React.FC<Props> = ({centrado = false, bottom = SUB_BOTTOM, ancho = 720}) => {
   const f = useCurrentFrame();
   const t = f / FPS;
   const k = SUBTITULOS.findIndex((s) => t >= s.start && t < s.end);
@@ -23,8 +28,8 @@ export const Subtitulos: React.FC = () => {
   const a = joinedBefore ? 1 : interpolate(t - s.start, [0, 0.13], [0, 1], {extrapolateRight: 'clamp'});
   const b = joinedAfter ? 1 : interpolate(s.end - t, [0, 0.13], [0, 1], {extrapolateRight: 'clamp'});
   return (
-    <div style={{position: 'absolute', left: SAFE.left, width: SUB_RIGHT - SAFE.left, bottom: 1920 - SUB_BOTTOM, display: 'flex', justifyContent: 'center', opacity: Math.min(a, b)}}>
-      <div style={{maxWidth: SUB_RIGHT - SAFE.left, background: 'rgba(0,0,0,0.85)', color: C.blanco, fontFamily: FONT, fontWeight: 800, fontSize: 44, lineHeight: 1.22, padding: '12px 24px 14px', borderRadius: 14, textAlign: 'center', whiteSpace: 'pre-line'}}>
+    <div style={{position: 'absolute', left: centrado ? (1080 - ancho) / 2 : SAFE.left, width: centrado ? ancho : SUB_RIGHT - SAFE.left, bottom: 1920 - bottom, display: 'flex', justifyContent: 'center', opacity: Math.min(a, b)}}>
+      <div style={{maxWidth: centrado ? ancho : SUB_RIGHT - SAFE.left, background: 'rgba(0,0,0,0.85)', color: C.blanco, fontFamily: FONT, fontWeight: 800, fontSize: 44, lineHeight: 1.22, padding: '12px 24px 14px', borderRadius: 14, textAlign: 'center', whiteSpace: 'pre-line'}}>
         {s.texto}
       </div>
     </div>
