@@ -108,7 +108,7 @@ En septiembre, la Comunitat Valenciana y un pres trip por el Camino Portugués c
 
 En octubre, Castelldefels y Marbella, la Convención de Turespaña en Zaragoza, el Tis en Sevilla y Fetumi en Asturias.
 
-Y de nuevo... ¡al otro lado del Atlántico! Promoción de destinos en Nueva York. Y en Perú, trabajo técnico de campo: más de sesenta recursos recibieron el distintivo tur for ol.
+Y de nuevo... ¡al otro lado del Atlántico! Promoción de destinos en Nueva York. Y en Perú, trabajo técnico de campo, y más de sesenta recursos recibieron el distintivo tur for ol.
 
 En noviembre, un fam trip en Bizkaia con agencias de viajes europeas. Y en Bilbao celebramos nuestro quinto Congreso Internacional de Turismo Accesible y el primer tur for ol Connect.
 
