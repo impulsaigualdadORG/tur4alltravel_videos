@@ -103,45 +103,42 @@ export const BEATS: Beat[] = [
 ];
 
 // Cierre: entidades del Excel marcadas «Cierre (agradecimientos)».
-// Agradecimientos (lista ampliada por Comunicación el 23/12/2026). Se muestran en páginas de ~4 s.
-// PENDIENTE: confirmar que las 7 entidades de la lista inicial (desde SETUR) van en «Colaboraciones y proyectos».
+// Agradecimientos: lista completa de Comunicación (23/12/2026), 75 entidades en 4 páginas de ~4 s.
+// La agrupación es una PROPUESTA de Claude (pendiente de aprobación). PENDIENTE: confirmar a qué grupo
+// pertenecen SETUR y FUMDIR; Universidad de Murcia o UCAM.
 export type GrupoCompaneros = {grupo: string; nombres: string[]};
 export const COMPANEROS_PAGINAS: GrupoCompaneros[][] = [
-  [{grupo: 'Colaboraciones y proyectos', nombres: [
-    'Turisme Comunitat Valenciana',
-    'Turismo de Galicia',
-    'Junta de Castilla y León',
-    'Diputación Foral de Bizkaia',
-    'Oficina Nacional Alemana de Turismo (ONAT)',
-    'Turespaña',
-    'Oficina Española de Turismo de Los Ángeles',
-    'Oficina Española de Turismo de Chicago',
-    'Oficina Española de Turismo de Nueva York',
+  [{grupo: 'Instituciones y organismos de turismo', nombres: [
+    'Turespaña', 'SEGITTUR – Destinos Turísticos Inteligentes', 'Paradores', 'Spain for All Advisory Board',
+    'Instituto Nacional de Seguridad y Salud en el Trabajo', 'Ministerio de Hacienda', 'SETUR',
+    'Junta de Castilla y León', 'Gobierno de Aragón', 'Diputación Foral de Bizkaia', 'Turismo de Galicia',
+    'Xacobeo – Camino Portugués', 'Turisme Comunitat Valenciana', 'Agència Catalana de Turisme',
+    'Turismo de la Región de Murcia', 'Turismo de Lanzarote',
   ]}],
-  [{grupo: 'Colaboraciones y proyectos', nombres: [
-    'MINCETUR – Perú',
-    'FUMDIR',
-    'SETUR',
-    'SEGITTUR · Destinos Turísticos Inteligentes',
-    'Spain For All Advisory Board',
-    'Instituto Nacional de Seguridad y Salud en el Trabajo',
-    'Ministerio de Hacienda',
-    'Universidad de Nebrija',
-    'Universidad de Murcia', // PENDIENTE: la nota del Excel menciona UCAM
+  [{grupo: 'Destinos y ayuntamientos', nombres: [
+    'Ayuntamiento de Mataró', 'Consell Comarcal del Vallès Oriental', 'Ayuntamiento de Valladolid',
+    'Sociedad Mixta para la Promoción del Turismo de Valladolid', 'Divertia Gijón', 'Consorcio de Turismo de Ribeira Sacra',
+    'Ayuntamiento de Málaga', 'Ayuntamiento de Torremolinos', 'Turismo y Planificación Costa del Sol', 'Debagoiena',
+    'Fundació Visit València', 'Ayuntamiento de Castelldefels', 'Ayuntamiento de Marbella', 'Ayuntamiento de Vera',
   ]}],
-  [{grupo: 'Participación en FITUR4all o TUR4all Connect', nombres: [
-    'Fundació Visit València',
-    'Agència Catalana de Turisme',
-    'División de Turismo de Montevideo',
-    'Instituto Costarricense de Turismo',
-    'Ministerio de Comercio, Industria y Turismo de Colombia',
+  [{grupo: 'Internacional', nombres: [
+    'ONU Turismo', 'VisitFlanders', 'ONAT – Oficina Nacional Alemana de Turismo',
+    'Oficina Española de Turismo de Los Ángeles', 'Oficina Española de Turismo de Nueva York', 'Oficina Española de Turismo de Chicago',
+    'Ministerio de Comercio, Industria y Turismo de Colombia', 'FUMDIR', 'Gobernación de Cundinamarca',
+    'Alcaldía de Bogotá', 'Alcaldía de Chía', 'Alcaldía de Neiva', 'Alcaldía de Salento', 'Alcaldía de Santa Rosa de Cabal',
+    'Alcaldía de Calarcá', 'Alcaldía de Cali', 'Alcaldía de Bucaramanga', 'Alcaldía de Barranquilla', 'Alcaldía de Sincelejo',
+    'MINCETUR – Perú', 'Instituto Costarricense de Turismo', 'División de Turismo de Montevideo',
+  ]}],
+  [{grupo: 'Ferias, congresos y redes', nombres: [
+    'FITUR – IFEMA Madrid', 'ANATO', 'ITB Berlin', 'Germany Travel Mart (GTM)', 'CEST', 'Todo un país de turismo',
+    'Digital Enterprise Show (DES)', 'Foro de Turismo de Madrid', 'ENAT', 'Madrid Accessibility Week',
+    'Congreso de Parálisis Cerebral', 'Foro Internacional de Turismo de Roquetas de Mar', 'Tourism Innovation Summit (TIS)',
+    'FETUMI', 'INTUR', 'World Travel Market (WTM)',
   ]},
-  {grupo: 'Otros ayuntamientos con proyectos confirmados en 2026', nombres: [
-    'Ayuntamiento de Mataró',
-    'Ayuntamiento de Torremolinos',
+  {grupo: 'Universidades y empresas', nombres: [
+    'Universidad Nebrija', 'Universidad de Murcia', 'Civitatis', 'iUrban', 'lastminute.com', 'Cabify', 'Motion',
   ]}],
 ];
-export const COMPANEROS = COMPANEROS_PAGINAS.flat().flatMap((g) => g.nombres);
 
 // PENDIENTE de validar con el equipo
 export const CIFRAS = [
@@ -153,4 +150,6 @@ export const CIFRAS = [
 export const VISITED_COUNTRIES = ['724', '170', '604', '276', '840', '826', '380', '056'];
 
 // Duraciones de las escenas fijas (s)
-export const SCENES = {intro: 3, leyenda: 2.8, cierre: 12, outro: 7}; // cierre: 3 páginas de agradecimientos
+export const SCENES = {intro: 3, leyenda: 2.8, cierre: 16, outro: 7}; // cierre: 4 páginas de agradecimientos
+
+export const COMPANEROS = COMPANEROS_PAGINAS.flat().flatMap((g) => g.nombres);
