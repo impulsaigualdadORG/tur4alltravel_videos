@@ -103,15 +103,45 @@ export const BEATS: Beat[] = [
 ];
 
 // Cierre: entidades del Excel marcadas «Cierre (agradecimientos)».
-export const COMPANEROS = [
-  'SETUR',
-  'SEGITTUR · Destinos Turísticos Inteligentes',
-  'Spain For All Advisory Board',
-  'Instituto Nacional de Seguridad y Salud en el Trabajo',
-  'Ministerio de Hacienda',
-  'Universidad de Nebrija',
-  'Universidad de Murcia', // PENDIENTE: la nota del Excel menciona UCAM
+// Agradecimientos (lista ampliada por Comunicación el 23/12/2026). Se muestran en páginas de ~4 s.
+// PENDIENTE: confirmar que las 7 entidades de la lista inicial (desde SETUR) van en «Colaboraciones y proyectos».
+export type GrupoCompaneros = {grupo: string; nombres: string[]};
+export const COMPANEROS_PAGINAS: GrupoCompaneros[][] = [
+  [{grupo: 'Colaboraciones y proyectos', nombres: [
+    'Turisme Comunitat Valenciana',
+    'Turismo de Galicia',
+    'Junta de Castilla y León',
+    'Diputación Foral de Bizkaia',
+    'Oficina Nacional Alemana de Turismo (ONAT)',
+    'Turespaña',
+    'Oficina Española de Turismo de Los Ángeles',
+    'Oficina Española de Turismo de Chicago',
+    'Oficina Española de Turismo de Nueva York',
+  ]}],
+  [{grupo: 'Colaboraciones y proyectos', nombres: [
+    'MINCETUR – Perú',
+    'FUMDIR',
+    'SETUR',
+    'SEGITTUR · Destinos Turísticos Inteligentes',
+    'Spain For All Advisory Board',
+    'Instituto Nacional de Seguridad y Salud en el Trabajo',
+    'Ministerio de Hacienda',
+    'Universidad de Nebrija',
+    'Universidad de Murcia', // PENDIENTE: la nota del Excel menciona UCAM
+  ]}],
+  [{grupo: 'Participación en FITUR4all o TUR4all Connect', nombres: [
+    'Fundació Visit València',
+    'Agència Catalana de Turisme',
+    'División de Turismo de Montevideo',
+    'Instituto Costarricense de Turismo',
+    'Ministerio de Comercio, Industria y Turismo de Colombia',
+  ]},
+  {grupo: 'Otros ayuntamientos con proyectos confirmados en 2026', nombres: [
+    'Ayuntamiento de Mataró',
+    'Ayuntamiento de Torremolinos',
+  ]}],
 ];
+export const COMPANEROS = COMPANEROS_PAGINAS.flat().flatMap((g) => g.nombres);
 
 // PENDIENTE de validar con el equipo
 export const CIFRAS = [
@@ -123,4 +153,4 @@ export const CIFRAS = [
 export const VISITED_COUNTRIES = ['724', '170', '604', '276', '840', '826', '380', '056'];
 
 // Duraciones de las escenas fijas (s)
-export const SCENES = {intro: 3, leyenda: 2.8, cierre: 6, outro: 7};
+export const SCENES = {intro: 3, leyenda: 2.8, cierre: 12, outro: 7}; // cierre: 3 páginas de agradecimientos

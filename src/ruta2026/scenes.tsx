@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Easing, interpolate, useCurrentFrame} from 'remotion';
 import {BAND_H, C, FONT, SAFE} from './theme';
-import {CIFRAS, COMPANEROS, SCENES} from './data';
+import {CIFRAS, COMPANEROS_PAGINAS, SCENES} from './data';
 import {sec} from './timeline';
 import {KindIcon, Logo} from './components';
 
@@ -91,12 +91,37 @@ export const Cierre: React.FC = () => {
         <div style={{fontSize: 78, fontWeight: 900, lineHeight: 1.05}}>Compañeros de viaje</div>
         <div style={{fontSize: 36, fontWeight: 800, marginTop: 10}}>Gracias por acompañarnos en 2026</div>
       </div>
-      {COMPANEROS.map((name, i) => {
-        const a = 16 + i * 8;
-        const p = interpolate(f, [a, a + 10], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+      {COMPANEROS_PAGINAS.map((pagina, k) => {
+        // Cada página ~4 s; entra con las filas escalonadas y sale con un fundido corto
+        const len = Math.floor((dur - 14) / COMPANEROS_PAGINAS.length);
+        const p0 = k * len;
+        const p1 = k === COMPANEROS_PAGINAS.length - 1 ? dur : p0 + len;
+        if (f < p0 - 8 || f > p1 + 2) return null;
+        const salida = k === COMPANEROS_PAGINAS.length - 1 ? 1 : interpolate(f, [p1 - 8, p1], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+        let y = 520;
+        let n = 0;
         return (
-          <div key={i} style={{position: 'absolute', left: SAFE.left, width: SAFE.right - SAFE.left, top: 540 + i * 78, height: 68,  /* termina en 1076: deja libre la franja de subtítulos */ background: C.blanco, borderRadius: 14, display: 'flex', alignItems: 'center', padding: '0 26px', color: C.verdeOscuro, fontSize: name.length > 40 ? 28 : 34, fontWeight: 800, opacity: p, transform: `translateX(${(1 - p) * 60}px)`}}>
-            {name}
+          <div key={k} style={{position: 'absolute', inset: 0, opacity: salida}}>
+            {pagina.map((g, gi) => {
+              const items: React.ReactNode[] = [];
+              if (gi > 0) y += 22;
+              const d0 = k === 0 ? 8 : -6; // la primera página espera a que entre el panel; las demás entran mientras sale la anterior
+              const ga = interpolate(f, [p0 + d0, p0 + d0 + 8], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+              items.push(<div key={'g' + gi} style={{position: 'absolute', left: SAFE.left, top: y, color: C.lima, fontSize: 30, fontWeight: 900, opacity: ga}}>{g.grupo}</div>);
+              y += 50;
+              g.nombres.forEach((name, ni) => {
+                const a = p0 + (k === 0 ? 10 : -4) + n * 3;
+                n++;
+                const p = interpolate(f, [a, a + 10], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+                items.push(
+                  <div key={gi + '-' + ni} style={{position: 'absolute', left: SAFE.left, width: SAFE.right - SAFE.left, top: y, height: 60, background: C.blanco, borderRadius: 12, display: 'flex', alignItems: 'center', padding: '0 24px', color: C.verdeOscuro, fontSize: name.length > 44 ? 26 : 30, fontWeight: 800, opacity: p, transform: `translateX(${(1 - p) * 60}px)`}}>
+                    {name}
+                  </div>,
+                );
+                y += 68;
+              });
+              return items;
+            })}
           </div>
         );
       })}

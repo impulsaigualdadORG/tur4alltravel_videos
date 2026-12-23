@@ -56,7 +56,7 @@ export const LOCUCION: Linea[] = [
     sub: [{t: 'Y cerramos el año\nen Vera y en Chicago.'}], por: 'Literal.'},
   {start: 95.0, src: [78.28, 83.25], texto: 'Gracias a las entidades que nos han acompañado: juntas hacemos un turismo más accesible.', voz: 'Gracias a las entidades que nos han acompañado: juntas hacemos un turismo más accesible.',
     sub: [{t: 'Juntas hacemos un turismo\nmás accesible.', desde: 0.55}], por: 'El panel ya dice «Gracias por acompañarnos»; se subtitula solo lo nuevo.'},
-  {start: 100.8, src: [83.9, 89.72], texto: '8 países, 29 paradas y 23 escalas. Próximo destino: 2027.', voz: 'Ocho países, veintinueve paradas y veintitrés escalas. Próximo destino: dos mil veintisiete.',
+  {start: 106.8, src: [83.9, 89.72], texto: '8 países, 29 paradas y 23 escalas. Próximo destino: 2027.', voz: 'Ocho países, veintinueve paradas y veintitrés escalas. Próximo destino: dos mil veintisiete.',
     sub: null, por: 'Las cifras y «Próximo destino: 2027» ya están en pantalla.'},
 ];
 

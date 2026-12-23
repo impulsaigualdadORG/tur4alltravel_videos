@@ -158,3 +158,7 @@ Pendiente
 ## 23/12/2026 · Claude · Ruta TUR4all 2026: se trabaja solo la versión 5; subtítulos centrados y más bajos
 - Qué: Comunicación decide seguir solo con la versión 5 (mapa protagonista). Subtítulos centrados en la pantalla (caja de 740 px) y más abajo: terminan en y 1400, dentro de la zona segura de contenido promocionable (420 px libres abajo) y lejos de la columna de botones. Instagram no publica márgenes propios para reels orgánicos; los de Meta (35 % abajo) son para anuncios. La versión 4 no se toca.
 - Pendiente: revisión; cifras; exportación definitiva con aprobación expresa.
+
+## 23/12/2026 (2) · Claude · Ruta TUR4all 2026 (v5): agradecimientos ampliados
+- Qué: lista de entidades ampliada por Comunicación (20 nuevas, sin duplicados con las 7 anteriores) en `COMPANEROS_PAGINAS` (data.ts): «Colaboraciones y proyectos» en dos páginas (las 7 iniciales van en la segunda, PENDIENTE de confirmar), «Participación en FITUR4all o TUR4all Connect» y «Otros ayuntamientos con proyectos confirmados en 2026». El panel pasa de 6 a 12 s (3 páginas de ~4 s encadenadas); total 113,6 s. La frase final de la voz entra en 106,8 s y el salto de la música pasa a 4 compases para que el final de la canción caiga en el aterrizaje.
+- Pendiente: confirmar el grupo de las 7 entidades iniciales; Universidad de Murcia o UCAM; pronunciación de «Debagoiena» (regenerar solo esa frase); cifras.
