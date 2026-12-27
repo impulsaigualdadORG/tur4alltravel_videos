@@ -7,7 +7,7 @@ import {sec} from './timeline';
 import {KindIcon, Logo} from './components';
 
 // ---------- Despegue: pantalla roja que se recoge en la cabecera ----------
-const FlapWord: React.FC<{word: string; start: number; tile: number}> = ({word, start, tile}) => {
+export const FlapWord: React.FC<{word: string; start: number; tile: number}> = ({word, start, tile}) => {
   const f = useCurrentFrame();
   const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   return (
@@ -94,7 +94,7 @@ const mezcla = <T,>(arr: T[], semilla: number) => {
 };
 const MEZCLADOS = mezcla(COMPANEROS, 2026);
 const POR_PANTALLA = Math.ceil(MEZCLADOS.length / 3); // 3 pantallas de ~26 nombres: tumulto y aún legible
-const TUMULTO = [0, 1, 2].map((k) => MEZCLADOS.slice(k * POR_PANTALLA, (k + 1) * POR_PANTALLA)).map((pag, k) => {
+export const TUMULTO = [0, 1, 2].map((k) => MEZCLADOS.slice(k * POR_PANTALLA, (k + 1) * POR_PANTALLA)).map((pag, k) => {
   const llegada = mezcla(pag.map((_, i) => i), 7 + k);
   return pag.map((name, i) => ({name, orden: llegada.indexOf(i)}));
 });
@@ -105,13 +105,14 @@ const TUMULTO = [0, 1, 2].map((k) => MEZCLADOS.slice(k * POR_PANTALLA, (k + 1) *
 // columna de botones de Instagram (x 65–845, y 1176–1262). Debajo queda la franja de subtítulos.
 const ZONA_A = {top: 452, bottom: 1164, w: 950};
 const ZONA_B = {top: 1176, bottom: 1262, w: 780};
-const GAP = 10, PAD_X = 14, PAD_Y = 21;
-const tamBase = (name: string) => (name.length <= 12 ? 40 : name.length <= 24 ? 31 : 26);
+export const GAP = 10, PAD_X = 14, PAD_Y = 21;
+export const tamBase = (name: string): number => (name.length <= 12 ? 40 : name.length <= 24 ? 31 : 26);
 type Item = {name: string; orden: number; i: number};
 type Fila = {items: Item[]; y: number; h: number; w: number};
-const maquetar = (pag: Item[]) => {
-  const anchoDe = (it: Item, e: number) => (ANCHOS_EM[it.name] ?? it.name.length * 0.6) * tamBase(it.name) * e + 2 * PAD_X;
-  const altoDe = (it: Item, e: number) => tamBase(it.name) * e * 1.15 + PAD_Y;
+type Zona = {top: number; bottom: number; w: number};
+export const maquetar = (pag: Item[], ZA: Zona = ZONA_A, ZB: Zona = ZONA_B, eMax = 1.3, base = tamBase) => {
+  const anchoDe = (it: Item, e: number) => (ANCHOS_EM[it.name] ?? it.name.length * 0.6) * base(it.name) * e + 2 * PAD_X;
+  const altoDe = (it: Item, e: number) => base(it.name) * e * 1.15 + PAD_Y;
   const empaquetar = (items: Item[], w: number, e: number) => {
     const filas: Item[][] = [];
     let fila: Item[] = [], usado = 0;
@@ -124,23 +125,23 @@ const maquetar = (pag: Item[]) => {
     return filas;
   };
   const altoFila = (f: Item[], e: number) => Math.max(...f.map((it) => altoDe(it, e)));
-  for (let e = 1.3; e >= 0.5; e -= 0.01) {
-    const filas = empaquetar(pag, ZONA_A.w, e);
+  for (let e = eMax; e >= 0.5; e -= 0.01) {
+    const filas = empaquetar(pag, ZA.w, e);
     // cuántas filas caben en la zona A
     let alto = 0, nA = 0;
-    while (nA < filas.length && alto + (nA ? GAP : 0) + altoFila(filas[nA], e) <= ZONA_A.bottom - ZONA_A.top) { alto += (nA ? GAP : 0) + altoFila(filas[nA], e); nA++; }
+    while (nA < filas.length && alto + (nA ? GAP : 0) + altoFila(filas[nA], e) <= ZA.bottom - ZA.top) { alto += (nA ? GAP : 0) + altoFila(filas[nA], e); nA++; }
     const resto = filas.slice(nA).flat();
-    const filasB = resto.length ? empaquetar(resto, ZONA_B.w, e) : [];
+    const filasB = resto.length ? empaquetar(resto, ZB.w, e) : [];
     const altoB = filasB.reduce((s, f, k) => s + (k ? GAP : 0) + altoFila(f, e), 0);
-    if (altoB > ZONA_B.bottom - ZONA_B.top) continue;
+    if (altoB > ZB.bottom - ZB.top) continue;
     // Repartir el espacio sobrante entre las filas de la zona A para que la nube llegue de arriba abajo
     const filasA = filas.slice(0, nA);
-    const extra = filasA.length > 1 ? (ZONA_A.bottom - ZONA_A.top - alto) / (filasA.length - 1) : 0;
+    const extra = filasA.length > 1 ? (ZA.bottom - ZA.top - alto) / (filasA.length - 1) : 0;
     const out: Fila[] = [];
-    let y = ZONA_A.top;
-    filasA.forEach((f) => { const h = altoFila(f, e); out.push({items: f, y, h, w: ZONA_A.w}); y += h + GAP + extra; });
-    y = ZONA_B.top;
-    filasB.forEach((f) => { const h = altoFila(f, e); out.push({items: f, y, h, w: ZONA_B.w}); y += h + GAP; });
+    let y = ZA.top;
+    filasA.forEach((f) => { const h = altoFila(f, e); out.push({items: f, y, h, w: ZA.w}); y += h + GAP + extra; });
+    y = ZB.top;
+    filasB.forEach((f) => { const h = altoFila(f, e); out.push({items: f, y, h, w: ZB.w}); y += h + GAP; });
     return {e, filas: out};
   }
   throw new Error('Los agradecimientos no caben en la pantalla: añade una pantalla más');

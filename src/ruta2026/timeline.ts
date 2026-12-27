@@ -68,8 +68,18 @@ export const beatAt = (frame: number) => {
   return idx === -1 ? TIMINGS.length - 1 : idx;
 };
 
-export const viewAt = (frame: number, vp: Viewport = VIEWPORT): View => {
-  const INTRO_VIEW = regionView('mundo', vp);
+// Vista mundial encuadrada en otro rectángulo (versión 16:9): misma escala, centro desplazado
+const worldView = (vp: Viewport, world: Viewport): View => {
+  const v = regionView('mundo', world);
+  return {
+    x: v.x + (vp.x + vp.w / 2 - world.x - world.w / 2) / v.k,
+    y: v.y + (world.y + world.h / 2 - vp.y - vp.h / 2) / v.k,
+    k: v.k,
+  };
+};
+
+export const viewAt = (frame: number, vp: Viewport = VIEWPORT, world: Viewport = vp): View => {
+  const INTRO_VIEW = worldView(vp, world);
   if (frame >= OUTRO_START || frame < JOURNEY_START) return INTRO_VIEW;
   const i = beatAt(frame);
   const tm = TIMINGS[i];

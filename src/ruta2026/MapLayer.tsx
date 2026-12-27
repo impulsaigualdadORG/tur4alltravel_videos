@@ -42,24 +42,24 @@ const qPoint = (a: number[], c: number[], b: number[], t: number) => [
 ];
 
 // Proyección para un encuadre dado (también la usan las versiones 4 y 5 para colocar elementos)
-export const projFor = (v: View, vp: Viewport = VIEWPORT) =>
+export const projFor = (v: View, vp: Viewport = VIEWPORT, W = 1080, H = 1920) =>
   geoMercator()
     .center([0, 0])
     .scale(v.k)
     .translate([vp.x + vp.w / 2 - v.k * v.x, vp.y + vp.h / 2 + v.k * v.y])
-    .clipExtent([[-60, -60], [1140, 1980]]);
+    .clipExtent([[-60, -60], [W + 60, H + 60]]);
 
-type MapProps = {vp?: Viewport; circle?: {cx: number; cy: number; r: number}; scale?: number; leader?: boolean};
+type MapProps = {vp?: Viewport; circle?: {cx: number; cy: number; r: number}; scale?: number; leader?: boolean; width?: number; height?: number; world?: Viewport; sinAntartida?: boolean};
 
-export const MapLayer: React.FC<MapProps> = ({vp = VIEWPORT, circle, scale = 1, leader: withLeader = true}) => {
+export const MapLayer: React.FC<MapProps> = ({vp = VIEWPORT, circle, scale = 1, leader: withLeader = true, width: W = 1080, height: H = 1920, world: worldVp = vp, sinAntartida = false}) => {
   const frame = useCurrentFrame();
   const land = useMemo(() => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const fc = feature(world as any, (world as any).objects.countries) as any;
-    return fc.features as {id: string}[];
-  }, []);
+    return (fc.features as {id: string}[]).filter((c) => !sinAntartida || c.id !== '010');
+  }, [sinAntartida]);
 
-  const proj = projFor(viewAt(frame, vp), vp);
+  const proj = projFor(viewAt(frame, vp, worldVp), vp, W, H);
   const s = scale;
   const path = geoPath(proj);
   const P = (ll: [number, number]) => proj(ll) as [number, number];
@@ -105,7 +105,7 @@ export const MapLayer: React.FC<MapProps> = ({vp = VIEWPORT, circle, scale = 1, 
       const appear = tm.moveEnd + j * 5;
       if (!outro && frame < appear) return;
       const [x, y] = P(pin.at);
-      if (x < -40 || x > 1120 || y < -40 || y > 1960) return;
+      if (x < -40 || x > W + 40 || y < -40 || y > H + 40) return;
       const isActive = !outro && i === cur;
       if (isActive) {
         const age = frame - appear;
@@ -140,14 +140,14 @@ export const MapLayer: React.FC<MapProps> = ({vp = VIEWPORT, circle, scale = 1, 
   const fadeIn = interpolate(frame, [JOURNEY_START - 40, JOURNEY_START - 20], [0.55, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
   return (
-    <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+    <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
       {circle && (
         <defs>
           <clipPath id="mapa-circulo"><circle cx={circle.cx} cy={circle.cy} r={circle.r} /></clipPath>
         </defs>
       )}
       <g clipPath={circle ? 'url(#mapa-circulo)' : undefined}>
-        {circle ? <circle cx={circle.cx} cy={circle.cy} r={circle.r} fill={C.mar} /> : <rect width={1080} height={1920} fill={C.mar} />}
+        {circle ? <circle cx={circle.cx} cy={circle.cy} r={circle.r} fill={C.mar} /> : <rect width={W} height={H} fill={C.mar} />}
         <g opacity={fadeIn}>
           {land.map((f, idx) => (
             <path key={idx} d={path(f as never) ?? ''} fill={VISITED_COUNTRIES.includes(f.id) ? C.tierraVisitada : C.tierra} stroke={C.frontera} strokeWidth={1.4 * Math.max(0.6, s)} />

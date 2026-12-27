@@ -195,3 +195,10 @@ Pendiente
   - `ruta2026_locucion.py` y `ruta2026_mezcla.py` aceptan `--sincro=`, y la mezcla `--corte=` y `--compases=` (negativo = repite compases). Música: corte en 60 s; meses repite 8 compases (la canción termina en 138,5 s), territorio repite 4 (termina en 130,5 s).
   - Duración: meses 139,5 s (2:20); territorio 132,9 s (2:13). La voz espera en las pausas cuando hace falta para que cada tarjeta entre a tiempo; en enumeraciones rápidas sin pausa (Andalucía, Colombia) alguna tarjeta llega hasta ~1 s después de nombrarse.
 - Pendiente: elegir versión; revisar pronunciación de la toma 3 (Debagoyena, press trip, fam trip); lista definitiva de agradecimientos; cifras; aprobación antes de exportar.
+
+## 27/12/2026 · Claude · Ruta TUR4all 2026 (v5): versiones 16:9 para LinkedIn y YouTube
+- Aprobación: Jesús aprueba las dos versiones verticales (por meses y por territorio) y pide las dos en 16:9, con el mismo contenido.
+- Qué: composición `Ruta2026H` (`src/ruta2026/v5/Ruta2026H.tsx`, 1920 × 1080, 30 fps). Mismos textos, fotos, tiempos, voz y música; cambia solo la disposición: texto a la izquierda, mapa en el centro, foto a la derecha y subtítulos abajo. La V5 vertical no cambia.
+- Normas 16:9: márgenes de 96 px a los lados y nada importante por debajo de y 1004 (controles del reproductor); subtítulos de 56 px, incrustados, máximo dos líneas; tarjetas, foto y pines más grandes para el móvil; nombres de agradecimiento con cuerpo mínimo mayor; sin la Antártida en la vista mundial.
+- Exportación: `scripts/ruta2026_exporta_16x9.sh` (un archivo por red). YouTube según su guía oficial de codificación; LinkedIn, MP4 H.264 a 1080p.
+- Pendiente: revisión de Comunicación en las dos redes, descripciones y miniaturas.
