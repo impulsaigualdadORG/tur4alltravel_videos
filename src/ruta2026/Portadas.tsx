@@ -72,3 +72,27 @@ export const Portada: React.FC<{formato: 'v' | 'h'}> = ({formato}) => {
     </AbsoluteFill>
   );
 };
+
+// Portada alternativa para el LinkedIn del director de TUR4all (28/12/2026): estilo editorial, una sola foto
+// grande, fondo blanco y titular propio, para que no parezca la misma pieza. Texto y logo entre y 285 y 1635 (4:5).
+export const PortadaDirector: React.FC = () => {
+  const [handle] = useState(() => delayRender('Cargando Nunito'));
+  useEffect(() => {
+    Promise.all(['800', '900'].map((w) => document.fonts.load(`${w} 40px Nunito`))).then(() => continueRender(handle));
+  }, [handle]);
+  const alto = 975, k = alto / 1200;
+  return (
+    <AbsoluteFill style={{background: C.blanco, fontFamily: FONT}}>
+      <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: alto, overflow: 'hidden'}}>
+        <Img src={staticFile('ruta2026/fotos/cyl_3.jpg')} style={{position: 'absolute', maxWidth: 'none', height: alto, width: 1600 * k, left: 1080 - 1600 * k, top: 0}} />
+      </div>
+      <div style={{position: 'absolute', left: 0, top: 912, background: C.verdeOscuro, color: C.blanco, fontSize: 54, fontWeight: 900, lineHeight: 1, padding: '32px 48px 34px 80px'}}>Balance 2026</div>
+      <div style={{position: 'absolute', left: 80, top: 1054, fontSize: 142, fontWeight: 900, lineHeight: 1.02, letterSpacing: -2, color: C.verdeOscuro, whiteSpace: 'nowrap'}}>
+        Así avanza<br /><span style={{color: C.rojo}}>el turismo<br />accesible</span>
+      </div>
+      <div style={{position: 'absolute', left: 80, right: 80, top: 1530, color: C.verdeOscuro, fontSize: 56, fontWeight: 800, lineHeight: 1.2}}>España, Europa y América</div>
+      <div style={{position: 'absolute', right: 72, top: 1236}}><Logo src="brand/tur4all/TUR4all_logo_color_vectorial.svg" height={236} /></div>
+      <div style={{position: 'absolute', left: 0, bottom: 0, width: 1080, height: 200, background: C.rojo}} />
+    </AbsoluteFill>
+  );
+};

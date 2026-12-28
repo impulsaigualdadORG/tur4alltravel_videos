@@ -206,3 +206,7 @@ Pendiente
 ## 28/12/2026 · Claude · Ruta TUR4all 2026: portadas (PROPUESTA)
 - Qué: composiciones `PortadaRutaV` (1080 × 1920) y `PortadaRutaH` (1920 × 1080) en `src/ruta2026/Portadas.tsx`, exportadas en el fotograma 59. Fichas y rojo de la intro, logo TUR4all y tres fotos de la ruta (Perú, Cali y Lanzarote). Valen para las dos versiones del vídeo. En vertical, lo importante queda en la franja 3:4 de la cuadrícula. YouTube se entrega a 1280 × 720.
 - Pendiente: aprobación de Comunicación.
+
+## 28/12/2026 (2) · Claude · Ruta TUR4all 2026: portada vertical para el LinkedIn del director (PROPUESTA)
+- Qué: composición `PortadaDirector` (1080 × 1920) en `src/ruta2026/Portadas.tsx`. Estilo editorial distinto del resto de portadas: foto de Castilla y León, fondo blanco y titular «Así avanza el turismo accesible». Texto y logo dentro de la franja central 4:5. El vídeo no cambia.
+- Pendiente: aprobación del titular y de la foto.
