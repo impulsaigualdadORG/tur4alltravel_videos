@@ -202,3 +202,7 @@ Pendiente
 - Normas 16:9: márgenes de 96 px a los lados y nada importante por debajo de y 1004 (controles del reproductor); subtítulos de 56 px, incrustados, máximo dos líneas; tarjetas, foto y pines más grandes para el móvil; nombres de agradecimiento con cuerpo mínimo mayor; sin la Antártida en la vista mundial.
 - Exportación: `scripts/ruta2026_exporta_16x9.sh` (un archivo por red). YouTube según su guía oficial de codificación; LinkedIn, MP4 H.264 a 1080p.
 - Pendiente: revisión de Comunicación en las dos redes, descripciones y miniaturas.
+
+## 28/12/2026 · Claude · Ruta TUR4all 2026: portadas (PROPUESTA)
+- Qué: composiciones `PortadaRutaV` (1080 × 1920) y `PortadaRutaH` (1920 × 1080) en `src/ruta2026/Portadas.tsx`, exportadas en el fotograma 59. Fichas y rojo de la intro, logo TUR4all y tres fotos de la ruta (Perú, Cali y Lanzarote). Valen para las dos versiones del vídeo. En vertical, lo importante queda en la franja 3:4 de la cuadrícula. YouTube se entrega a 1280 × 720.
+- Pendiente: aprobación de Comunicación.
